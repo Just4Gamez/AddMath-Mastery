@@ -97,6 +97,37 @@ code.cin{background:#d9e8d0;color:#1d2a14;border:1px solid #a9bf99;border-radius
 @media(min-width:760px){.sol{grid-template-columns:minmax(0,1fr) minmax(0,280px)}.sol .form{order:2;position:sticky;top:12px;align-self:start}}
 .form{background:#fff6d6;border:2px solid #e8b931;border-radius:12px;padding:10px 14px;color:#2a2410}
 .form .wt{background:#b8860b}.form ul{margin:8px 0 0;padding-left:18px}.form li{margin:6px 0;overflow-x:auto}
+textarea,input[data-t]{width:100%;font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea:focus,input[data-t]:focus{outline:3px solid color-mix(in srgb,var(--c,var(--pen)) 40%,transparent);border-color:var(--c,var(--pen))}
+input[data-t]{min-height:50px;font-size:18px}
+.mine{border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:6px}.mine.k{border-color:var(--ok);background:var(--okbg)}.mine.w{border-color:var(--red);background:var(--redbg)}
+.mine pre{white-space:pre-wrap;font:15px/1.5 "Atkinson Hyperlegible",system-ui;margin:4px 0 0}.wk{margin-top:8px}
+.right-ans{border:2px solid var(--ok);background:var(--okbg);border-radius:12px;padding:10px 14px;margin-top:8px;overflow-x:auto}
+.selfm{margin-top:10px;background:#fff6d6;border:2px solid #e8b931;border-radius:12px;padding:10px 14px}.selfm .row{margin-top:8px}
+.res.p{border-color:#e8b931}.stamp.p{color:#8a6400;background:#fff1c2}
+.padw{border:2px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border-bottom:1.5px solid var(--line);background:#f4f8ff}
+.tl{min-height:40px;padding:6px 11px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:500 14px Lexend,system-ui;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.tl.on{background:var(--pen);color:#fff;border-color:var(--pen)}.tl.dotb{padding:6px 9px}.tl.dotb.on{background:#fff;border-color:var(--pen);box-shadow:0 0 0 2px var(--pen)}
+.dot{width:18px;height:18px;border-radius:50%;display:block}.sep{width:1px;height:26px;background:var(--line);margin:0 2px}
+canvas.pad{display:block;width:100%;touch-action:none;cursor:crosshair;background-color:#fff;background-image:linear-gradient(#e4ecf7 1px,transparent 1px),linear-gradient(90deg,#e4ecf7 1px,transparent 1px);background-size:22px 22px}
+canvas.pad.ro{touch-action:auto;cursor:default;border:1.5px solid var(--line);border-radius:10px;margin-top:4px}
+.me{margin-left:auto;display:flex;align-items:center;gap:6px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:2px 12px 2px 2px;min-height:44px;cursor:pointer;font:500 14px Lexend,system-ui;color:var(--ink);max-width:46%}
+.me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top .sp{flex:1}
+.greet{max-width:460px;width:100%;text-align:left;max-height:92vh;overflow:auto}.gav{display:flex;justify-content:center}.bob svg{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}@media(prefers-reduced-motion:reduce){.bob svg{animation:none}}
+.bub{position:relative;background:var(--penbg);border:2px solid var(--pen);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:17px}
+.avsay{display:flex;gap:12px;align-items:center;margin:0 0 12px}.avsay svg{flex:none}@media(max-width:460px){.top>b{display:none}}.avsay .bub{margin:0;background:#fff}
+.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.avb{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 4px;cursor:pointer;display:grid;justify-items:center;gap:2px;font:500 13px Lexend,system-ui;color:var(--ink)}
+.avb.on{border-color:var(--pen);box-shadow:0 0 0 2px var(--pen);background:var(--penbg)}
+.ths{display:flex;flex-wrap:wrap;gap:8px}.thb{display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;min-height:44px;font:500 14px Lexend,system-ui;cursor:pointer;color:var(--ink)}
+.thb .sw{width:22px;height:22px;border-radius:50%;background:var(--tc)}.thb.on{border-color:var(--tc);box-shadow:0 0 0 2px var(--tc)}
+input[data-pn]{width:100%;font:17px "Atkinson Hyperlegible",system-ui;padding:10px 12px;border:2px solid var(--line);border-radius:12px;min-height:48px}
+.timer{display:inline-flex;gap:6px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 12px;font:500 14px Lexend,system-ui;color:var(--ink)}
+.timer b{font-variant-numeric:tabular-nums;font-size:16px}.timer.low{border-color:var(--red);color:var(--red);background:var(--redbg)}
+.lg{display:inline-flex;border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px;cursor:pointer;min-height:40px;align-items:center;gap:2px;font:600 13px Lexend,system-ui;color:var(--mute)}
+.lg span{padding:4px 9px;border-radius:999px}.lg span.on{background:var(--pen);color:#fff}
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 .card.ch{--c:var(--pen);background:color-mix(in srgb,var(--c) 11%,var(--card));border-color:color-mix(in srgb,var(--c) 40%,transparent);border-width:2px}
 .card.ch:hover{border-color:var(--c)}.card.ch .n{color:var(--c)}
@@ -334,6 +365,220 @@ Vektor kedudukan: $\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{O
 <div class="ex"><b>Contoh:</b> $I_{2021/2020} = 120$ dan $I_{2022/2021} = 110$. Maka $I_{2022/2020} = \dfrac{110 \times 120}{100} = 132$.</div>
 </template>
 
+<!-- ===================== NOTES FORM 4 (ENGLISH) ===================== -->
+<template id="e4-1">
+<h3>1.1 Relations and Functions</h3>
+<ul>
+<li>Types of relations: <b>one-to-one</b>, <b>many-to-one</b>, <b>one-to-many</b>, <b>many-to-many</b>.</li>
+<li>A <b>function</b> is a relation in which every object has <b>exactly one image</b> (one-to-one or many-to-one).</li>
+<li>Vertical line test: if a vertical line cuts the graph at more than one point, the graph is <b>not</b> a function.</li>
+<li>Notation: $f : x \to 2x+1$ or $f(x) = 2x+1$. Domain = set of objects, codomain = target set, range = set of actual images.</li>
+<li>Absolute value function: $|f(x)| = f(x)$ if $f(x)\ge 0$, and $|f(x)| = -f(x)$ if $f(x) < 0$.</li>
+</ul>
+<h3>Discrete and Continuous Functions</h3>
+<ul><li><b>Discrete function:</b> the domain consists of separate values (for example integers), so the graph is a set of points.</li>
+<li><b>Continuous function:</b> the domain is an interval of real numbers, so the graph is an unbroken line or smooth curve.</li>
+<li>On a number line: a filled circle ● means the value is <b>included</b>, an open circle ○ means it is <b>not included</b>.</li></ul>
+<h3>Undefined Functions</h3>
+<p>A function in fraction form is undefined when its denominator is zero. Example: $f(x) = \dfrac{4}{2x - 6}$ is undefined when $x = 3$, so we write $x \ne 3$. The graph of $y = \dfrac{1}{x - h}$ is broken at $x = h$.</p>
+<h3>Image, Object, Domain and Range</h3>
+<ul><li>To find the <b>image</b>: substitute the object into $f(x)$. To find the <b>object</b>: solve $f(x) = \text{image}$.</li>
+<li>For an absolute value function, $|ax + b| = k$ gives <b>two</b> objects: $ax + b = k$ or $ax + b = -k$.</li>
+<li><b>Range for a given domain:</b> calculate $f(x)$ at both ends of the domain and at the turning point or zero (if it lies in the domain). Sketch the graph to confirm the smallest and largest values.</li></ul>
+<div class="ex"><b>Example:</b> $f(x) = 2x^2 - 1$ for $-2 \le x \le 3$. The minimum point $(0, -1)$ lies in the domain. $f(-2) = 7$ and $f(3) = 17$. Range: $-1 \le f(x) \le 17$.</div>
+<h3>1.2 Composite Functions</h3>
+<div class="box">$fg(x) = f[g(x)]$ &nbsp;—&nbsp; work out $g$ first, then $f$.<br>In general $fg(x) \ne gf(x)$. &nbsp; $f^2(x) = ff(x)$.</div>
+<div class="ex"><b>Example:</b> $f(x)=3x-1$, $g(x)=x^2$. Then $fg(x) = 3x^2 - 1$ and $gf(x) = (3x-1)^2$.</div>
+<ul><li>Given $fg(x)$ and $f(x)$, find $g(x)$ by substituting $g(x)$ into $f$ and solving.</li>
+<li>Given $fg(x)$ and $g(x)$, find $f(x)$ using the substitution $u = g(x)$.</li></ul>
+<div class="ex"><b>Solving $fg(x) = gf(x)$:</b> $f(x) = x + 1$, $g(x) = x^2$.<br>$x^2 + 1 = (x + 1)^2 \Rightarrow x^2 + 1 = x^2 + 2x + 1 \Rightarrow x = 0$.</div>
+<h3>1.3 Inverse Functions</h3>
+<ul>
+<li>$f^{-1}$ exists only if $f$ is a <b>one-to-one</b> function (horizontal line test).</li>
+<li>$f(a) = b \iff f^{-1}(b) = a$. &nbsp; $ff^{-1}(x) = f^{-1}f(x) = x$.</li>
+<li>The graph of $f^{-1}$ is the reflection of the graph of $f$ in the line $y = x$.</li>
+</ul>
+<div class="box"><b>Steps to find $f^{-1}(x)$:</b> write $y = f(x)$ → express $x$ in terms of $y$ → replace $y$ with $x$.</div>
+<div class="ex"><b>Example:</b> $f(x) = \dfrac{x+4}{3}$. Let $y = \dfrac{x+4}{3}$ ⇒ $x = 3y - 4$. So $f^{-1}(x) = 3x - 4$.</div>
+<h3>Properties of Inverse Functions</h3>
+<ul><li><b>Horizontal line test:</b> if every horizontal line cuts the graph at <b>only one point</b>, the function is one-to-one and has an inverse. For example $f(x) = x^2$ has no inverse because $f(-2) = f(2)$.</li>
+<li>Domain of $f^{-1}$ = range of $f$, and range of $f^{-1}$ = domain of $f$.</li>
+<li>If the point $(a, b)$ lies on the graph of $f$, then the point $(b, a)$ lies on the graph of $f^{-1}$.</li>
+<li>To find $f^{-1}(k)$ without finding $f^{-1}(x)$: solve $f(y) = k$.</li>
+<li>$(gf)^{-1}(x) = f^{-1}g^{-1}(x)$, and $f^{-1}f(x) = ff^{-1}(x) = x$ (identity function).</li></ul>
+<div class="ex"><b>Inverse of a fractional function:</b> $f(x) = \dfrac{2x + 1}{x - 3},\ x \ne 3$.<br>
+Let $f(y) = x$: $\dfrac{2y + 1}{y - 3} = x \Rightarrow 2y + 1 = xy - 3x \Rightarrow xy - 2y = 3x + 1 \Rightarrow y(x - 2) = 3x + 1$.<br>
+So $f^{-1}(x) = \dfrac{3x + 1}{x - 2},\ x \ne 2$.</div>
+<div class="box"><b>Tip:</b> for $f(x) = \dfrac{ax + b}{cx + d}$, the inverse is $f^{-1}(x) = \dfrac{-dx + b}{cx - a}$: swap $a$ and $d$, and change the sign of both.</div>
+<h3>1.4 Finding a Function from a Composite Function</h3>
+<p><b>Case I: given $fg(x)$ and $f(x)$, find $g(x)$.</b> Write $fg(x) = f[g(x)]$ treating $g(x)$ as one unit, then express $g(x)$.</p>
+<div class="ex"><b>Example:</b> $f(x) = 2x + 3$ and $fg(x) = 6x^2 - 1$.<br>$2g(x) + 3 = 6x^2 - 1 \Rightarrow g(x) = 3x^2 - 2$.</div>
+<p><b>Case II: given $fg(x)$ and $g(x)$, find $f(x)$.</b> Use substitution: let $t = g(x)$, express $x$ in terms of $t$, then substitute.</p>
+<div class="ex"><b>Example:</b> $g(x) = x - 2$ and $fg(x) = x^2 - 4x + 7$.<br>$f(x - 2) = x^2 - 4x + 7$. Let $t = x - 2$, so $x = t + 2$.<br>
+$f(t) = (t+2)^2 - 4(t+2) + 7 = t^2 + 3$. So $f(x) = x^2 + 3$.</div>
+<h3>1.5 Repeated Composite Functions $f^n$</h3>
+<ul><li>$f^2(x) = f[f(x)]$, $f^3(x) = f[f^2(x)]$, and so on.</li>
+<li>If $f(x) = ax + b$, then $f^2(x) = a^2x + ab + b$. Equate the coefficients of $x$ and the constant terms to find $a$ and $b$.</li>
+<li>Find $f^2$, $f^3$, $f^4$, then look at the pattern of the coefficients and constant terms to generalise $f^n(x)$.</li></ul>
+<div class="ex"><b>Example:</b> $f(x) = 3x + 1$: $f^2(x) = 9x + 4$, $f^3(x) = 27x + 13$. The coefficient of $x$ is $3^n$ and the constant term is $\dfrac{3^n - 1}{2}$.<br>So $f^n(x) = 3^n x + \dfrac{3^n - 1}{2}$.</div>
+<h3>1.6 The Graph of $y = |f(x)|$ and its Range</h3>
+<div class="box">1. Find where $f(x) = 0$ (the graph touches the $x$-axis).<br>2. Calculate $y$ at both ends of the domain.<br>3. Sketch the V shape. The part below the $x$-axis is reflected upwards.<br>4. If the zero lies in the domain, the minimum value of $y$ is $0$.</div>
+<div class="ex"><b>Example:</b> $y = |4 - 2x|$ for $-1 \le x \le 4$.<br>Zero: $x = 2$ (in the domain). $x = -1$: $y = 6$. $x = 4$: $y = |-4| = 4$.<br>Range: $0 \le y \le 6$.</div>
+</template>
+
+<template id="e4-2">
+<h3>2.1 Quadratic Equations and Inequalities</h3>
+<div class="box">General form: $ax^2 + bx + c = 0$, &nbsp; $a \ne 0$.<br>Formula: $x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$</div>
+<ul>
+<li>Methods: factorisation, completing the square, the formula.</li>
+<li>Equation from roots $\alpha$ and $\beta$: $x^2 - (\alpha+\beta)x + \alpha\beta = 0$.</li>
+<li>Sum of roots $\alpha+\beta = -\dfrac{b}{a}$, product of roots $\alpha\beta = \dfrac{c}{a}$.</li>
+<li>Inequalities, with $p < q$:<br>$(x-p)(x-q) < 0 \Rightarrow p < x < q$<br>$(x-p)(x-q) > 0 \Rightarrow x < p$ or $x > q$</li>
+</ul>
+<h3>2.2 Types of Roots</h3>
+<div class="scroll"><table class="t"><tr><th>Discriminant $b^2-4ac$</th><th>Type of roots</th><th>Graph and the $x$-axis</th></tr>
+<tr><td>$> 0$</td><td>Two distinct real roots</td><td>Cuts at two points</td></tr>
+<tr><td>$= 0$</td><td>Two equal real roots</td><td>Touches at one point</td></tr>
+<tr><td>$< 0$</td><td>No real roots</td><td>Does not meet</td></tr></table></div>
+<p>Real roots (distinct or equal): $b^2 - 4ac \ge 0$.</p>
+<h3>2.3 Quadratic Functions</h3>
+<ul>
+<li>$a > 0$: ∪-shaped graph with a <b>minimum</b> point. $a < 0$: ∩-shaped graph with a <b>maximum</b> point.</li>
+<li>Vertex form $f(x) = a(x-h)^2 + k$: turning point $(h, k)$, axis of symmetry $x = h$.</li>
+<li>Intercept form $f(x) = a(x-p)(x-q)$: the $x$-intercepts are $p$ and $q$.</li>
+</ul>
+<div class="ex"><b>Completing the square:</b> $x^2 - 6x + 5 = (x-3)^2 - 9 + 5 = (x-3)^2 - 4$. Minimum point $(3, -4)$.</div>
+</template>
+
+<template id="e4-3">
+<h3>3.1 Linear Equations in Three Variables</h3>
+<ul>
+<li>Form: $ax + by + cz = d$. Each equation represents a <b>plane</b> in three-dimensional space.</li>
+<li>Possibilities: one unique solution, infinitely many solutions, or no solution.</li>
+</ul>
+<div class="box"><b>Elimination method:</b><br>
+1. Label the equations (1), (2), (3).<br>
+2. Eliminate one variable (for example $z$) from two pairs of equations to get (4) and (5).<br>
+3. Solve (4) and (5) for the two variables.<br>
+4. Substitute back to find the third variable.</div>
+<p>The substitution method can also be used: express one variable from one equation, then substitute into the other two.</p>
+<h3>3.2 Simultaneous Linear and Non-linear Equations</h3>
+<div class="box">1. From the linear equation, express $y$ in terms of $x$ (or vice versa).<br>
+2. Substitute into the non-linear equation.<br>
+3. Solve the resulting quadratic equation.<br>
+4. Substitute each value into the linear equation to get the pairs $(x, y)$.</div>
+<div class="ex"><b>Example:</b> $x + y = 5$, $xy = 6$. Substitute $y = 5 - x$: $x(5-x) = 6 \Rightarrow x^2 - 5x + 6 = 0 \Rightarrow x = 2, 3$. Solutions: $(2, 3)$ and $(3, 2)$.</div>
+</template>
+
+<template id="e4-4">
+<h3>4.1 Laws of Indices</h3>
+<div class="box">$a^m \times a^n = a^{m+n}$ &nbsp;&nbsp; $a^m \div a^n = a^{m-n}$ &nbsp;&nbsp; $(a^m)^n = a^{mn}$<br>
+$a^0 = 1$ &nbsp;&nbsp; $a^{-n} = \dfrac{1}{a^n}$ &nbsp;&nbsp; $a^{\frac{1}{n}} = \sqrt[n]{a}$ &nbsp;&nbsp; $a^{\frac{m}{n}} = (\sqrt[n]{a})^m$ &nbsp;&nbsp; $(ab)^n = a^n b^n$</div>
+<p><b>Index equations:</b> make the bases on both sides the same, then equate the indices: $a^x = a^y \Rightarrow x = y$.</p>
+<h3>4.2 Surds</h3>
+<ul>
+<li>$\sqrt{a}\times\sqrt{b} = \sqrt{ab}$, &nbsp; $\dfrac{\sqrt{a}}{\sqrt{b}} = \sqrt{\dfrac{a}{b}}$, &nbsp; $\sqrt{a}\times\sqrt{a} = a$.</li>
+<li>The conjugate of $\sqrt{a} + b$ is $\sqrt{a} - b$.</li>
+<li>Rationalising the denominator: multiply the top and bottom by the conjugate. Example: $\dfrac{1}{\sqrt{3}-1} = \dfrac{\sqrt{3}+1}{2}$.</li>
+</ul>
+<h3>4.3 &amp; 4.4 Logarithms</h3>
+<div class="box">$N = a^x \iff \log_a N = x$ &nbsp; ($a > 0$, $a \ne 1$, $N > 0$)<br>
+$\log_a a = 1$ &nbsp;&nbsp; $\log_a 1 = 0$ &nbsp;&nbsp; $\log_a a^x = x$<br>
+$\log_a xy = \log_a x + \log_a y$ &nbsp;&nbsp; $\log_a \dfrac{x}{y} = \log_a x - \log_a y$ &nbsp;&nbsp; $\log_a x^n = n\log_a x$<br>
+Change of base: $\log_a b = \dfrac{\log_c b}{\log_c a}$, &nbsp; $\log_a b = \dfrac{1}{\log_b a}$</div>
+<p>To solve a logarithmic equation, combine the logs into a single term, then change to index form. Check that the numbers inside the logs are positive.</p>
+</template>
+
+<template id="e4-5">
+<h3>5.1 Arithmetic Progressions (AP)</h3>
+<div class="box">Common difference $d = T_2 - T_1$<br>
+$T_n = a + (n-1)d$<br>
+$S_n = \dfrac{n}{2}[2a + (n-1)d] = \dfrac{n}{2}(a + l)$, where $l$ is the last term</div>
+<ul><li>$T_n = S_n - S_{n-1}$.</li><li>Three consecutive terms of an AP: $T_2 - T_1 = T_3 - T_2$.</li></ul>
+<h3>5.2 Geometric Progressions (GP)</h3>
+<div class="box">Common ratio $r = \dfrac{T_2}{T_1}$<br>
+$T_n = ar^{n-1}$<br>
+$S_n = \dfrac{a(1 - r^n)}{1 - r}$ for $|r| < 1$, &nbsp; $S_n = \dfrac{a(r^n - 1)}{r - 1}$ for $|r| > 1$<br>
+Sum to infinity: $S_\infty = \dfrac{a}{1-r}$, provided $-1 < r < 1$</div>
+<div class="ex"><b>Recurring decimals:</b> $0.\dot{4} = 0.4 + 0.04 + \dots = \dfrac{0.4}{1 - 0.1} = \dfrac{4}{9}$.</div>
+</template>
+
+<template id="e4-6">
+<h3>6.1 Line of Best Fit</h3>
+<ul><li>A straight line drawn to pass through as many points as possible, with the remaining points spread evenly on both sides of the line.</li>
+<li>Used to estimate values (interpolation and extrapolation).</li></ul>
+<h3>6.2 Linear Law and Non-linear Relations</h3>
+<div class="box">Convert the non-linear equation to the form $Y = mX + c$.<br>$m$ = gradient, $c$ = $Y$-intercept.</div>
+<div class="scroll"><table class="t"><tr><th>Original equation</th><th>Linear form</th><th>$Y$</th><th>$X$</th></tr>
+<tr><td>$y = px^2 + qx$</td><td>$\dfrac{y}{x} = px + q$</td><td>$\dfrac{y}{x}$</td><td>$x$</td></tr>
+<tr><td>$y = \dfrac{p}{x} + q$</td><td>$y = p\left(\dfrac{1}{x}\right) + q$</td><td>$y$</td><td>$\dfrac{1}{x}$</td></tr>
+<tr><td>$y = ax^n$</td><td>$\log_{10} y = n\log_{10} x + \log_{10} a$</td><td>$\log_{10} y$</td><td>$\log_{10} x$</td></tr>
+<tr><td>$y = ab^x$</td><td>$\log_{10} y = (\log_{10} b)x + \log_{10} a$</td><td>$\log_{10} y$</td><td>$x$</td></tr></table></div>
+<h3>6.3 Applications</h3>
+<p>Calculate the gradient $m = \dfrac{Y_2 - Y_1}{X_2 - X_1}$ and the intercept $c$, then match them with the original constants. For example, for $y = ab^x$: $\log_{10} b = m \Rightarrow b = 10^m$ and $a = 10^c$.</p>
+</template>
+
+<template id="e4-7">
+<h3>7.1 Divisor of a Line Segment</h3>
+<div class="box">Point $R$ divides $P(x_1,y_1)$ to $Q(x_2,y_2)$ in the ratio $m : n$:<br>
+$R = \left(\dfrac{nx_1 + mx_2}{m+n},\ \dfrac{ny_1 + my_2}{m+n}\right)$<br>
+Midpoint: $\left(\dfrac{x_1+x_2}{2}, \dfrac{y_1+y_2}{2}\right)$ &nbsp; Distance: $\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$</div>
+<h3>7.2 Parallel and Perpendicular Lines</h3>
+<ul><li>Parallel: $m_1 = m_2$. &nbsp; Perpendicular: $m_1 m_2 = -1$.</li>
+<li>Equation of a straight line: $y - y_1 = m(x - x_1)$ or $y = mx + c$.</li>
+<li>Gradient $m = \dfrac{y_2 - y_1}{x_2 - x_1} = -\dfrac{y\text{-intercept}}{x\text{-intercept}}$.</li></ul>
+<h3>7.3 Area of Polygons</h3>
+<div class="box">Area of triangle $= \dfrac{1}{2}\left|(x_1y_2 + x_2y_3 + x_3y_1) - (x_2y_1 + x_3y_2 + x_1y_3)\right|$</div>
+<p>Arrange the vertices in order (anticlockwise or clockwise) and repeat the first vertex at the end. If the area $= 0$, the three points are collinear.</p>
+<h3>7.4 Equation of a Locus</h3>
+<ul><li>Fixed distance $r$ from point $A(a,b)$: $(x-a)^2 + (y-b)^2 = r^2$ (a circle).</li>
+<li>Equidistant from $A$ and $B$: $PA = PB$, i.e. the perpendicular bisector of $AB$.</li>
+<li>Ratio $PA : PB = m : n$: $n\cdot PA = m\cdot PB$, then square both sides.</li></ul>
+</template>
+
+<template id="e4-8">
+<h3>8.1 &amp; 8.2 Vectors</h3>
+<ul><li>A <b>vector</b> has magnitude and direction. A <b>scalar</b> has magnitude only.</li>
+<li>Notation: $\overrightarrow{AB}$, $\underset{\sim}{a}$. Magnitude: $|\overrightarrow{AB}|$.</li>
+<li>$\overrightarrow{BA} = -\overrightarrow{AB}$. Zero vector: $\underset{\sim}{0}$.</li>
+<li>Parallel: $\underset{\sim}{a} = k\underset{\sim}{b}$. If $h\underset{\sim}{a} = k\underset{\sim}{b}$ and $\underset{\sim}{a}$, $\underset{\sim}{b}$ are not parallel, then $h = k = 0$.</li>
+<li>Points $A$, $B$, $C$ are collinear if $\overrightarrow{AB} = k\overrightarrow{BC}$.</li></ul>
+<h3>8.3 Addition and Subtraction</h3>
+<div class="box">Triangle law: $\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$<br>
+Parallelogram law: $\overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AC}$<br>
+Subtraction: $\underset{\sim}{a} - \underset{\sim}{b} = \underset{\sim}{a} + (-\underset{\sim}{b})$</div>
+<h3>8.4 Vectors in the Cartesian Plane</h3>
+<div class="box">$\underset{\sim}{r} = x\underset{\sim}{i} + y\underset{\sim}{j} = \begin{pmatrix}x\\y\end{pmatrix}$<br>
+Magnitude: $|\underset{\sim}{r}| = \sqrt{x^2 + y^2}$<br>
+Unit vector: $\hat{r} = \dfrac{\underset{\sim}{r}}{|\underset{\sim}{r}|} = \dfrac{x\underset{\sim}{i} + y\underset{\sim}{j}}{\sqrt{x^2+y^2}}$<br>
+Position vectors: $\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}$</div>
+</template>
+
+<template id="e4-9">
+<h3>9.1 Sine Rule</h3>
+<div class="box">$\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C}$</div>
+<p>Use this rule when given two angles and one side, or two sides and an angle that is <b>not</b> the included angle.</p>
+<p><b>Ambiguous case:</b> when given sides $a$, $b$ and an acute angle $A$, with $b\sin A < a < b$, there are <b>two</b> possible triangles ($\angle B$ acute or obtuse, i.e. $180^\circ - B$).</p>
+<h3>9.2 Cosine Rule</h3>
+<div class="box">$a^2 = b^2 + c^2 - 2bc\cos A$ &nbsp;&nbsp; $\cos A = \dfrac{b^2 + c^2 - a^2}{2bc}$</div>
+<p>Use this rule when given two sides and the included angle, or all three sides.</p>
+<h3>9.3 Area of a Triangle</h3>
+<div class="box">Area $= \dfrac{1}{2}ab\sin C$<br>Heron's formula: Area $= \sqrt{s(s-a)(s-b)(s-c)}$, &nbsp; $s = \dfrac{a+b+c}{2}$</div>
+<p>Side $a$ is opposite angle $A$. Make sure the calculator is in degree mode (D).</p>
+</template>
+
+<template id="e4-10">
+<h3>10.1 Index Numbers</h3>
+<div class="box">$I = \dfrac{Q_1}{Q_0} \times 100$<br>$Q_0$ = quantity at the base time, $Q_1$ = quantity at a specific time</div>
+<ul><li>$I > 100$: the quantity increased. $I < 100$: the quantity decreased. $I = 100$: no change.</li>
+<li>Example: $I = 125$ means an increase of $25\%$.</li></ul>
+<h3>10.2 Composite Index</h3>
+<div class="box">$\bar{I} = \dfrac{\sum I_i w_i}{\sum w_i}$, where $w_i$ is the weightage</div>
+<p>Weightages can be given as numbers, percentages, ratios or angles of a pie chart.</p>
+<div class="box">Chain index: $I_{C/A} = \dfrac{I_{C/B} \times I_{B/A}}{100}$</div>
+<div class="ex"><b>Example:</b> $I_{2021/2020} = 120$ and $I_{2022/2021} = 110$. So $I_{2022/2020} = \dfrac{110 \times 120}{100} = 132$.</div>
+</template>
+
 <script>
 {
 /*GEN-START*/
@@ -544,7 +789,7 @@ const GEN={
  return Q(`Cari julat nilai $x$ bagi $${ex([[1,'x^2'],[-s,'x'],[pr,'']])} ${lt?'<':'>'} 0$.`,lt?A:B,
  [lt?B:A,`${-q} < x < ${-p}`,`x < ${-q}\\ \\text{atau}\\ x > ${-p}`],
  [`Faktorkan: $(${ex([[1,'x'],[-p,'']])})(${ex([[1,'x'],[-q,'']])}) ${lt?'<':'>'} 0$`,`Punca: $x = ${p}$ dan $x = ${q}$`,
- lt?`Graf ∪ berada di bawah paksi-$x$ di antara punca: $${A}$`:`Graf ∪ berada di atas paksi-$x$ di luar punca: $${B}$`])},
+ lt?`Graf ∪ berada di bawah paksi-x di antara punca: $${A}$`:`Graf ∪ berada di atas paksi-x di luar punca: $${B}$`])},
 ],
 /* ---------- BAB 3 SISTEM PERSAMAAN ---------- */
 '4-3':[
@@ -660,14 +905,14 @@ const GEN={
  {eq:'y = \\frac{p}{x^2} + q',Y:'y',X:'\\frac{1}{x^2}',st:['$y = p\\left(\\frac{1}{x^2}\\right) + q$']}];
  const L=pick(laws);const f=l=>`Y = ${l.Y},\\ X = ${l.X}`;
  CC=[`Soalan ini menguji bentuk persamaan, jadi kalkulator tidak diperlukan.`,`Tip: susun semula persamaan supaya satu sebutan ialah pemalar sahaja ($c$) dan satu lagi ialah pemalar didarab dengan sesuatu ($mX$).`];
- return Q(`Persamaan $${L.eq}$, dengan keadaan ${L.eq.includes('a')?'$a$':'$p$'} dan ${L.eq.includes('b')?'$b$':L.eq.includes('n')?'$n$':'$q$'} ialah pemalar, ditukar kepada bentuk linear $Y = mX + c$. Apakah $Y$ dan $X$?`,f(L),shuffle(laws.filter(l=>l!==L)).map(f),
+ return Q(`Persamaan $${L.eq}$, dengan keadaan ${L.eq.startsWith('y = a')?'$a$':'$p$'} dan ${L.eq==='y = ab^x'?'$b$':L.eq==='y = ax^n'?'$n$':'$q$'} ialah pemalar, ditukar kepada bentuk linear $Y = mX + c$. Apakah $Y$ dan $X$?`,f(L),shuffle(laws.filter(l=>l!==L)).map(f),
  [...L.st,`Bandingkan dengan $Y = mX + c$: $${f(L)}$`])},
 ()=>{const vals=[[2,'0.301'],[3,'0.477'],[5,'0.699'],[10,'1.000']];const A=pick(vals);let B;do B=pick(vals);while(B===A);
  const L=(a,b)=>`a = ${a},\\ b = ${b}`;
  CC=[`$b = 10^{${B[1]}}$: tekan ${kb('SHIFT')} ${kb('log')} (10^□), taip ${B[1]}, ${kb('=')} → ≈ <b>${B[0]}</b>`,`$a = 10^{${A[1]}}$: tekan ${kb('SHIFT')} ${kb('log')}, taip ${A[1]}, ${kb('=')} → ≈ <b>${A[0]}</b>`];
- return Q(`Pemboleh ubah $x$ dan $y$ dihubungkan oleh $y = ab^x$. Graf $\\log_{10} y$ melawan $x$ ialah garis lurus dengan kecerunan $${B[1]}$ dan pintasan-$Y$ $${A[1]}$. Cari nilai $a$ dan $b$.`,L(A[0],B[0]),
+ return Q(`Pemboleh ubah $x$ dan $y$ dihubungkan oleh $y = ab^x$. Graf $\\log_{10} y$ melawan $x$ ialah garis lurus dengan kecerunan $${B[1]}$ dan pintasan-Y $${A[1]}$. Cari nilai $a$ dan $b$.`,L(A[0],B[0]),
  [L(B[0],A[0]),L(A[1],B[1]),L(B[1],A[1]),L(A[0]*10,B[0])],
- [`$\\log_{10} y = (\\log_{10} b)x + \\log_{10} a$`,`Kecerunan: $\\log_{10} b = ${B[1]} \\Rightarrow b = 10^{${B[1]}} = ${B[0]}$`,`Pintasan-$Y$: $\\log_{10} a = ${A[1]} \\Rightarrow a = 10^{${A[1]}} = ${A[0]}$`])},
+ [`$\\log_{10} y = (\\log_{10} b)x + \\log_{10} a$`,`Kecerunan: $\\log_{10} b = ${B[1]} \\Rightarrow b = 10^{${B[1]}} = ${B[0]}$`,`Pintasan-Y: $\\log_{10} a = ${A[1]} \\Rightarrow a = 10^{${A[1]}} = ${A[0]}$`])},
 ],
 /* ---------- BAB 7 GEOMETRI KOORDINAT ---------- */
 '4-7':[
@@ -845,12 +1090,79 @@ const COL={4:['#2f5be0','#e0662f','#12a37f','#8a4bd6','#d93f6a','#0f8fb8','#b574
 const ICO={4:['f(x)','x²','x,y,z','logₐ','Σ','Y=mX','(x,y)','→','△','I₀'],5:['rad','dy/dx','∫','ⁿCᵣ','P(X)','sin','≤','v,a']};
 const col=(f,c)=>COL[f][c-1];
 const app=document.getElementById('app');
-let S={view:'home',ft:4,ch:1,cat:'4',sel:'all',count:10,quiz:null,i:0,review:'wrong',open:{}};
+let S={tl:120,scr:false,pen:{t:'pen',c:'#1b2a4a'},form:'obj',view:'home',ft:4,ch:1,cat:'4',sel:'all',count:10,quiz:null,i:0,review:'wrong',open:{}};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('amm_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('amm_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function tex(el){const go=()=>{try{MathJax.typesetClear&&MathJax.typesetClear([el]);MathJax.typesetPromise([el]).catch(()=>{})}catch(e){}};
  if(window.MathJax&&MathJax.typesetPromise)go();else document.addEventListener('mjready',go,{once:true})}
-const top=(back)=>`<div class="top">${back?`<button class="btn o" data-go="${back}" aria-label="Kembali">← Kembali</button>`:''}<div class="logo">∫</div><b>Add Math Master</b><span class="sp"></span></div>`;
+const AV={
+robo:['Robo',`<rect x="47" y="6" width="6" height="14" rx="3" fill="#5b6b8c"/><circle cx="50" cy="7" r="6" fill="#ff6b6b"/><rect x="6" y="40" width="10" height="22" rx="5" fill="#5b6b8c"/><rect x="84" y="40" width="10" height="22" rx="5" fill="#5b6b8c"/><rect x="14" y="18" width="72" height="64" rx="20" fill="#9ec5ff" stroke="#2b3a67" stroke-width="3"/><rect x="24" y="30" width="52" height="30" rx="12" fill="#eaf3ff"/><circle cx="38" cy="45" r="7" fill="#2b3a67"/><circle cx="62" cy="45" r="7" fill="#2b3a67"/><circle cx="40.5" cy="42.5" r="2.4" fill="#fff"/><circle cx="64.5" cy="42.5" r="2.4" fill="#fff"/><path d="M39 69 Q50 78 61 69" stroke="#2b3a67" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="26" cy="68" r="4" fill="#ff8fa3" opacity=".6"/><circle cx="74" cy="68" r="4" fill="#ff8fa3" opacity=".6"/>`],
+bijak:['Prof. Bijak',`<ellipse cx="50" cy="60" rx="36" ry="35" fill="#a0703f"/><ellipse cx="50" cy="72" rx="22" ry="19" fill="#ecd0a3"/><path d="M24 22 L50 10 L76 22 L50 34Z" fill="#2b3446"/><rect x="38" y="24" width="24" height="10" fill="#2b3446"/><path d="M74 22 v14" stroke="#f2c94c" stroke-width="2.5"/><circle cx="74" cy="37" r="3" fill="#f2c94c"/><circle cx="36" cy="50" r="13" fill="#fff"/><circle cx="64" cy="50" r="13" fill="#fff"/><circle cx="37" cy="51" r="6.5" fill="#2a1d10"/><circle cx="63" cy="51" r="6.5" fill="#2a1d10"/><circle cx="39.5" cy="48.5" r="2.2" fill="#fff"/><circle cx="65.5" cy="48.5" r="2.2" fill="#fff"/><path d="M45 60 L55 60 L50 69Z" fill="#f2a33a"/>`],
+comel:['Comel',`<path d="M16 44 L20 8 L46 28Z" fill="#f29b4b"/><path d="M84 44 L80 8 L54 28Z" fill="#f29b4b"/><path d="M23 36 L25 17 L39 28Z" fill="#ffd0d6"/><path d="M77 36 L75 17 L61 28Z" fill="#ffd0d6"/><circle cx="50" cy="57" r="37" fill="#f6ad61"/><path d="M50 22 v10 M42 23 l2 8 M58 23 l-2 8" stroke="#d9782f" stroke-width="3" stroke-linecap="round"/><ellipse cx="37" cy="55" rx="5" ry="7" fill="#2a1d10"/><ellipse cx="63" cy="55" rx="5" ry="7" fill="#2a1d10"/><circle cx="38.5" cy="52.5" r="1.8" fill="#fff"/><circle cx="64.5" cy="52.5" r="1.8" fill="#fff"/><path d="M46 65 L54 65 L50 70Z" fill="#e2557a"/><path d="M50 70 Q45 76 40 73 M50 70 Q55 76 60 73" stroke="#2a1d10" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M28 67 L11 64 M29 71 L12 73 M72 67 L89 64 M71 71 L88 73" stroke="#2a1d10" stroke-width="1.6" stroke-linecap="round"/><circle cx="27" cy="62" r="5" fill="#ff8fa3" opacity=".45"/><circle cx="73" cy="62" r="5" fill="#ff8fa3" opacity=".45"/>`],
+pandu:['Pandu',`<circle cx="22" cy="24" r="13" fill="#222"/><circle cx="78" cy="24" r="13" fill="#222"/><circle cx="50" cy="55" r="38" fill="#fff" stroke="#222" stroke-width="2"/><ellipse cx="35" cy="51" rx="9" ry="12.5" transform="rotate(-25 35 51)" fill="#222"/><ellipse cx="65" cy="51" rx="9" ry="12.5" transform="rotate(25 65 51)" fill="#222"/><circle cx="36" cy="50" r="3.5" fill="#fff"/><circle cx="64" cy="50" r="3.5" fill="#fff"/><ellipse cx="50" cy="65" rx="6" ry="4" fill="#222"/><path d="M50 69 Q46 75 42 72 M50 69 Q54 75 58 72" stroke="#222" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="27" cy="68" r="5" fill="#ff8fa3" opacity=".5"/><circle cx="73" cy="68" r="5" fill="#ff8fa3" opacity=".5"/>`],
+kancil:['Kancil',`<ellipse cx="25" cy="24" rx="8" ry="17" transform="rotate(-28 25 24)" fill="#a8693a"/><ellipse cx="75" cy="24" rx="8" ry="17" transform="rotate(28 75 24)" fill="#a8693a"/><ellipse cx="26" cy="25" rx="3.5" ry="10" transform="rotate(-28 26 25)" fill="#f0b9a0"/><ellipse cx="74" cy="25" rx="3.5" ry="10" transform="rotate(28 74 25)" fill="#f0b9a0"/><ellipse cx="50" cy="50" rx="30" ry="32" fill="#c98a4f"/><ellipse cx="50" cy="73" rx="17" ry="14" fill="#ecc9a0"/><ellipse cx="50" cy="66" rx="6.5" ry="4.5" fill="#3a2414"/><circle cx="38" cy="47" r="5.5" fill="#2a1d10"/><circle cx="62" cy="47" r="5.5" fill="#2a1d10"/><circle cx="39.8" cy="45" r="1.9" fill="#fff"/><circle cx="63.8" cy="45" r="1.9" fill="#fff"/><path d="M44 77 Q50 82 56 77" stroke="#3a2414" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M44 30 q6 -4 12 0" stroke="#e8c39a" stroke-width="3" fill="none" stroke-linecap="round"/>`],
+jerung:['Jerung',`<path d="M50 3 L63 28 L37 28Z" fill="#5b86b5"/><ellipse cx="50" cy="58" rx="40" ry="35" fill="#6f9bcc"/><path d="M12 64 Q50 104 88 64 Q50 82 12 64Z" fill="#eef4fb"/><path d="M19 46 q4 6 0 13 M14 48 q4 6 0 12 M81 46 q-4 6 0 13 M86 48 q-4 6 0 12" stroke="#4d77a4" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="35" cy="50" r="6.5" fill="#1d2a3a"/><circle cx="65" cy="50" r="6.5" fill="#1d2a3a"/><circle cx="37" cy="47.5" r="2.2" fill="#fff"/><circle cx="67" cy="47.5" r="2.2" fill="#fff"/><path d="M31 69 Q50 84 69 69" fill="#2b3a55"/><path d="M36 71.5 L39.5 76 L43 73.4 L46.5 77.6 L50 74.4 L53.5 77.6 L57 73.4 L60.5 76 L64 71.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="25" cy="62" r="4" fill="#ff8fa3" opacity=".5"/><circle cx="75" cy="62" r="4" fill="#ff8fa3" opacity=".5"/>`],
+kambing:['Kambing',`<path d="M35 24 Q26 4 12 11 Q26 13 29 30Z" fill="#b59a74"/><path d="M65 24 Q74 4 88 11 Q74 13 71 30Z" fill="#b59a74"/><ellipse cx="17" cy="45" rx="14" ry="6.5" transform="rotate(22 17 45)" fill="#e6dccd"/><ellipse cx="83" cy="45" rx="14" ry="6.5" transform="rotate(-22 83 45)" fill="#e6dccd"/><path d="M44 80 Q50 100 56 80Z" fill="#e6dccd"/><ellipse cx="50" cy="50" rx="26" ry="32" fill="#f5efe6"/><ellipse cx="50" cy="70" rx="15" ry="11" fill="#e8dac7"/><circle cx="39" cy="47" r="5.5" fill="#f7d36b"/><circle cx="61" cy="47" r="5.5" fill="#f7d36b"/><rect x="35" y="45.9" width="8" height="2.4" rx="1.2" fill="#2a1d10"/><rect x="57" y="45.9" width="8" height="2.4" rx="1.2" fill="#2a1d10"/><ellipse cx="45.5" cy="67" rx="2" ry="1.5" fill="#5a4630"/><ellipse cx="54.5" cy="67" rx="2" ry="1.5" fill="#5a4630"/><path d="M44 74 Q50 79 56 74" stroke="#5a4630" stroke-width="2.2" fill="none" stroke-linecap="round"/>`],
+arnab:['Arnab',`<ellipse cx="36" cy="24" rx="9.5" ry="23" fill="#dcd8ea"/><ellipse cx="64" cy="24" rx="9.5" ry="23" fill="#dcd8ea"/><ellipse cx="36" cy="25" rx="4.5" ry="16" fill="#ffc2d1"/><ellipse cx="64" cy="25" rx="4.5" ry="16" fill="#ffc2d1"/><circle cx="50" cy="63" r="31" fill="#f3f1f8"/><circle cx="39" cy="58" r="5.2" fill="#2a1d10"/><circle cx="61" cy="58" r="5.2" fill="#2a1d10"/><circle cx="40.8" cy="56" r="1.8" fill="#fff"/><circle cx="62.8" cy="56" r="1.8" fill="#fff"/><path d="M46 67 L54 67 L50 71.5Z" fill="#ff8fa3"/><rect x="46.8" y="75" width="6.4" height="6.5" rx="1.2" fill="#fff" stroke="#c9c6d6"/><path d="M50 71.5 v3.5 M50 75 Q45 79 42 76 M50 75 Q55 79 58 76" stroke="#2a1d10" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M30 68 L14 66 M30 72 L15 75 M70 68 L86 66 M70 72 L85 75" stroke="#9b97ab" stroke-width="1.5" stroke-linecap="round"/><circle cx="29" cy="65" r="4.5" fill="#ff8fa3" opacity=".45"/><circle cx="71" cy="65" r="4.5" fill="#ff8fa3" opacity=".45"/>`],
+singa:['Singa',`${[...Array(12)].map((_,i)=>`<circle cx="${(50+34*Math.cos(i*Math.PI/6)).toFixed(1)}" cy="${(52+34*Math.sin(i*Math.PI/6)).toFixed(1)}" r="12.5" fill="#b9652a"/>`).join('')}<circle cx="50" cy="53" r="37" fill="#d47f2c"/><circle cx="30" cy="31" r="8" fill="#f2b552"/><circle cx="70" cy="31" r="8" fill="#f2b552"/><circle cx="30" cy="31" r="4" fill="#e8955b"/><circle cx="70" cy="31" r="4" fill="#e8955b"/><circle cx="50" cy="56" r="27" fill="#f6c560"/><ellipse cx="50" cy="69" rx="13" ry="9" fill="#fde7b8"/><circle cx="40" cy="51" r="4.8" fill="#2a1d10"/><circle cx="60" cy="51" r="4.8" fill="#2a1d10"/><circle cx="41.6" cy="49.2" r="1.6" fill="#fff"/><circle cx="61.6" cy="49.2" r="1.6" fill="#fff"/><path d="M44.5 61 L55.5 61 L50 67Z" fill="#6b3b1d"/><path d="M50 67 Q46 73 42 70 M50 67 Q54 73 58 70" stroke="#6b3b1d" stroke-width="2.2" fill="none" stroke-linecap="round"/>`],
+harimau:['Harimau',`<circle cx="23" cy="27" r="11.5" fill="#f08a24"/><circle cx="77" cy="27" r="11.5" fill="#f08a24"/><circle cx="23" cy="27" r="5.5" fill="#fff3e2"/><circle cx="77" cy="27" r="5.5" fill="#fff3e2"/><ellipse cx="50" cy="56" rx="37" ry="34" fill="#f08a24"/><ellipse cx="37" cy="73" rx="14" ry="10" fill="#fff6ea"/><ellipse cx="63" cy="73" rx="14" ry="10" fill="#fff6ea"/><path d="M50 23 v12 M40 25 l3 9 M60 25 l-3 9 M14 50 h10 M15 59 h9 M86 50 h-10 M85 59 h-9" stroke="#2a1d10" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="37" cy="51" rx="5" ry="6" fill="#2a1d10"/><ellipse cx="63" cy="51" rx="5" ry="6" fill="#2a1d10"/><circle cx="38.8" cy="48.8" r="1.8" fill="#fff"/><circle cx="64.8" cy="48.8" r="1.8" fill="#fff"/><path d="M45 64 L55 64 L50 69Z" fill="#e2557a"/><path d="M50 69 Q46 75 42 72 M50 69 Q54 75 58 72" stroke="#2a1d10" stroke-width="2.2" fill="none" stroke-linecap="round"/>`],
+tupai:['Tupai',`<path d="M64 92 Q100 74 90 40 Q82 14 62 22 Q80 32 76 52 Q72 72 56 82Z" fill="#a8622e"/><path d="M70 30 Q84 40 80 58" stroke="#c98444" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="30" rx="7" ry="10" fill="#b8733a"/><ellipse cx="62" cy="30" rx="7" ry="10" fill="#b8733a"/><ellipse cx="30" cy="31" rx="3" ry="5" fill="#f0c59a"/><ellipse cx="62" cy="31" rx="3" ry="5" fill="#f0c59a"/><circle cx="46" cy="57" r="29" fill="#c98444"/><ellipse cx="46" cy="69" rx="15" ry="11" fill="#f2d6ad"/><circle cx="36" cy="52" r="5" fill="#2a1d10"/><circle cx="56" cy="52" r="5" fill="#2a1d10"/><circle cx="37.7" cy="50" r="1.7" fill="#fff"/><circle cx="57.7" cy="50" r="1.7" fill="#fff"/><ellipse cx="46" cy="62" rx="4" ry="3" fill="#3a2414"/><rect x="43.5" y="69" width="5" height="5" rx="1" fill="#fff" stroke="#d0b48c"/><path d="M46 65 v4 M46 69 Q42 72 39 70 M46 69 Q50 72 53 70" stroke="#3a2414" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="27" cy="63" r="4.5" fill="#ff8fa3" opacity=".45"/><circle cx="65" cy="63" r="4.5" fill="#ff8fa3" opacity=".45"/>`],
+penguin:['Penguin',`<ellipse cx="50" cy="56" rx="38" ry="40" fill="#24303f"/><path d="M50 34 C30 16 12 40 23 63 C30 82 70 82 77 63 C88 40 70 16 50 34Z" fill="#fff"/><circle cx="38" cy="51" r="5.5" fill="#24303f"/><circle cx="62" cy="51" r="5.5" fill="#24303f"/><circle cx="39.8" cy="49" r="1.9" fill="#fff"/><circle cx="63.8" cy="49" r="1.9" fill="#fff"/><path d="M42 60 L58 60 L50 70Z" fill="#f2a33a"/><circle cx="29" cy="64" r="5" fill="#ff8fa3" opacity=".5"/><circle cx="71" cy="64" r="5" fill="#ff8fa3" opacity=".5"/>`]
+};
+const avSVG=(id,sz)=>`<svg class="av" viewBox="0 0 100 100" width="${sz}" height="${sz}" aria-hidden="true">${(AV[id]||AV.robo)[1]}</svg>`;
+const THEMES=[['biru','Biru','#2140c9'],['ungu','Ungu','#6d3fd1'],['toska','Hijau Toska','#0f8c7a'],['oren','Oren','#d9611c'],['jambu','Merah Jambu','#cf2f73'],['kelabu','Kelabu Gelap','#2b3446']];
+let PR=Object.assign({name:'',av:'robo',th:'biru',voice:true,vg:'girl',lang:'ms'},store.get('prof',{}));
+function applyTheme(){const t=THEMES.find(x=>x[0]===PR.th)||THEMES[0];const r=document.documentElement.style;r.setProperty('--pen',t[2]);r.setProperty('--penbg',`color-mix(in srgb, ${t[2]} 10%, #fff)`)}
+applyTheme();
+const I18N={"(Abs:": "(Abs:", "(Pol):": "(Pol):", "(SOLVE), kemudian": "(SOLVE), then", "(VctA/VctB dari": "(VctA/VctB from", "(dalam domain), jadi nilai terkecil ialah": "(inside the domain), so the smallest value is", "(dalam domain, maka nilai minimum": "(inside the domain, so the minimum value", "(dan": "(and", "(di luar domain)": "(outside the domain)", "(huruf D di atas skrin)": "(letter D at the top of the screen)", "(huruf x guna kekunci": "(letter x using the key", "(iaitu domain": "(i.e. the domain of", "(inilah indeks gubahan)": "(this is the composite index)", "(kecerunan = p)": "(gradient = p)", "(kekunci": "(key", "(kerana": "(because", "(kira dengan": "(calculate with", "(koordinat kutub)": "(polar coordinates)", "(log dengan asas)": "(log with base)", "(pada x = {n}), terbesar": "(at x = {n}), largest", "(pecahan guna kekunci": "(fraction using the key", "(pintasan = q), b =": "(intercept = q), b =", "(tanda = guna": "(the = sign uses", "(tekan": "(press", "(terbalik).": "(upside down).", "(urutan mungkin berbeza)": "(order may differ)", "({n} unknowns)": "({n} unknowns)", "({n}^□), taip {n},": "({n}^□), type {n},", "(θ ialah arah vektor)": "(θ is the direction of the vector)", "= domain": "= domain of", "= julat": "= range of", "adalah berbeza.": "is different.", "atau": "or", "atau \"No Real Roots\", tiada punca nyata; jika": "or \"No Real Roots\", there are no real roots; if", "bagi": "for", "bagi janjang aritmetik": "of the arithmetic progression", "bagi janjang geometri": "of the geometric progression", "bagi nisbah": "for the ratio", "berada dalam domain, nilai minimum ialah": "is inside the domain, the minimum value is", "berbentuk ∪ dengan titik minimum": "is ∪-shaped with minimum point", "bergerak dengan keadaan jaraknya dari titik": "moves such that its distance from point", "berlaku dalam domain": "occurs in the domain", "bermaksud": "means", "bermaksud selesaikan": "means solve", "bersaiz {n}×{n}": "of size {n}×{n}", "bertentangan dengan": "is opposite", "berulang kali:": "repeatedly:", "cm": "cm", "cm dan": "cm and", "cm,": "cm,", "cm. Cari": "cm. Find", "cm. Cari panjang": "cm. Find the length of", "cm²": "cm²", "dahulu": "first", "dahulu (lihat Cara {n}) untuk dapat": "first (see Method {n}) to get", "dahulu, kemudian": "first, then", "dahulu:": "first:", "dalam": "in", "dalam sebutan": "in terms of", "dan": "and", "dan berserenjang dengan garis": "and is perpendicular to the line", "dan nyatakan jenisnya.": "and state its type.", "dan pintasan-": "and the intercept on the", "dan sebutan malar": "and the constant terms", "dari": "from", "daripada": "from", "daripada ({n}) dan ({n}):": "from ({n}) and ({n}):", "permudahkan:": "simplify:", "daripada RM{n}.": "than RM{n}.", "daripada RM{n}. Kesilapan biasa: mengira": "than RM{n}. Common mistake: calculating", "daripada persamaan linear, gantikan ke dalam persamaan tak linear": "from the linear equation, substitute into the non-linear equation", "dengan": "with", "dengan SOLVE: taip": "with SOLVE: type", "dengan domain": "with domain", "dengan nisbah": "in the ratio", "di antara punca:": "between the roots:", "di luar punca:": "outside the roots:", "dihubungkan oleh": "are related by", "dihubungkan oleh persamaan": "are related by the equation", "dimensi {n}: ({n}, {n});": "dimension {n}: ({n}, {n});", "dipotong garis mengufuk pada dua titik (contohnya": "are cut by a horizontal line at two points (for example", "fungsi songsang.": "inverse function.", "ialah": "is", "ialah garis lurus dengan kecerunan": "is a straight line with gradient", "ialah jawapan betul.": "is the correct answer.", "ialah pemalar, ditukar kepada bentuk linear": "are constants, is converted to the linear form", "ialah {n})": "is {n})", "imej": "image", "imej.": "image.", "jawapan:": "the answer:", "jika": "if", "jika perlu perpuluhan)": "if you need a decimal)", "ke dalam": "into", "ke dalam ({n}):": "into ({n}):", "kedua-dua belah:": "of both sides:", "kepada": "to", "melawan": "against", "membahagi tembereng garis yang menghubungkan": "divides the line segment joining", "memberi": "gives", "memberi titik pusingan": "gives the turning point", "mempunyai dua punca nyata dan berbeza. Cari julat nilai": "has two distinct real roots. Find the range of values of", "mesti mengandungi pemboleh ubah sahaja,": "must contain variables only,", "mesti sama dengan {n}.": "must equal {n}.", "pada": "at", "pada kedua-dua hujung domain": "at both ends of the domain", "pada satu titik sahaja, jadi ia satu-dengan-satu.": "at only one point, so it is one-to-one.", "pekali": "coefficient", "pemalar sahaja": "constants only", "pilihan jawapan.": "the answer options.", "pilihan. Kira": "the options. Calculate", "pilihan. Kira nilai sebenar pada x = {n}:": "the options. Calculate the true value at x = {n}:", "sahaja": "only", "satu-dengan-satu (ujian garis mengufuk)": "is one-to-one (horizontal line test)", "sebagai satu unit, kemudian ungkapkan": "as one unit, then express", "sebanyak": "", "sebutan pertama bagi janjang aritmetik": "terms of the arithmetic progression", "selari dengan": "is parallel to", "selepas": "after", "selepas setiap nombor)": "after each number)", "sentiasa": "is always", "taip": "type", "terus, tetapi boleh": "directly, but it can", "tidak mempunyai punca nyata. Cari julat nilai": "has no real roots. Find the range of values of", "tidak tertakrif apabila": "is undefined when", "tidak tertakrif apabila penyebut bernilai sifar.": "is undefined when the denominator is zero.", "tidak tertakrif.": "undefined.", "titik pusingan": "turning point", "unit. Cari persamaan lokus": "units. Find the equation of the locus of", "unit²": "unit²", "untuk": "for", "untuk domain": "for the domain", "untuk melihat": "to see", "untuk simpan ke": "to store in", "untuk tukar pecahan/perpuluhan)": "to switch fraction/decimal)", "wujud hanya jika": "exists only if", "yang menyebabkan": "that makes", "— bandingkan komponen": "— compare the components", "— kerjakan": "— work out", "— nilai minimum ialah {n} jika": "— the minimum value is {n} if", "— sebutan ke-x, dari x = {n} hingga {n}": "— the x-th term, from x = {n} to {n}", "→ darjah": "→ degree", "$(x - p)(x - q) > {n} \\Rightarrow x": "$(x - p)(x - q) > {n} \\Rightarrow x", ") dan satu lagi ialah pemalar didarab dengan sesuatu (": ") and the other is a constant multiplied by something (", ") dan tekan": ") and press", ") dengan": ") with", "), fungsi itu banyak-dengan-satu dan": "), the function is many-to-one and", "), jadi banyak-dengan-satu dan tiada fungsi songsang.": "), so they are many-to-one and have no inverse function.", "), tekan": "), press", "). Pilihan yang memberi {n} ialah jawapan betul.": "). The option that gives {n} is the correct answer.", "): nilai minimum": "): minimum value", ", cari": ", find", ", cari nilai": ", find the value of", ", dan": ", and", ", dan julat": ", and the range of", ", dan pada tahun {n} berasaskan tahun {n} ialah": ", and in {n} based on {n} is", ", dengan": ", with", ", dengan keadaan": ", where", ", gantikan ke dalam": ", substitute into", ", gantikan, kemudian tukar": ", substitute, then change", ", iaitu": ", i.e.", ", jadi harga tahun asas {n} mesti": ", so the base-year price in {n} must be", ", jadi harga tahun {n} mesti": ", so the price in {n} must be", ", kemudian": ", then", ", kemudian ungkapkan": ", then express", ", maka": ", so", ", maka titik itu ialah titik maksimum.": ", so the point is a maximum point.", ", maka titik itu ialah titik minimum.": ", so the point is a minimum point.", ", masukkan x = {n},": ", enter x = {n},", ", masukkan x = {n}, tekan": ", enter x = {n}, press", ", nyatakan julat nilai": ", state the range of values of", ", objek {n}, {n} dan {n} masing-masing muncul sekali sahaja, jadi ia ialah fungsi.": ", objects {n}, {n} and {n} each appear only once, so it is a function.", ", persamaan mempunyai dua punca nyata dan berbeza.": ", the equation has two distinct real roots.", ", persamaan mempunyai dua punca nyata dan sama.": ", the equation has two equal real roots.", ", persamaan tidak mempunyai punca nyata.": ", the equation has no real roots.", ", pilih": ", choose", ", punca sama.": ", the roots are equal.", ", taip": ", type", ", taip {n},": ", type {n},", ", takrifkan": ", define", ", tekan": ", press", ", titik maksimum": ", maximum point", ", titik minimum": ", minimum point", ", ungkapkan": ", express", ", x = {n} pada ungkapan": ", x = {n} on the expression", ", x = {n} → mesti dapat": ", x = {n} → must give", ", x = {n}. Pilihan yang memberi {n} ialah jawapan betul.": ", x = {n}. The option that gives {n} is the correct answer.", ". Apabila": ".   When", ". Apakah": ". What are", ". Bagi graf": ". For the graph", ". Cari": ". Find", ". Cari indeks harga barang itu pada tahun {n} berasaskan tahun {n}.": ". Find the price index of the item in {n} based on {n}.", ". Cari julat bagi": ". Find the range of", ". Cari koordinat": ". Find the coordinates of", ". Cari luas segi tiga": ". Find the area of triangle", ". Cari nilai": ". Find the value of", ". Cari objek-objek yang mempunyai imej": ". Find the objects that have the image", ". Cari panjang": ". Find the length of", ". Garis itu melalui titik": ". The line passes through the points", ". Graf": ". The graph of", ". Graf garis lurus diperoleh dengan memplot": ". A straight-line graph is obtained by plotting", ". Graf menyentuh paksi-x pada x =": ". The graph touches the x-axis at x =", ". Gunakan mod statistik untuk cari kecerunan dan pintasan.": ". Use statistics mode to find the gradient and intercept.", ". Harganya pada tahun {n} ialah RM{n}. Cari harganya pada tahun {n}.": ". Its price in {n} is RM{n}. Find its price in {n}.", ". Jadi": ". So", ". Jika": ". If", ". Jika diminta g(x), tekan": ". If asked for g(x), press", ". Julat:": ". Range:", ". Maka": ". So", ". Nilai terkecil": ". Smallest value", ". Nyatakan domain bagi": ". State the domain of", ". Oleh kerana": ". Since", ". Pekali y:": ". Coefficient of y:", ". Taip f(x) =": ". Type f(x) =", ". Takrifkan": ". Define", ". Ungkapkan": ". Express", ": apabila x = {n}, y = {n}; apabila x = {n}, y = {n}": ": when x = {n}, y = {n}; when x = {n}, y = {n}", ": dua punca nyata berbeza": ": two distinct real roots", ": dua punca sama": ": two equal roots", ": kalkulator papar": ": the calculator shows", ": katakan": ": let", ": kira": ": calculate", ": maksimum": ": maximum", ": masukkan fungsi, Start = −{n}, End = {n}, Step = {n}.": ": enter the function, Start = −{n}, End = {n}, Step = {n}.", ": minimum,": ": minimum,", ": tahun asas (bawah)": ": base year (bottom)", ": tahun semasa (atas),": ": current year (top),", ": taip": ": type", ": tekan": ": press", ": tiada punca nyata": ": no real roots", ": tulis": ": write", "; apabila": "; when", "Ambil": "Take", "Apabila": "When", "Antara hubungan berikut, yang manakah ialah suatu fungsi?": "Which of the following relations is a function?", "Atau guna Polynomial (lihat Bab {n} soalan punca): jika kalkulator papar jawapan dengan": "Or use Polynomial (see the Chapter {n} roots question): if the calculator shows an answer with", "Bahagi dengan": "Divide by", "Bahagi dengan {n}:": "Divide by {n}:", "Bahagi kedua-dua belah dengan": "Divide both sides by", "Bahan": "Ingredient", "Bandingkan dengan": "Compare with", "Bandingkan komponen": "Compare the components", "Bentuk": "The form", "Bentuk linear": "Linear form", "Bentuk linear:": "Linear form:", "Bentukkan persamaan kuadratik yang mempunyai punca-punca": "Form the quadratic equation which has the roots", "Berapakah bilangan sebutan dalam janjang aritmetik": "How many terms are there in the arithmetic progression", "Biar": "Let", "Biasanya": "Usually", "Cara A (susun rumus):": "Method A (rearrange the formula):", "Cara A:": "Method A:", "Cara B (SOLVE):": "Method B (SOLVE):", "Cara B (SOLVE, tak perlu susun rumus):": "Method B (SOLVE, no need to rearrange):", "Cari": "Find", "Cari hasil tambah": "Find the sum of the first", "Cari hasil tambah hingga ketakterhinggaan bagi janjang geometri": "Find the sum to infinity of the geometric progression", "Cari indeks gubahan.": "Find the composite index.", "Cari julat nilai": "Find the range of values of", "Cari luas segi tiga dengan bucu-bucu": "Find the area of the triangle with vertices", "Cari magnitud dengan": "Find the magnitude with", "Cari persamaan garis lurus yang melalui titik": "Find the equation of the straight line that passes through the point", "Cari sebutan ke-": "Find term number ", "Cari vektor unit dalam arah": "Find the unit vector in the direction of", "Cari y: taip": "Find y: type", "Dalam": "In", "Dalam segi tiga": "In triangle", "Darab atas dan bawah dengan konjugat": "Multiply the top and bottom by the conjugate", "Darab dengan": "Multiply by", "Darab dengan konjugat:": "Multiply by the conjugate:", "Darab skalar setiap komponen, kemudian tambah komponen": "Multiply each component by the scalar, then add the", "Daripada": "From", "Dengan menggunakan kaedah penyempurnaan kuasa dua, cari titik pusingan bagi": "By completing the square, find the turning point of", "Diberi": "Given", "Domain": "Domain", "Dua punca berbeza:": "Two distinct roots:", "Dua punca nyata berbeza:": "Two distinct real roots:", "Dua punca nyata dan berbeza": "Two distinct real roots", "Dua punca nyata dan sama": "Two equal real roots", "Faktorkan:": "Factorise:", "Fungsi manakah yang mempunyai fungsi songsang?": "Which function has an inverse function?", "Fungsi nilai mutlak: tekan": "Absolute value function: press", "Fungsi songsang mesti membawa {n} kembali ke {n}. Taip pilihan, contohnya": "The inverse function must bring {n} back to {n}. Type an option, for example", "Fungsi songsang wujud hanya bagi fungsi": "An inverse function exists only for a", "Fungsi: setiap objek mempunyai": "Function: every object has", "Gantikan": "Substitute", "Gantikan nilai ke dalam fungsi, kemudian selesaikan persamaan linear": "Substitute the value into the function, then solve the linear equation", "Gantikan:": "Substitute:", "Graf": "The graph of", "Graf seperti": "Graphs like", "Graf ∪ berada di atas paksi-": "The ∪ graph is above the axis", "Graf ∪ berada di bawah paksi-": "The ∪ graph is below the axis", "Guna fungsi Σ: tekan": "Use the Σ function: press", "Guna kekunci": "Use the key", "Hapuskan": "Eliminate", "Harga = RM{n}": "Price = RM{n}", "Harga sebuah barang ialah RM{n} pada tahun {n} dan RM{n} pada tahun {n}. Cari indeks harga barang itu pada tahun {n} berasaskan tahun {n}.": "The price of an item was RM{n} in {n} and RM{n} in {n}. Find the price index of the item in {n} based on {n}.", "Harga tahun semasa di atas, tahun asas di bawah.": "Current-year price on top, base-year price at the bottom.", "Hasil darab punca:": "Product of roots:", "Hasil tambah punca:": "Sum of roots:", "Hidupkan lajur kekerapan:": "Turn on the frequency column:", "Indeks harga": "Price index", "Indeks harga sejenis barang pada tahun {n} berasaskan tahun {n} ialah": "The price index of an item in {n} based on {n} is", "Ingat: harga tahun semasa di atas, harga tahun asas di bawah.": "Remember: current-year price on top, base-year price at the bottom.", "JA:": "AP:", "JG:": "GP:", "Jadi": "So", "Jadual di bawah menunjukkan indeks harga dan pemberat bagi {n} bahan yang digunakan untuk membuat sejenis kuih.": "The table below shows the price indices and weightages of {n} ingredients used to make a type of cake.", "Jarak": "Distance", "Jawapan betul": "Correct answer", "Jawapan:": "Answer:", "Jika dua nilai x berbeza memberi f(x) yang sama (contohnya": "If two different values of x give the same f(x) (for example", "Julat": "Range", "Julat:": "Range:", "Julat: bandingkan nilai di titik pusingan dan di hujung domain": "Range: compare the values at the turning point and at the ends of the domain", "Kaedah penghapusan: hapuskan satu pemboleh ubah daripada dua pasang persamaan, selesaikan, kemudian gantikan semula": "Elimination method: eliminate one variable from two pairs of equations, solve, then substitute back", "Kalkulator boleh": "The calculator can", "Kalkulator tidak boleh cari": "The calculator cannot find", "Katakan": "Let", "Kecerunan baharu:": "New gradient:", "Kecerunan garis diberi": "Gradient of the given line", "Kecerunan:": "Gradient:", "Kemudian": "Then", "Kemudian taip": "Then type", "Kerjakan": "Work out", "Kira": "Calculate", "Kira julat": "Calculate the range of", "Kira nilai soalan:": "Calculate the value of the question:", "Kira pembeza terus:": "Calculate the discriminant directly:", "Kira setiap pilihan dengan cara sama, contohnya": "Calculate each option the same way, for example", "Kira setiap pilihan, contohnya": "Calculate each option, for example", "Koordinat-x:": "x-coordinate:", "Koordinat-y:": "y-coordinate:", "Kuasaduakan:": "Square both sides:", "Lajur x (indeks): {n}, {n}, {n}, {n}. Lajur Freq (pemberat): {n}, {n}, {n}, {n}": "Column x (index): {n}, {n}, {n}, {n}. Freq column (weightage): {n}, {n}, {n}, {n}", "Lajur x (indeks): {n}, {n}, {n}. Lajur Freq (pemberat): {n}, {n}, {n}": "Column x (index): {n}, {n}, {n}. Freq column (weightage): {n}, {n}, {n}", "Lajur x: {n}, {n}. Lajur y: {n}, {n}": "Column x: {n}, {n}. Column y: {n}, {n}", "Lihat lajur f(x): nilai terbesar": "Look at the f(x) column: largest value", "Lihat lajur f(x): nilai terkecil": "Look at the f(x) column: smallest value", "Lokus jarak tetap": "Locus at a fixed distance", "Luas": "Area", "Luas = ½ × |{n}| =": "Area = ½ × |{n}| =", "Maka": "So", "Maka domain": "So the domain of", "Masukkan a = {n}, b = {n}, c = {n} (tekan": "Enter a = {n}, b = {n}, c = {n} (press", "Masukkan a = {n}, b = {n}, c = {n}, tekan": "Enter a = {n}, b = {n}, c = {n}, press", "Masukkan baris: ({n}, {n}, {n}), ({n}, {n}, {n}), ({n}, {n}, {n})": "Enter the rows: ({n}, {n}, {n}), ({n}, {n}, {n}), ({n}, {n}, {n})", "Masukkan pekali pilihan. Jawapan betul (a = {n}, b = {n}, c = {n}) memberi": "Enter the coefficients of the option. The correct answer (a = {n}, b = {n}, c = {n}) gives", "Masukkan pekali setiap baris (a, b, c, d):": "Enter the coefficients of each row (a, b, c, d):", "Nilai maksimum": "Maximum value", "Nilai mutlak memberi dua kes:": "Absolute value gives two cases:", "Nilai mutlak sentiasa positif:": "Absolute value is always positive:", "Oleh kerana": "Since", "Paparan terakhir:": "Final display:", "Paparan:": "Display:", "Paparan: r =": "Display: r =", "Paparan: x =": "Display: x =", "Pastikan mod darjah (D)": "Make sure degree mode (D) is on", "Pastikan mod darjah (D). Kekunci cos⁻¹ ialah": "Make sure degree mode (D) is on. The cos⁻¹ key is", "Pastikan mod darjah:": "Make sure degree mode is on:", "Pekali": "Coefficient of", "Pekali x:": "Coefficient of x:", "Pemalar:": "Constant:", "Pemberat": "Weightage", "Pemboleh ubah": "The variables", "Pemfaktoran:": "Factorisation:", "Penyebut tidak boleh sifar. Selesaikan penyebut = {n} dengan SOLVE:": "The denominator cannot be zero. Solve denominator = {n} with SOLVE:", "Penyelesaian:": "Solution:", "Perhatian:": "Note:", "Perhatikan corak: pekali": "Notice the pattern: the coefficient of", "Persamaan": "The equation", "Persamaan kuadratik": "The quadratic equation", "Petua kosinus:": "Cosine rule:", "Petua sinus:": "Sine rule:", "Pilih asas a = {n} untuk menyemak. Taip": "Choose base a = {n} to check. Type", "Pilih bentuk": "Choose the form", "Pilihan lain mempunyai objek yang dipetakan kepada dua imej (satu-dengan-banyak), jadi bukan fungsi.": "The other options have an object mapped to two images (one-to-many), so they are not functions.", "Pilihan yang memberi": "The option that gives", "Pilihan yang memberi {n} ialah jawapan betul.": "The option that gives {n} is the correct answer.", "Pilihan yang memberi {n} ialah jawapan betul:": "The option that gives {n} is the correct answer:", "Pintasan-": "Intercept on the", "Pintasan-y:": "y-intercept:", "Punca:": "Roots:", "Rasionalkan penyebut dan permudahkan": "Rationalise the denominator and simplify", "SOLVE hanya memberi satu jawapan, jadi selesaikan dua persamaan berasingan.": "SOLVE gives only one answer, so solve the two equations separately.", "Samakan indeks:": "Equate the indices:", "Samakan pekali": "Equate the coefficients of", "Samakan sebutan malar:": "Equate the constant terms:", "Satu punca nyata sahaja": "Only one real root", "Sebutan malar: taip": "Constant term: type", "Selari:": "Parallel:", "Selesaikan persamaan": "Solve the equation", "Selesaikan persamaan kuadratik": "Solve the quadratic equation", "Selesaikan persamaan serentak": "Solve the simultaneous equations", "Selesaikan persamaan serentak:": "Solve the simultaneous equations:", "Selesaikan sistem persamaan linear berikut:": "Solve the following system of linear equations:", "Semak dengan": "Check with", "Semak pilihan:": "Check the options:", "Semak setiap pilihan dengan mod Polynomial:": "Check each option with Polynomial mode:", "Semak:": "Check:", "Semak: indeks > {n}, jadi jawapan mesti lebih besar daripada {n}.": "Check: index > {n}, so the answer must be greater than {n}.", "Semak: jawapan mesti lebih kecil daripada {n}.": "Check: the answer must be smaller than {n}.", "Serenjang:": "Perpendicular:", "Sifat fungsi songsang:": "Property of inverse functions:", "Soalan ini menguji bentuk persamaan, jadi kalkulator tidak diperlukan.": "This question tests the form of the equation, so a calculator is not needed.", "Soalan konsep, jadi kalkulator tidak diperlukan.": "A concept question, so a calculator is not needed.", "Soalan konsep. Tip guna": "A concept question. Tip: use", "Soalan minta tanpa kalkulator, tetapi anda boleh": "The question asks for no calculator, but you can", "Songsang mesti membawa {n} kembali ke {n}. Taip setiap pilihan,": "The inverse must bring {n} back to {n}. Type each option,", "Start = {n}, End = {n}, Step = {n}, tekan": "Start = {n}, End = {n}, Step = {n}, press", "Syarat:": "Condition:", "Taip": "Type", "Taip f(x) =": "Type f(x) =", "Taip persamaan": "Type the equation", "Taip setiap pilihan": "Type each option", "Taip ungkapan setiap pilihan, tekan": "Type the expression of each option, press", "Tanpa menggunakan kalkulator, cari nilai": "Without using a calculator, find the value of", "Tekan": "Press", "Tentukan jenis punca bagi persamaan": "Determine the type of roots of the equation", "Teruskan tekan": "Keep pressing", "Tiada punca nyata": "No real roots", "Tiada punca nyata:": "No real roots:", "Tip: lihat unsur pertama setiap pasangan. Jika unsur pertama berulang dengan imej berbeza, hubungan itu bukan fungsi.": "Tip: look at the first element of each pair. If a first element repeats with a different image, the relation is not a function.", "Tip: susun semula persamaan supaya satu sebutan ialah pemalar sahaja (": "Tip: rearrange the equation so that one term is a constant only (", "Titik": "Point", "Titik pusingan:": "Turning point:", "Tukar ke bentuk": "Change to the form", "Tukar ke bentuk indeks:": "Change to index form:", "Tukar kepada asas yang sama:": "Change to the same base:", "Ujian garis mengufuk: garis mengufuk memotong graf": "Horizontal line test: a horizontal line cuts the graph of", "Ungkapkan": "Express", "Vektor unit =": "Unit vector =", "domain": "domain", "lebih rendah": "lower", "lebih tinggi": "higher", "menyemak": "check", "satu-dengan-satu": "one-to-one function", "tepat satu": "exactly one", "tiada": "has no", "{n} kali": "{n} times", "TEXT:HDP": "POR", "TEXT:HTP": "SOR", "TEXT:dan": "and", "TEXT:maksimum": "maximum", "TEXT:minimum": "minimum", "TEXT:sahaja": "only", "TEXT:atau": "or", "TEXT:unit": "unit", "TEXT:pintasan-": "intercept", "(tulis dengan jari atau pen stylus, tidak wajib)": "(write with your finger or a stylus, optional)", "Akan datang": "Coming soon", "Alat tulis": "Writing tools", "Arnab": "Rabbit", "Atau taip jalan kerja": "Or type your working", "Avatar akan bertanya khabar dan mengingatkan pelajaran terakhir setiap kali app dibuka.": "The avatar greets you and reminds you of your last lesson every time the app opens.", "Avatar saya": "My avatar", "Bab seterus ›": "Next chapter ›", "Bentuk soalan": "Question type", "Bilangan soalan": "Number of questions", "Biru": "Blue", "Cara {n} · Guna kalkulator (Casio fx{n}EX / {n}EX)": "Method {n} · Using a calculator (Casio fx{n}EX / {n}EX)", "Cara {n} · Kaedah biasa": "Method {n} · Standard method", "Comel": "Kitty", "Contoh: x = {n}, x = {n}": "Example: x = {n}, x = {n}", "Contoh: {n}, {n} atau {n}/{n}": "Example: {n}, {n} or {n}/{n}", "Cuba sapaan": "Try greeting", "Dengar": "Listen", "Dengar sapaan": "Listen to the greeting", "Dengar suara": "Hear the voice", "Formula yang digunakan": "Formula used", "Graf parabola dengan garis tangen": "Parabola graph with a tangent line", "Gred E": "Grade E", "Had masa": "Time limit", "Hantar Jawapan": "Submit Answers", "Hantar ujian?": "Submit the test?", "Harimau": "Tiger", "Hidup": "On", "Hijau Toska": "Teal", "Jalan kerja": "Working", "Jangan putus asa. Baca nota bab ini, kemudian cuba lagi.": "Don't give up. Read the notes for this chapter, then try again.", "Jawapan akhir": "Final answer", "Jawapan anda": "Your answer", "Jawapan anda:": "Your answer:", "Jawapan betul:": "Correct answer:", "Jawapan ini akan disemak sendiri: selepas hantar, anda bandingkan jawapan anda dengan jawapan betul.": "You will check this answer yourself: after submitting, compare your answer with the correct answer.", "Jerung": "Shark", "Jom belajar!": "Let's learn!", "Jom mula!": "Let's start!", "Kambing": "Goat", "Kancil": "Mousedeer", "Kategori": "Category", "Kategori Tingkatan {n}, Tingkatan {n} & gaya SPM KSSM. Jawapan tersembunyi sehingga anda hantar.": "Form {n}, Form {n} & SPM KSSM-style categories. Answers stay hidden until you submit.", "Kelabu Gelap": "Dark Grey", "Keluar dari ujian": "Exit the test", "Keluar dari ujian?": "Exit the test?", "Kembali": "Back", "Kembali ke Keputusan": "Back to Results", "Keputusan": "Results", "Kesalahan Jawapan": "Wrong Answers", "Lelaki": "Male", "Lihat Kesalahan ({n})": "See Mistakes ({n})", "Masa": "Time", "Baki masa": "Time left", "Masa digunakan:": "Time used:", "Masih ada": "There are still", "Matematik Tambahan KSSM": "KSSM Additional Mathematics", "Mati": "Off", "Merah Jambu": "Pink", "Mula Ujian": "Start Test", "Nama": "Name", "Nama anda": "Your name", "Nota Ringkas": "Quick Notes", "Nota dan soalan {n} bab Tingkatan {n} akan ditambah dalam fasa seterusnya.": "Notes and questions for the {n} Form {n} chapters will be added in the next phase.", "Nota ringkas setiap bab dan ujian latihan rawak lengkap dengan cara kerja. Untuk Tingkatan {n} & {n}.": "Quick notes for every chapter and random practice tests with full working. For Form {n} & {n}.", "Objektif (pilih A–D)": "Objective (choose A–D)", "Oren": "Orange", "Padam semua": "Clear all", "Pemadam": "Eraser", "Perempuan": "Female", "Pilih avatar": "Choose an avatar", "Pilih bab": "Choose a chapter", "Pilih satu jawapan daripada empat pilihan.": "Choose one answer from four options.", "Prof. Bijak": "Prof. Wise", "Profil": "Profile", "Profil & Tetapan": "Profile & Settings", "Profil dan tetapan": "Profile and settings", "Ruang tulisan tangan": "Handwriting area", "Rumus penting & contoh bagi setiap bab Tingkatan {n} dan {n}.": "Key formulas & examples for every Form {n} and {n} chapter.", "SPM KSSM: dalam pembinaan.": "SPM KSSM: under construction.", "Salah sahaja": "Wrong only", "Sapaan suara harian": "Daily voice greeting", "Semak Semua Soalan": "Review All Questions", "Semak Sendiri": "Self-Check", "Semak sendiri": "Self-check", "Semakan Semua Soalan": "Review of All Questions", "Sembunyikan jawapan": "Hide answer", "Semua": "All", "Semua bab (campuran)": "All chapters (mixed)", "Semua jawapan telah disemak.": "All answers have been checked.", "Senarai soalan": "Question list", "Seterus ›": "Next ›", "Singa": "Lion", "Soalan dijana secara rawak setiap kali. Jawapan disembunyikan sehingga anda menghantar ujian.": "Questions are randomly generated every time. Answers are hidden until you submit the test.", "Soalan gaya SPM (Kertas {n} & Kertas {n}) yang merangkumi topik Tingkatan {n} dan {n} akan ditambah selepas Tingkatan {n} siap.": "SPM-style questions (Paper {n} & Paper {n}) covering Form {n} and {n} topics will be added after Form {n} is complete.", "Soalan rawak": "Random questions", "Suara avatar": "Avatar voice", "Subjektif (tulis jawapan)": "Subjective (write the answer)", "Taip langkah pengiraan di sini…": "Type your working here…", "Taip nama awak": "Type your name", "Taip nombor sahaja. Unit (cm, RM, °) tidak perlu. Pecahan boleh ditaip sebagai {n}/{n}.": "Type a number only. Units (cm, RM, °) are not needed. Fractions can be typed as {n}/{n}.", "Tanpa had (jam randik)": "No limit (stopwatch)", "Teruskan menjawab": "Continue answering", "Tidak dijawab": "Not answered", "Tingkatan {n}: dalam pembinaan.": "Form {n}: under construction.", "Tukar Bab": "Change Chapter", "Tulis jalan kerja dan jawapan sendiri. Jawapan nombor disemak automatik; jawapan ungkapan anda semak sendiri selepas hantar.": "Write your own working and answer. Number answers are marked automatically; expression answers are self-checked after submitting.", "Tunjuk Jawapan & Cara Kerja": "Show Answer & Working", "Tupai": "Squirrel", "Uji bab ini": "Test this chapter", "Ujian Baru (soalan rawak lain)": "New Test (other random questions)", "Ujian Latihan": "Practice Tests", "Ungu": "Purple", "Warna Biru": "Blue colour", "Warna Hitam": "Black colour", "Warna Merah": "Red colour", "Warna tema": "Theme colour", "Warna tema menukar butang, tab dan penanda. Latar biru langit kekal.": "The theme colour changes buttons, tabs and markers. The sky-blue background stays.", "Ya, hantar": "Yes, submit", "Ya, keluar": "Yes, exit", "dan tidak disimpan. Timer akan dihentikan.": "and will not be saved. The timer will stop.", "soalan belum dijawab. Soalan yang tidak dijawab dikira salah.": "unanswered questions. Unanswered questions are marked wrong.", "tidak akan dihantar": "will not be submitted", "{n} / {n} betul": "{n} / {n} correct", "{n} bab": "{n} chapters", "{n} min / soalan": "{n} min / question", "{n} soalan": "{n} questions", "{n}/{n} dijawab": "{n}/{n} answered", "· akan datang": "· coming soon", "‹ Bab sebelum": "‹ Previous chapter", "‹ Sebelum": "‹ Previous", "← Kembali": "← Back", "↶ Undo": "↶ Undo", "✕ Keluar": "✕ Exit", "✗ Salah": "✗ Wrong", "✓ Betul": "✓ Correct", "Semua jawapan telah dijawab. Jawapan akan disemak sekarang.": "All questions have been answered. Your answers will be marked now.", "Tiada kesalahan. Tahniah!": "No mistakes. Congratulations!", "Lihat Kesalahan": "See Mistakes", "Ujian Baru": "New Test", "Adakah jawapan anda sama dengan jawapan betul?": "Is your answer the same as the correct answer?", "✓ Ya, betul": "✓ Yes, correct", "✗ Tidak, salah": "✗ No, wrong", "Jalan kerja anda:": "Your working:", "Tulisan anda:": "Your handwriting:", "Kertas conteng anda:": "Your scratch paper:", "Pelayar ini tidak menyokong suara.": "This browser does not support voice.", "Sembunyikan jawapan & cara kerja": "Hide answer & working", "Bahasa": "Language", "Rumus": "Formula", "Cemerlang! Teruskan usaha.": "Excellent! Keep it up.", "Bagus. Semak kesalahan dan cuba lagi.": "Good. Check your mistakes and try again.", "Taip nombor sahaja.": "Type a number only.", "Semua soalan telah dijawab. Jawapan akan disemak sekarang.": "All questions have been answered. Your answers will be marked now.", "jawapan perlu anda semak sendiri. Markah akan dikemas kini selepas anda menandanya.": "answers need to be self-checked. Your score will update after you mark them.", "Masa tamat": "Time's up", "Jawapan anda · Betul": "Your answer · Correct", "Hai! Saya": "Hi! I'm", ", kawan belajar Add Math awak. Siapa nama awak?": ", your Add Math study buddy. What's your name?", "Bahasa / Language": "Bahasa / Language", "Bahasa Melayu": "Bahasa Melayu", "Tukar bahasa": "Change language", "Bahasa soalan, nota dan menu.": "Language for questions, notes and menus.", "Graf ∪ berada di bawah paksi-x di antara punca:": "The ∪ graph is below the x-axis between the roots:", "Graf ∪ berada di atas paksi-x di luar punca:": "The ∪ graph is above the x-axis outside the roots:", "dan pintasan-Y": "and Y-intercept", "Pintasan-Y:": "Y-intercept:", "Graf ∪ berada di atas paksi-x di luar punca: $x": "The ∪ graph is above the x-axis outside the roots: $x"};
+const I18P=[[", kawan belajar Add Math awak. Siapa nama awak?", ", your Add Math study buddy. What's your name?"], ["Indeks, Surd dan Logaritma", "Indices, Surds and Logarithms"], ["Kinematik Gerakan Linear", "Kinematics of Linear Motion"], ["Pilih Atur dan Gabungan", "Permutation and Combination"], ["Penyelesaian Segi Tiga", "Solution of Triangles"], ["Taburan Kebarangkalian", "Probability Distribution"], ["Pengaturcaraan Linear", "Linear Programming"], ["selepas setiap nombor", "after each number"], ["Fungsi Trigonometri", "Trigonometric Functions"], ["Geometri Koordinat", "Coordinate Geometry"], ["Fungsi Kuadratik", "Quadratic Functions"], ["Sistem Persamaan", "Systems of Equations"], ["Sukatan Membulat", "Circular Measure"], ["Lihat Kesalahan", "See Mistakes"], ["Nombor Indeks", "Index Numbers"], ["Semak Sendiri", "Self-Check"], ["Hukum Linear", "Linear Law"], ["akan datang", "coming soon"], ["permudahkan", "simplify"], ["Pengamiran", "Integration"], ["Masa tamat", "Time's up"], ["Pembezaan", "Differentiation"], ["Semua bab", "All chapters"], ["Tingkatan", "Form"], ["Subjektif", "Subjective"], ["Hai! Saya", "Hi! I'm"], ["Objektif", "Objective"], ["daripada", "of"], ["campuran", "mixed"], ["Janjang", "Progressions"], ["dijawab", "answered"], ["terbaik", "best"], ["Jawapan", "Answer"], ["memberi", "gives"], ["Vektor", "Vectors"], ["Fungsi", "Functions"], ["Soalan", "Question"], ["soalan", "questions"], ["betul", "correct"], ["Tekan", "Press"], ["untuk", "to"], ["Gred", "Grade"], ["atau", "or"], ["Taip", "Type"], ["Bab", "Chapter"], ["dan", "and"]];
+const AVEN={robo:'Robo',bijak:'Prof. Wise',comel:'Kitty',pandu:'Pandu',kancil:'Mousedeer',jerung:'Shark',kambing:'Goat',arnab:'Rabbit',singa:'Lion',harimau:'Tiger',tupai:'Squirrel',penguin:'Penguin'};
+const EN=()=>PR.lang==='en';const avName=k=>EN()?AVEN[k]:AV[k][0];
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const I18PR=I18P.map(([a,b])=>[new RegExp('(^|[^A-Za-zÀ-ÿ])'+reEsc(a)+'(?=$|[^A-Za-zÀ-ÿ])','g'),b]);
+function TF(seg){if(!/[A-Za-z]{2}/.test(seg))return seg;const m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);const core=m[2];const nums=[];
+ const norm=core.replace(/-?\d+(\.\d+)?/g,x=>{nums.push(x);return '{n}'}).replace(/[\s\u00a0]+/g,' ');let out=I18N[norm];
+ if(out!=null){let i=0;out=out.replace(/\{n\}/g,()=>nums[i++]??'')}else{out=core;for(const [r,b] of I18PR)out=out.replace(r,(_,p)=>p+b)}return m[1]+out+m[3]}
+function T(str){if(!EN()||!str)return str;return String(str).split(/(\$[^$]*\$)/).map(p=>p.length>1&&p[0]==='$'&&p.endsWith('$')?p.replace(/\\text\{([^}]*)\}/g,(w,x)=>{const k=I18N['TEXT:'+x.trim()];if(k==null)return w;const a=x.match(/^\s*/)[0],z=x.match(/\s*$/)[0];return '\\text{'+a+k+z+'}'}):TF(p)).join('')}
+function trDOM(root){if(!EN()||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];let n;while(n=w.nextNode())ns.push(n);
+ for(const t of ns){const p=t.parentElement;if(!p||p.closest('[data-nt],.note,kbd,code,script,style,svg,textarea'))continue;const v=T(t.nodeValue);if(v!==t.nodeValue)t.nodeValue=v}
+ root.querySelectorAll('[placeholder],[aria-label]').forEach(e=>{if(e.closest('[data-nt]'))return;for(const a of ['placeholder','aria-label']){const v=e.getAttribute(a);if(v)e.setAttribute(a,T(v))}})}
+const lgBtn=()=>`<button class="lg" data-lang data-nt aria-label="Bahasa / Language"><span class="${EN()?'':'on'}">BM</span><span class="${EN()?'on':''}">EN</span></button>`;
+const VOK=typeof speechSynthesis!=='undefined';let SPOKEN=false;
+function pickVoice(g){const vs=VOK?speechSynthesis.getVoices():[];const loc=vs.filter(v=>EN()?/^en-(GB|MY|SG|AU)/i.test(v.lang):/^ms/i.test(v.lang)),ind=vs.filter(v=>EN()?/^en/i.test(v.lang):/^id/i.test(v.lang)),pool=[...loc,...ind];
+ const M=/osman|rizwan|ardi|andika|daniel|george|ryan|guy|david|mark|arthur|oliver|fred|alex|rishi|thomas|\bmale\b|lelaki|laki/i,F=/yasmin|amira|damayanti|gadis|samantha|karen|serena|victoria|zira|aria|jenny|libby|sonia|susan|hazel|moira|tessa|fiona|kate|female|wanita|perempuan/i;
+ const hit=pool.find(v=>(g==='boy'?M:F).test(v.name)&&!(g==='boy'?F:M).test(v.name));return hit?{v:hit,known:true}:{v:pool[0]||null,known:false}}
+function say(t,force){if(!VOK||(!PR.voice&&!force))return;const go=()=>{try{const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang=EN()?'en-GB':'ms-MY';const {v,known}=pickVoice(PR.vg);if(v){u.voice=v;u.lang=v.lang}
+ u.pitch=PR.vg==='boy'?(known?0.95:0.7):(known?1.15:1.45);u.rate=1;u.onstart=()=>{SPOKEN=true};speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+ if(speechSynthesis.getVoices().length)go();else{let d=false;const f=()=>{if(d)return;d=true;go()};speechSynthesis.addEventListener('voiceschanged',f,{once:true});setTimeout(f,600)}}
+function greetText(){if(EN()){const h=new Date().getHours();const w=h<12?'Good morning':h<18?'Good afternoon':'Good evening';const last=store.get('last',null);let r='';
+ if(last&&last.type==='quiz')r=` Last time you did the test ${T(last.title)} and scored ${last.p}%. ${last.p>=80?'Great! How about another chapter?':"Let's try again and raise your score!"}`;
+ else if(last&&last.type==='note')r=` Last time you read the notes for ${T(last.title)}. Let's continue or test yourself!`;else r=" Let's start by reading the notes or trying a practice test.";
+ return `${w}, ${PR.name||'friend'}! How are you today?${r}`}
+ const h=new Date().getHours();const w=h<12?'Selamat pagi':h<15?'Selamat tengah hari':h<19?'Selamat petang':'Selamat malam';
+ const last=store.get('last',null);let r='';
+ if(last&&last.type==='quiz')r=` Kali terakhir awak buat ujian ${last.title} dan dapat ${last.p}%. ${last.p>=80?'Hebat! Cuba bab lain pula?':'Jom cuba lagi supaya markah naik!'}`;
+ else if(last&&last.type==='note')r=` Kali terakhir awak baca nota ${last.title}. Jom sambung atau uji diri!`;
+ else r=' Jom mula dengan baca nota atau cuba ujian latihan.';
+ return `${w}, ${PR.name||'kawan'}! Apa khabar hari ini?${r}`}
+function bubble(html){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="paper greet" role="dialog" aria-modal="true"><div style="display:flex;justify-content:flex-end">${lgBtn()}</div>${html}</div>`;document.body.appendChild(m);trDOM(m);return m}
+function showGreeting(){
+ if(!PR.name){const m=bubble(`<div class="gav">${avSVG(PR.av,110)}</div><div class="bub">${EN()?`Hi! I'm <b>${avName(PR.av)}</b>, your Add Math study buddy. What's your name?`:`Hai! Saya <b>${AV[PR.av][0]}</b>, kawan belajar Add Math awak. Siapa nama awak?`}</div>
+  <label class="f" for="nm">Nama</label><input id="nm" data-t maxlength="24" placeholder="Taip nama awak" autocomplete="off">
+  <label class="f">Pilih avatar</label><div class="avs">${Object.keys(AV).map(k=>`<button class="avb ${k===PR.av?'on':''}" data-av="${k}" aria-label="${AV[k][0]}">${avSVG(k,54)}<span>${AV[k][0]}</span></button>`).join('')}</div>
+  <div class="row" style="margin-top:14px"><button class="btn" data-ok>Jom mula!</button></div>`);
+  m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.av){PR.av=b.dataset.av;m.querySelectorAll('.avb').forEach(x=>x.classList.toggle('on',x===b));m.querySelector('.gav').innerHTML=avSVG(PR.av,110);m.querySelector('.bub b').textContent=avName(PR.av)}
+   if('lang' in b.dataset){const v=(m.querySelector('#nm').value||'');PR.lang=EN()?'ms':'en';store.set('prof',PR);m.remove();view();showGreeting();const n2=document.querySelector('#nm');if(n2)n2.value=v;return}
+   if('ok' in b.dataset){PR.name=(m.querySelector('#nm').value||'').trim().slice(0,24)||'Kawan';store.set('prof',PR);m.remove();view();showGreeting()}});return}
+ const t=greetText();const m=bubble(`<div class="gav bob">${avSVG(PR.av,120)}</div><div class="bub" data-nt>${esc(t)}</div><div class="row" style="margin-top:14px;justify-content:center"><button class="btn" data-ok>Jom belajar!</button><button class="btn o" data-say aria-label="Dengar sapaan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> Dengar</button></div>`);
+ SPOKEN=false;say(t);m.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&'lang' in b.dataset){PR.lang=EN()?'ms':'en';store.set('prof',PR);try{speechSynthesis.cancel()}catch(_){}m.remove();view();showGreeting();return}if(b&&'say' in b.dataset){say(t,true);return}if(!SPOKEN)say(t);if((b&&'ok' in b.dataset)||e.target===m)m.remove()})}
+const fmtT=s=>{s=Math.max(0,Math.round(s));return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+let TICK=null;
+function tick(){const Z=S.quiz;if(!Z||S.view!=='quiz'||Z.done){clearInterval(TICK);TICK=null;return}const el=document.getElementById('tm');const used=(Date.now()-Z.start)/1000;
+ if(Z.limit){const left=Z.limit-used;if(el){el.textContent=fmtT(left);el.parentElement.classList.toggle('low',left<=60)}if(left<=0){clearInterval(TICK);TICK=null;document.querySelectorAll('.modal').forEach(m=>m.remove());finish(true)}}
+ else if(el)el.textContent=fmtT(used)}
+function startTick(){clearInterval(TICK);TICK=setInterval(tick,500);tick()}
+
+const top=(back)=>`<div class="top ${back?'hb':''}">${back==='exit'?`<button class="btn o" data-exit aria-label="Keluar dari ujian">✕ Keluar</button>`:back?`<button class="btn o" data-go="${back}" aria-label="Kembali">← Kembali</button>`:''}<div class="logo">∫</div><b>Add Math Master</b><span class="sp"></span>${lgBtn()}${back==='exit'?'':`<button class="me" data-go="profile" aria-label="Profil dan tetapan">${avSVG(PR.av,38)}<span data-nt>${esc(PR.name||(EN()?'Profile':'Profil'))}</span></button>`}</div>`;
 const optHTML=(o,math)=>math?`$${o}$`:esc(o);
 
 function view(){
@@ -885,45 +1197,103 @@ function view(){
   h=top('home')+`<h2>Ujian Latihan</h2><p class="muted">Soalan dijana secara rawak setiap kali. Jawapan disembunyikan sehingga anda menghantar ujian.</p>
   <label class="f">Kategori</label><div class="tabs">${[['4','Tingkatan 4'],['5','Tingkatan 5'],['spm','SPM KSSM']].map(([k,t])=>`<button class="tab ${S.cat===k?'on':''}" data-cat="${k}">${t}${k!=='4'?'<span class="soon">· akan datang</span>':''}</button>`).join('')}</div>
   ${avail?`<label class="f">Pilih bab</label><div class="chips"><button class="chip ${S.sel==='all'?'on':''}" data-selch="all" style="--c:#4a5573"><i>★</i>Semua bab (campuran)${best['4-all']!=null?` · ${best['4-all']}%`:''}</button>${CH[4].map((t,i)=>`<button class="chip ${String(S.sel)===String(i+1)?'on':''}" data-selch="${i+1}" style="--c:${col(4,i+1)}"><i>${ICO[4][i]}</i>${i+1}. ${t}${best['4-'+(i+1)]!=null?` · ${best['4-'+(i+1)]}%`:''}</button>`).join('')}</div>
+  <label class="f">Bentuk soalan</label><div class="tabs"><button class="tab ${S.form==='obj'?'on':''}" data-form="obj">Objektif (pilih A–D)</button><button class="tab ${S.form==='sub'?'on':''}" data-form="sub">Subjektif (tulis jawapan)</button></div>
+  <p class="muted" style="margin:0">${S.form==='obj'?'Pilih satu jawapan daripada empat pilihan.':'Tulis jalan kerja dan jawapan sendiri. Jawapan nombor disemak automatik; jawapan ungkapan anda semak sendiri selepas hantar.'}</p>
+  <label class="f">Had masa</label><div class="tabs">${[[0,'Tanpa had (jam randik)'],[60,'1 min / soalan'],[120,'2 min / soalan'],[180,'3 min / soalan']].map(([k,t])=>`<button class="tab ${S.tl===k?'on':''}" data-tl="${k}">${t}</button>`).join('')}</div>
   <label class="f">Bilangan soalan</label><div class="tabs">${[10,20,30].map(c=>`<button class="tab ${S.count===c?'on':''}" data-count="${c}">${c} soalan</button>`).join('')}</div>
   <div style="margin-top:18px"><button class="btn" data-start>Mula Ujian</button></div>`
   :`<div class="paper" style="margin-top:10px"><b>${S.cat==='5'?'Tingkatan 5':'SPM KSSM'}: dalam pembinaan.</b><p class="muted">${S.cat==='5'?'Nota dan soalan 8 bab Tingkatan 5 akan ditambah dalam fasa seterusnya.':'Soalan gaya SPM (Kertas 1 &amp; Kertas 2) yang merangkumi topik Tingkatan 4 dan 5 akan ditambah selepas Tingkatan 5 siap.'}</p></div>`}`;
  }
+ else if(v==='profile'){
+  h=top('home')+`<h2>Profil &amp; Tetapan</h2><div class="paper">
+  <div class="score" style="gap:16px">${avSVG(PR.av,96)}<div class="bub" style="margin:0" data-nt>${EN()?`Hi ${esc(PR.name||'friend')}! I'm ${avName(PR.av)}.`:`Hai ${esc(PR.name||'kawan')}! Saya ${AV[PR.av][0]}.`}</div></div>
+  <label class="f">Bahasa / Language</label><div class="tabs" data-nt><button class="tab ${EN()?'':'on'}" data-setlang="ms">Bahasa Melayu</button><button class="tab ${EN()?'on':''}" data-setlang="en">English</button></div>
+  <label class="f" for="pnm">Nama</label><input id="pnm" data-pn maxlength="24" value="${esc(PR.name)}" placeholder="Nama anda">
+  <label class="f">Avatar saya</label><div class="avs">${Object.keys(AV).map(k=>`<button class="avb ${k===PR.av?'on':''}" data-pav="${k}">${avSVG(k,54)}<span>${AV[k][0]}</span></button>`).join('')}</div>
+  <label class="f">Warna tema</label><div class="ths">${THEMES.map(([k,n,c])=>`<button class="thb ${k===PR.th?'on':''}" data-th="${k}" style="--tc:${c}"><span class="sw"></span>${n}</button>`).join('')}</div>
+  <p class="muted" style="margin:8px 0 0">Warna tema menukar butang, tab dan penanda. Latar biru langit kekal.</p>
+  <label class="f">Sapaan suara harian</label><div class="tabs"><button class="tab ${PR.voice?'on':''}" data-voice="1">Hidup</button><button class="tab ${PR.voice?'':'on'}" data-voice="0">Mati</button><button class="tab" data-hello>Cuba sapaan</button></div>
+  <label class="f">Suara avatar</label><div class="tabs"><button class="tab ${PR.vg==='girl'?'on':''}" data-vg="girl">Perempuan</button><button class="tab ${PR.vg==='boy'?'on':''}" data-vg="boy">Lelaki</button><button class="tab" data-tryv>Dengar suara</button></div>
+  ${VOK?'':'<p class="muted" style="margin:0;color:var(--red)">Pelayar ini tidak menyokong suara.</p>'}
+  <p class="muted" style="margin:0">Avatar akan bertanya khabar dan mengingatkan pelajaran terakhir setiap kali app dibuka.</p></div>`;
+ }
  else if(v==='quiz'){
-  const Z=S.quiz,q=Z.qs[S.i],ans=Z.a;const done=ans.filter(x=>x!=null).length;
-  h=top()+`<div class="qhead"><span>${esc(Z.title)}</span><span>${done}/${Z.qs.length} dijawab</span></div><div class="bar"><i style="background:${S.sel==='all'?'var(--pen)':col(4,+S.sel)};width:${(S.i+1)/Z.qs.length*100}%"></i></div>
+  const Z=S.quiz,q=Z.qs[S.i],sub=Z.mode==='sub'&&!q.mcq;const done=Z.qs.filter((_,j)=>answered(Z,j)).length;
+  const body=sub?`<label class="f">Jalan kerja <span class="muted">(tulis dengan jari atau pen stylus, tidak wajib)</span></label>${padHTML()}
+   <details style="margin-top:8px" ${Z.w[S.i]?'open':''}><summary class="muted" style="cursor:pointer">Atau taip jalan kerja</summary><textarea id="iw" data-w rows="3" placeholder="Taip langkah pengiraan di sini…">${esc(Z.w[S.i])}</textarea></details>
+   <label class="f" for="it">Jawapan akhir</label><input id="it" data-t autocomplete="off" value="${esc(Z.t[S.i])}" placeholder="${q.num!=null?'Contoh: 12, -3.5 atau 3/4':'Contoh: x = 2, x = -3'}">
+   <p class="muted" style="margin:6px 0 0">${q.num!=null?'Taip nombor sahaja. Unit (cm, RM, °) tidak perlu. Pecahan boleh ditaip sebagai 3/4.':'Jawapan ini akan disemak sendiri: selepas hantar, anda bandingkan jawapan anda dengan jawapan betul.'}</p>`
+   :`<div class="opts">${q.opts.map((o,j)=>`<button class="opt ${Z.a[S.i]===j?'sel':''}" data-pick="${j}"><span class="L">${L[j]}</span><span>${optHTML(o,!q.text)}</span></button>`).join('')}</div>`;
+  h=top('exit')+`<div class="qhead"><span>${esc(Z.title)}</span><span class="timer ${Z.limit?'cd':''}" aria-live="off">${Z.limit?'Baki masa':'Masa'} <b id="tm">--:--</b></span></div><div class="qhead" style="margin-top:2px"><span></span><span>${done}/${Z.qs.length} dijawab</span></div><div class="bar"><i style="background:${S.sel==='all'?'var(--pen)':col(4,+S.sel)};width:${(S.i+1)/Z.qs.length*100}%"></i></div>
   <div class="paper" id="qb" style="--c:${col(4,q.ch)};border-top:6px solid ${col(4,q.ch)}"><div class="qhead"><span>Soalan ${S.i+1} daripada ${Z.qs.length}</span><span class="qtag" style="--c:${col(4,q.ch)}">Bab ${q.ch} · ${CH[4][q.ch-1]}</span></div>
-  <div class="qtext">${q.q}</div><div class="opts">${q.opts.map((o,j)=>`<button class="opt ${ans[S.i]===j?'sel':''}" data-pick="${j}"><span class="L">${L[j]}</span><span>${optHTML(o,!q.text)}</span></button>`).join('')}</div></div>
+  <div class="qtext">${q.q}</div>${body}</div>
   <div class="row" style="margin-top:14px"><button class="btn o" data-step="-1" ${S.i===0?'disabled':''}>‹ Sebelum</button>${S.i<Z.qs.length-1?`<button class="btn o" data-step="1">Seterus ›</button>`:''}<span style="flex:1"></span><button class="btn r" data-submit>Hantar Jawapan</button></div>
-  <div class="pal" aria-label="Senarai soalan">${Z.qs.map((_,j)=>`<button class="${ans[j]!=null?'a':''} ${j===S.i?'c':''}" data-jump="${j}">${j+1}</button>`).join('')}</div>`;
+  <div class="pal" aria-label="Senarai soalan">${Z.qs.map((_,j)=>`<button class="${answered(Z,j)?'a':''} ${j===S.i?'c':''}" data-jump="${j}">${j+1}</button>`).join('')}</div>`;
  }
  else if(v==='result'){
-  const Z=S.quiz,n=Z.qs.length,c=Z.qs.filter((q,j)=>Z.a[j]===q.ans).length,p=Math.round(c/n*100);
+  const Z=S.quiz,n=Z.qs.length,c=Z.qs.filter((_,j)=>isOk(Z,j)).length,pend=Z.qs.filter((_,j)=>pending(Z,j)).length,p=Math.round(c/n*100);
   const g=p>=90?'A+':p>=80?'A':p>=70?'A-':p>=65?'B+':p>=60?'B':p>=50?'C+':p>=45?'C':p>=40?'D':'E';
   const msg=p>=80?'Cemerlang! Teruskan usaha.':p>=50?'Bagus. Semak kesalahan dan cuba lagi.':'Jangan putus asa. Baca nota bab ini, kemudian cuba lagi.';
   const C=2*Math.PI*52;
-  h=top()+`<h2>Keputusan</h2><div class="paper"><div class="score"><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="${p>=50?'var(--ok)':'var(--red)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-family="Lexend" font-size="26" font-weight="700" fill="var(--ink)">${p}%</text><text x="60" y="80" text-anchor="middle" font-family="Lexend" font-size="14" fill="var(--mute)">Gred ${g}</text></svg>
-  <div><div class="lex" style="font-size:22px;font-weight:600">${c} / ${n} betul</div><p class="muted" style="margin:4px 0 0">${esc(Z.title)}</p><p style="margin:6px 0 0">${msg}</p></div></div>
-  <div class="row" style="margin-top:16px"><button class="btn r" data-rev="wrong" ${c===n?'disabled':''}>Lihat Kesalahan (${n-c})</button><button class="btn o" data-rev="all">Semak Semua Soalan</button></div>
+  h=top()+`<h2>Keputusan</h2><div class="avsay">${avSVG(PR.av,72)}<div class="bub" data-nt>${esc(EN()?(p>=80?`Congratulations ${PR.name||''}! Excellent score.`:p>=50?`Good job ${PR.name||''}! Check your mistakes and your score will go up.`:`It's okay ${PR.name||''}, everyone learns from mistakes. Let's check the working!`):(p>=80?`Tahniah ${PR.name||''}! Markah awak cemerlang.`:p>=50?`Bagus ${PR.name||''}! Semak kesalahan, nanti markah naik lagi.`:`Tak apa ${PR.name||''}, semua orang belajar daripada kesilapan. Jom semak cara kerja!`))}</div></div><div class="paper"><div class="score"><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="${p>=50?'var(--ok)':'var(--red)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-family="Lexend" font-size="26" font-weight="700" fill="var(--ink)">${p}%</text><text x="60" y="80" text-anchor="middle" font-family="Lexend" font-size="14" fill="var(--mute)">Gred ${g}</text></svg>
+  <div><div class="lex" style="font-size:22px;font-weight:600">${c} / ${n} betul</div><p class="muted" style="margin:4px 0 0">${esc(Z.title)}</p><p class="muted" style="margin:2px 0 0">Masa digunakan: <b>${fmtT(Z.used||0)}</b>${Z.limit?` daripada ${fmtT(Z.limit)}`:''}${Z.timeout?' · <b style="color:var(--red)">Masa tamat</b>':''}</p><p style="margin:6px 0 0">${pend?`<b>${pend}</b> jawapan perlu anda semak sendiri. Markah akan dikemas kini selepas anda menandanya.`:msg}</p></div></div>
+  ${pend?`<div class="row" style="margin-top:16px"><button class="btn" style="background:#b8860b;border-color:#b8860b" data-rev="pending">Semak Sendiri (${pend})</button></div>`:''}
+  <div class="row" style="margin-top:${pend?10:16}px"><button class="btn r" data-rev="wrong" ${c===n?'disabled':''}>Lihat Kesalahan (${n-c-pend})</button><button class="btn o" data-rev="all">Semak Semua Soalan</button></div>
   <div class="row" style="margin-top:10px"><button class="btn" data-again>Ujian Baru (soalan rawak lain)</button><button class="btn o" data-go="setup">Tukar Bab</button></div></div>`;
  }
  else if(v==='review'){
-  const Z=S.quiz;const idx=Z.qs.map((_,j)=>j).filter(j=>S.review==='all'||Z.a[j]!==Z.qs[j].ans);
-  h=top('result')+`<h2>${S.review==='all'?'Semakan Semua Soalan':'Kesalahan Jawapan'}</h2><div class="tabs"><button class="tab ${S.review==='wrong'?'on':''}" data-rev="wrong">Salah sahaja</button><button class="tab ${S.review==='all'?'on':''}" data-rev="all">Semua</button></div>
-  ${idx.length?'':'<p>Tiada kesalahan. Tahniah!</p>'}
-  ${idx.map(j=>{const q=Z.qs[j],my=Z.a[j],ok=my===q.ans,op=!!S.open[j];
-   return `<div class="res ${ok?'k':'w'}"><div class="qhead"><span><span class="qtag" style="--c:${col(4,q.ch)}">Bab ${q.ch}</span> Soalan ${j+1}</span><span class="stamp ${my==null?'s':ok?'k':'w'}">${my==null?'Tidak dijawab':ok?'✓ Betul':'✗ Salah'}</span></div>
-   <div class="qtext">${q.q}</div><div class="opts">${q.opts.map((o,k)=>{let cl='';let tg='';if(k===my&&!ok){cl='wrong';tg='Jawapan anda'}if(op&&k===q.ans){cl='right';tg=k===my?'Jawapan anda · Betul':'Jawapan betul'}else if(k===my&&ok){cl='right';tg='Jawapan anda · Betul'}
-    return `<div class="opt ${cl}"><span class="L">${L[k]}</span><span>${optHTML(o,!q.text)}</span>${tg?`<span class="tag">${tg}</span>`:''}</div>`}).join('')}</div>
+  const Z=S.quiz;const idx=Z.qs.map((_,j)=>j).filter(j=>S.review==='all'||(S.review==='pending'?pending(Z,j):!isOk(Z,j)&&!pending(Z,j)));
+  const T={all:'Semakan Semua Soalan',wrong:'Kesalahan Jawapan',pending:'Semak Sendiri'};
+  h=top('result')+`<h2>${T[S.review]}</h2><div class="tabs"><button class="tab ${S.review==='wrong'?'on':''}" data-rev="wrong">Salah sahaja</button>${Z.mode==='sub'?`<button class="tab ${S.review==='pending'?'on':''}" data-rev="pending">Semak sendiri</button>`:''}<button class="tab ${S.review==='all'?'on':''}" data-rev="all">Semua</button></div>
+  ${idx.length?'':`<p>${S.review==='pending'?'Semua jawapan telah disemak.':'Tiada kesalahan. Tahniah!'}</p>`}
+  ${idx.map(j=>{const q=Z.qs[j],sub=Z.mode==='sub'&&!q.mcq,op=!!S.open[j],pe=pending(Z,j),ok=isOk(Z,j);
+   const un=!answered(Z,j);let body;
+   if(sub){body=`<div class="mine ${pe?'':ok?'k':'w'}"><b class="lex">Jawapan anda:</b> ${un?'<i>Tidak dijawab</i>':`<span data-nt>${esc(Z.t[j])}</span>`}${hasInk(Z.d[j])?`<div class="wk"><b class="lex">Tulisan anda:</b><canvas class="pad ro" data-ro="${j}"></canvas></div>`:''}${Z.w[j].trim()?`<div class="wk"><b class="lex">Jalan kerja anda:</b><pre data-nt>${esc(Z.w[j])}</pre></div>`:''}</div>`+
+     (op?`<div class="right-ans"><b class="lex">Jawapan betul:</b> ${optHTML(q.opts[q.ans],!q.text)}</div>`:'')+
+     (op&&q.num==null&&!un?`<div class="selfm"><span>Adakah jawapan anda sama dengan jawapan betul?</span><div class="row"><button class="btn ${Z.self[j]===true?'':'o'}" style="--x:1" data-self="${j}:1">✓ Ya, betul</button><button class="btn ${Z.self[j]===false?'r':'o'}" data-self="${j}:0">✗ Tidak, salah</button></div></div>`:'');}
+   else{const my=Z.a[j];body=`<div class="opts">${q.opts.map((o,k)=>{let cl='';let tg='';if(k===my&&!ok){cl='wrong';tg='Jawapan anda'}if(op&&k===q.ans){cl='right';tg=k===my?'Jawapan anda · Betul':'Jawapan betul'}else if(k===my&&ok){cl='right';tg='Jawapan anda · Betul'}
+    return `<div class="opt ${cl}"><span class="L">${L[k]}</span><span>${optHTML(o,!q.text)}</span>${tg?`<span class="tag">${tg}</span>`:''}</div>`}).join('')}</div>${hasInk(Z.d[j])?`<div class="wk"><b class="lex">Kertas conteng anda:</b><canvas class="pad ro" data-ro="${j}"></canvas></div>`:''}`}
+   const st=un?['s','Tidak dijawab']:pe?['p','Semak sendiri']:ok?['k','✓ Betul']:['w','✗ Salah'];
+   return `<div class="res ${pe?'p':ok?'k':'w'}"><div class="qhead"><span><span class="qtag" style="--c:${col(4,q.ch)}">Bab ${q.ch}</span> Soalan ${j+1}</span><span class="stamp ${st[0]}">${st[1]}</span></div>
+   <div class="qtext">${q.q}</div>${body}
    <div class="row" style="margin-top:10px"><button class="btn ${op?'o':''}" data-open="${j}">${op?'Sembunyikan jawapan':'Tunjuk Jawapan & Cara Kerja'}</button></div>
-   ${op?`<div class="steps"><b class="lex">Jawapan: ${L[q.ans]}</b><div class="sol">${(()=>{const [k,g]=q.key.split('#');const F=(FORM[k]||[])[+g];return F?`<aside class="form"><span class="wt">Formula yang digunakan</span><ul>${F.map(x=>`<li>${x}</li>`).join('')}</ul></aside>`:''})()}<div><div class="way"><span class="wt">Cara 1 · Kaedah biasa</span><ol>${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>${q.calc?`<div class="way calc"><span class="wt">Cara 2 · Guna kalkulator (Casio fx-570EX / 991EX)</span><ol>${q.calc.map(s=>`<li>${s}</li>`).join('')}</ol></div>`:''}</div></div></div>`:''}</div>`}).join('')}
+   ${op?`<div class="steps">${sub?'':`<b class="lex">Jawapan: ${L[q.ans]}</b>`}<div class="sol">${(()=>{const [k,g]=q.key.split('#');const F=(FORM[k]||[])[+g];return F?`<aside class="form"><span class="wt">Formula yang digunakan</span><ul>${F.map(x=>`<li>${x}</li>`).join('')}</ul></aside>`:''})()}<div><div class="way"><span class="wt">Cara 1 · Kaedah biasa</span><ol>${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>${q.calc?`<div class="way calc"><span class="wt">Cara 2 · Guna kalkulator (Casio fx-570EX / 991EX)</span><ol>${q.calc.map(s=>`<li>${s}</li>`).join('')}</ol></div>`:''}</div></div></div>`:''}</div>`}).join('')}
   <div class="row"><button class="btn" data-again>Ujian Baru (soalan rawak lain)</button><button class="btn o" data-go="result">Kembali ke Keputusan</button></div>`;
  }
- app.innerHTML=h;
- if(v==='note'){const nb=document.getElementById('nb');nb.appendChild(document.getElementById(`n${S.ft}-${S.ch}`).content.cloneNode(true))}
+ app.innerHTML=h;document.documentElement.lang=EN()?'en':'ms';trDOM(app);drawPads();if(v==='quiz'&&!TICK)startTick();
+ if(v==='note'){const nb=document.getElementById('nb');nb.appendChild((EN()&&document.getElementById(`e${S.ft}-${S.ch}`)||document.getElementById(`n${S.ft}-${S.ch}`)).content.cloneNode(true))}
  tex(app);
 }
 
+function parseAns(str){let s=String(str).replace(/\\text\{[^}]*\}/g,'').replace(/\^\\circ/g,'').replace(/\\[ ,;]/g,'').replace(/\^2/g,'').replace(/\s/g,'').replace(/^[a-z]=/,'');
+ if(/^-?\d+(\.\d+)?$/.test(s)){const d=(s.split('.')[1]||'').length;return {v:+s,tol:d===0?1e-9:d===1?0.051:0.011}}
+ const m=s.match(/^(-?)\\frac\{(\d+)\}\{(\d+)\}$/);if(m)return {v:(m[1]?-1:1)*m[2]/m[3],tol:0.006};return null}
+function parseIn(str){let s=String(str).trim().replace(/[−–]/g,'-').replace(/,/g,'.').replace(/RM|cm|unit|°|\^2|²|\s/gi,'').replace(/^[a-z]=/i,'');
+ if(/^-?\d*\.?\d+$/.test(s))return +s;const m=s.match(/^(-?\d+)\/(\d+)$/);if(m&&+m[2])return m[1]/m[2];return null}
+const answered=(Z,j)=>(Z.mode==='sub'&&!Z.qs[j].mcq)?Z.t[j].trim()!=='':Z.a[j]!=null;
+const pending=(Z,j)=>Z.mode==='sub'&&!Z.qs[j].mcq&&Z.qs[j].num==null&&Z.t[j].trim()!==''&&Z.self[j]==null;
+function isOk(Z,j){const q=Z.qs[j];if(Z.mode!=='sub'||q.mcq)return Z.a[j]===q.ans;
+ if(q.num!=null){const v=parseIn(Z.t[j]);return v!=null&&Math.abs(v-q.num)<=q.tol}return Z.self[j]===true}
+const IC={pen:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4L8 20H4v-4z"/><path d="M14 6l4 4"/></svg>',
+ er:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h13"/><path d="M3.5 14.5l9-9a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8L11 19H7z"/><path d="M8.5 9.5l6 6"/></svg>'};
+const PENC=[['#1b2a4a','Hitam'],['#2140c9','Biru'],['#d1253a','Merah']];
+function padHTML(){const P=S.pen;return `<div class="padw"><div class="tools" role="toolbar" aria-label="Alat tulis">
+ <button class="tl ${P.t==='pen'?'on':''}" data-tool="pen">${IC.pen}Pen</button><button class="tl ${P.t==='er'?'on':''}" data-tool="er">${IC.er}Pemadam</button>
+ <span class="sep"></span>${PENC.map(([c,n])=>`<button class="tl dotb ${P.t==='pen'&&P.c===c?'on':''}" data-pc="${c}" aria-label="Warna ${n}"><span class="dot" style="background:${c}"></span></button>`).join('')}
+ <span class="sep"></span><button class="tl" data-undo>↶ Undo</button><button class="tl" data-clr>Padam semua</button></div><canvas class="pad" aria-label="Ruang tulisan tangan"></canvas></div>`}
+const hasInk=l=>{if(!l)return false;let n=0;for(const s of l){if(s.clr)n=0;else n++}return n>0};
+function padSize(cv){const W=cv.clientWidth||300,H=Math.round(W*0.62);cv.style.height=H+'px';const r=window.devicePixelRatio||1;cv.width=Math.round(W*r);cv.height=Math.round(H*r);const x=cv.getContext('2d');x.setTransform(r,0,0,r,0,0);return {x,W}}
+function seg(x,s,W,from){x.globalCompositeOperation=s.er?'destination-out':'source-over';x.strokeStyle=s.c;x.lineWidth=s.w*W/600;x.lineCap='round';x.lineJoin='round';
+ const p=s.p,st=Math.max(0,from-1);x.beginPath();x.moveTo(p[st][0]*W,p[st][1]*W);if(p.length===1)x.lineTo(p[0][0]*W+0.1,p[0][1]*W);for(let i=st+1;i<p.length;i++)x.lineTo(p[i][0]*W,p[i][1]*W);x.stroke();x.globalCompositeOperation='source-over'}
+function drawStrokes(cv,l){const {x,W}=padSize(cv);for(const s of l){if(s.clr){x.clearRect(0,0,cv.width,cv.height);continue}seg(x,s,W,0)}return W}
+function drawPads(){const Z=S.quiz;if(!Z)return;
+ app.querySelectorAll('canvas.pad.ro').forEach(cv=>drawStrokes(cv,Z.d[+cv.dataset.ro]));
+ const cv=app.querySelector('canvas.pad:not(.ro)');if(!cv||S.view!=='quiz')return;const l=Z.d[S.i];drawStrokes(cv,l);let cur=null,W=0;
+ const pt=e=>{const r=cv.getBoundingClientRect();W=r.width;return [(e.clientX-r.left)/W,(e.clientY-r.top)/W]};
+ cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}const er=S.pen.t==='er';cur={c:S.pen.c,w:er?28:3.2,er,p:[pt(e)]};l.push(cur);seg(cv.getContext('2d'),cur,W,0)};
+ cv.onpointermove=e=>{if(!cur)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs)cur.p.push(pt(ev));seg(cv.getContext('2d'),cur,W,cur.p.length-evs.length)};
+ cv.onpointerup=cv.onpointercancel=cv.onpointerleave=()=>{cur=null}}
+window.addEventListener('resize',()=>{if(S.view==='quiz'||S.view==='review')drawPads()});
 function makeQuiz(){
  const keys=S.sel==='all'?CH[4].map((_,i)=>'4-'+(i+1)):['4-'+S.sel];
  const qs=[];const used=new Set();let guard=0;
@@ -931,24 +1301,25 @@ function makeQuiz(){
  while(qs.length<S.count&&guard++<S.count*40){
   const pool=shuffle([...bag]);for(const it of pool){if(qs.length>=S.count)break;
    const per=qs.filter(x=>x.key===it.k+'#'+it.gi).length;if(per>=Math.ceil(S.count/bag.length)+1)continue;
-   try{const q=it.g();const sig=q.q;if(used.has(sig))continue;used.add(sig);q.ch=+it.k.split('-')[1];q.key=it.k+'#'+it.gi;qs.push(q)}catch(e){}}
+   try{const q=it.g();const sig=q.q;if(used.has(sig))continue;used.add(sig);q.ch=+it.k.split('-')[1];q.key=it.k+'#'+it.gi;q.mcq=q.q.includes('manakah');const pa=parseAns(q.opts[q.ans]);q.num=pa?pa.v:null;q.tol=pa?pa.tol:0;qs.push(q)}catch(e){}}
  }
  shuffle(qs);
- S.quiz={qs,a:Array(qs.length).fill(null),title:S.sel==='all'?'Tingkatan 4 · Semua bab':`Tingkatan 4 · Bab ${S.sel}: ${CH[4][S.sel-1]}`,key:S.sel==='all'?'4-all':'4-'+S.sel};
+ const N=qs.length;S.quiz={start:Date.now(),limit:S.tl*N,done:false,d:Array.from({length:N},()=>[]),qs,mode:S.form,a:Array(N).fill(null),t:Array(N).fill(''),w:Array(N).fill(''),self:Array(N).fill(null),title:(S.sel==='all'?'Tingkatan 4 · Semua bab':`Tingkatan 4 · Bab ${S.sel}: ${CH[4][S.sel-1]}`)+(S.form==='sub'?' · Subjektif':' · Objektif'),key:S.sel==='all'?'4-all':'4-'+S.sel};
  S.i=0;S.open={};S.view='quiz';
 }
-function finish(){
- const Z=S.quiz,c=Z.qs.filter((q,j)=>Z.a[j]===q.ans).length,p=Math.round(c/Z.qs.length*100);
+function finish(timeout){
+ const Z=S.quiz;if(Z.done)return;Z.done=true;Z.used=Math.min((Date.now()-Z.start)/1000,Z.limit||1e9);Z.timeout=!!timeout;clearInterval(TICK);TICK=null;
+ const c=Z.qs.filter((_,j)=>isOk(Z,j)).length,p=Math.round(c/Z.qs.length*100);store.set('last',{type:'quiz',title:Z.title.split(' · ').slice(0,2).join(' · '),p});
  const best=store.get('best',{});if(best[Z.key]==null||p>best[Z.key]){best[Z.key]=p;store.set('best',best)}
  S.view='result';S.review='wrong';S.open={};view();window.scrollTo(0,0);
 }
-function modal(html,onOk){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="paper" role="dialog" aria-modal="true">${html}<div class="row" style="margin-top:14px"><button class="btn r" data-ok>Ya, hantar</button><button class="btn o" data-x>Teruskan menjawab</button></div></div>`;
- document.body.appendChild(m);m.querySelector('[data-x]').focus();m.addEventListener('click',e=>{if(e.target.closest('[data-ok]')){m.remove();onOk()}else if(e.target.closest('[data-x]')||e.target===m)m.remove()})}
+function modal(html,onOk,okL='Ya, hantar'){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="paper" role="dialog" aria-modal="true">${html}<div class="row" style="margin-top:14px"><button class="btn r" data-ok>${okL}</button><button class="btn o" data-x>Teruskan menjawab</button></div></div>`;
+ document.body.appendChild(m);trDOM(m);m.querySelector('[data-x]').focus();m.addEventListener('click',e=>{if(e.target.closest('[data-ok]')){m.remove();onOk()}else if(e.target.closest('[data-x]')||e.target===m)m.remove()})}
 
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.go){S.view=d.go;view();window.scrollTo(0,0)}
  else if(d.ft){S.ft=+d.ft;view()}
- else if(d.note){S.ch=+d.note;S.view='note';view();window.scrollTo(0,0)}
+ else if(d.note){S.ch=+d.note;store.set('last',{type:'note',title:`Tingkatan ${S.ft} Bab ${S.ch}: ${CH[S.ft][S.ch-1]}`});S.view='note';view();window.scrollTo(0,0)}
  else if(d.nav){S.ch+=+d.nav;view();window.scrollTo(0,0)}
  else if(d.quizch){if(S.ft!==4)return;S.cat='4';S.sel=d.quizch;makeQuiz();view();window.scrollTo(0,0)}
  else if(d.cat){S.cat=d.cat;view()}
@@ -958,15 +1329,32 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dis
  else if(d.pick!=null){S.quiz.a[S.i]=+d.pick;view()}
  else if(d.step){S.i+=+d.step;view()}
  else if(d.jump){S.i=+d.jump;view()}
- else if('submit' in d){const left=S.quiz.a.filter(x=>x==null).length;modal(left?`<h2>Hantar ujian?</h2><p>Masih ada <b>${left}</b> soalan belum dijawab. Soalan yang tidak dijawab dikira salah.</p>`:`<h2>Hantar ujian?</h2><p>Semua soalan telah dijawab. Jawapan akan disemak sekarang.</p>`,finish)}
+ else if(d.form){S.form=d.form;view()}
+ else if('exit' in d){modal(`<h2>Keluar dari ujian?</h2><p>Jawapan anda <b>tidak akan dihantar</b> dan tidak disimpan. Timer akan dihentikan.</p>`,()=>{const Z=S.quiz;if(Z){Z.done=true}clearInterval(TICK);TICK=null;S.quiz=null;S.view='setup';view();window.scrollTo(0,0)},'Ya, keluar')}
+ else if(d.tl!=null){S.tl=+d.tl;view()}
+ else if(d.pav){PR.av=d.pav;store.set('prof',PR);view()}
+ else if(d.th){PR.th=d.th;store.set('prof',PR);applyTheme();view()}
+ else if(d.voice){PR.voice=d.voice==='1';store.set('prof',PR);view()}
+ else if('hello' in d){showGreeting()}
+ else if(d.vg){PR.vg=d.vg;store.set('prof',PR);view();say(EN()?`Hi ${PR.name||''}! I'm ${avName(PR.av)}. Let's learn Additional Mathematics!`:`Hai ${PR.name||''}! Saya ${AV[PR.av][0]}. Jom belajar Matematik Tambahan!`,true)}
+ else if('tryv' in d){say(EN()?`Hi ${PR.name||''}! I'm ${avName(PR.av)}. Let's learn Additional Mathematics!`:`Hai ${PR.name||''}! Saya ${AV[PR.av][0]}. Jom belajar Matematik Tambahan!`,true)}
+ else if(d.setlang){PR.lang=d.setlang;store.set('prof',PR);view()}
+ else if('lang' in d){PR.lang=EN()?'ms':'en';store.set('prof',PR);view()}
+ else if(d.tool){S.pen.t=d.tool;view()}
+ else if(d.pc){S.pen.c=d.pc;S.pen.t='pen';view()}
+ else if('undo' in d){S.quiz.d[S.i].pop();drawPads()}
+ else if('clr' in d){const l=S.quiz.d[S.i];if(hasInk(l))l.push({clr:true});drawPads()}
+ else if('scr' in d){S.scr=!S.scr;view()}
+ else if(d.self){const [j,v]=d.self.split(':');S.quiz.self[+j]=v==='1';const Z=S.quiz,pc=Math.round(Z.qs.filter((_,k)=>isOk(Z,k)).length/Z.qs.length*100),best=store.get('best',{});if(best[Z.key]==null||pc>best[Z.key]){best[Z.key]=pc;store.set('best',best)}view()}
+ else if('submit' in d){const left=S.quiz.qs.filter((_,j)=>!answered(S.quiz,j)).length;modal(left?`<h2>Hantar ujian?</h2><p>Masih ada <b>${left}</b> soalan belum dijawab. Soalan yang tidak dijawab dikira salah.</p>`:`<h2>Hantar ujian?</h2><p>Semua soalan telah dijawab. Jawapan akan disemak sekarang.</p>`,finish)}
  else if(d.rev){S.review=d.rev;S.view='review';view();window.scrollTo(0,0)}
  else if(d.open!=null){S.open[d.open]=!S.open[d.open];view();const el=app.querySelectorAll('.res');}
  else if('again' in d){makeQuiz();view();window.scrollTo(0,0)}
 });
-app.addEventListener('change',e=>{if(e.target.id==='selc')S.sel=e.target.value});
-document.addEventListener('keydown',e=>{if(S.view!=='quiz'||document.querySelector('.modal'))return;const k=e.key.toUpperCase();const j=L.indexOf(k);
+app.addEventListener('input',e=>{const t=e.target;if('pn' in t.dataset){PR.name=t.value.trim().slice(0,24);store.set('prof',PR);const me=app.querySelector('.me span');if(me)me.textContent=PR.name||'Profil';return}if(!S.quiz||S.view!=='quiz')return;if('t' in t.dataset){S.quiz.t[S.i]=t.value;const pb=app.querySelectorAll('.pal button')[S.i];if(pb)pb.classList.toggle('a',t.value.trim()!=='');}else if('w' in t.dataset)S.quiz.w[S.i]=t.value});
+document.addEventListener('keydown',e=>{if(S.view!=='quiz'||document.querySelector('.modal')||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toUpperCase();const j=L.indexOf(k);
  if(j>=0&&j<4){S.quiz.a[S.i]=j;view()}else if(e.key==='ArrowRight'&&S.i<S.quiz.qs.length-1){S.i++;view()}else if(e.key==='ArrowLeft'&&S.i>0){S.i--;view()}});
-view();
+view();showGreeting();
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" defer></script>
