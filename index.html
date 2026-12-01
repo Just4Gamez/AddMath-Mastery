@@ -87,6 +87,16 @@ select{font:16px inherit;padding:10px;border-radius:10px;border:1.5px solid var(
 .modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:9}
 .modal .paper{max-width:420px}
 .muted{color:var(--mute);font-size:15px}
+.way{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px;background:var(--card)}
+.way.calc{background:#f3f6fb;border-color:#9fb3d6}
+.wt{display:inline-block;font:600 13px Lexend;color:#fff;background:var(--pen);border-radius:999px;padding:3px 12px}.calc .wt{background:#2b2f36}
+kbd{display:inline-block;min-width:26px;padding:1px 7px;margin:1px 1px;border-radius:6px;background:#2b2f36;color:#fff;font:600 13px/1.6 Lexend,system-ui;text-align:center;box-shadow:0 2px 0 #000;white-space:nowrap}
+code.cin{background:#d9e8d0;color:#1d2a14;border:1px solid #a9bf99;border-radius:6px;padding:2px 7px;font:15px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.sol{display:grid;gap:12px;margin-top:10px}
+.sol .way:first-child{margin-top:0}
+@media(min-width:760px){.sol{grid-template-columns:minmax(0,1fr) minmax(0,280px)}.sol .form{order:2;position:sticky;top:12px;align-self:start}}
+.form{background:#fff6d6;border:2px solid #e8b931;border-radius:12px;padding:10px 14px;color:#2a2410}
+.form .wt{background:#b8860b}.form ul{margin:8px 0 0;padding-left:18px}.form li{margin:6px 0;overflow-x:auto}
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 .card.ch{--c:var(--pen);background:color-mix(in srgb,var(--c) 11%,var(--card));border-color:color-mix(in srgb,var(--c) 40%,transparent);border-width:2px}
 .card.ch:hover{border-color:var(--c)}.card.ch .n{color:var(--c)}
@@ -120,11 +130,23 @@ window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{font
 <li>Tatatanda: $f : x \to 2x+1$ atau $f(x) = 2x+1$. Domain = set objek, kodomain = set sasaran, julat = set imej sebenar.</li>
 <li>Fungsi nilai mutlak: $|f(x)| = f(x)$ jika $f(x)\ge 0$, dan $|f(x)| = -f(x)$ jika $f(x) < 0$.</li>
 </ul>
+<h3>Fungsi Diskret dan Fungsi Selanjar</h3>
+<ul><li><b>Fungsi diskret:</b> domainnya terdiri daripada nilai-nilai berasingan (contohnya integer), jadi graf ialah titik-titik.</li>
+<li><b>Fungsi selanjar:</b> domainnya ialah selang nombor nyata, jadi graf ialah garis atau lengkung licin tanpa putus.</li>
+<li>Pada garis nombor: bulatan penuh ● bermaksud nilai itu <b>termasuk</b>, bulatan kosong ○ bermaksud <b>tidak termasuk</b>.</li></ul>
+<h3>Fungsi Tidak Tertakrif</h3>
+<p>Fungsi berbentuk pecahan tidak tertakrif apabila penyebutnya sifar. Contoh: $f(x) = \dfrac{4}{2x - 6}$ tidak tertakrif apabila $x = 3$, jadi ditulis $x \ne 3$. Graf $y = \dfrac{1}{x - h}$ terputus pada $x = h$.</p>
+<h3>Imej, Objek, Domain dan Julat</h3>
+<ul><li>Cari <b>imej</b>: gantikan objek ke dalam $f(x)$. Cari <b>objek</b>: selesaikan $f(x) = \text{imej}$.</li>
+<li>Bagi fungsi nilai mutlak, $|ax + b| = k$ memberi <b>dua</b> objek: $ax + b = k$ atau $ax + b = -k$.</li>
+<li><b>Julat untuk domain tertentu:</b> kira $f(x)$ pada kedua-dua hujung domain dan pada titik pusingan atau titik sifar (jika berada dalam domain). Lakar graf untuk pastikan nilai terkecil dan terbesar.</li></ul>
+<div class="ex"><b>Contoh:</b> $f(x) = 2x^2 - 1$ untuk $-2 \le x \le 3$. Titik minimum $(0, -1)$ berada dalam domain. $f(-2) = 7$ dan $f(3) = 17$. Julat: $-1 \le f(x) \le 17$.</div>
 <h3>1.2 Fungsi Gubahan</h3>
 <div class="box">$fg(x) = f[g(x)]$ &nbsp;—&nbsp; kerjakan $g$ dahulu, kemudian $f$.<br>Secara amnya $fg(x) \ne gf(x)$. &nbsp; $f^2(x) = ff(x)$.</div>
 <div class="ex"><b>Contoh:</b> $f(x)=3x-1$, $g(x)=x^2$. Maka $fg(x) = 3x^2 - 1$ dan $gf(x) = (3x-1)^2$.</div>
 <ul><li>Jika diberi $fg(x)$ dan $f(x)$, cari $g(x)$ dengan menggantikan $g(x)$ ke dalam $f$ lalu selesaikan.</li>
 <li>Jika diberi $fg(x)$ dan $g(x)$, cari $f(x)$ dengan menggunakan gantian $u = g(x)$.</li></ul>
+<div class="ex"><b>Menyelesaikan $fg(x) = gf(x)$:</b> $f(x) = x + 1$, $g(x) = x^2$.<br>$x^2 + 1 = (x + 1)^2 \Rightarrow x^2 + 1 = x^2 + 2x + 1 \Rightarrow x = 0$.</div>
 <h3>1.3 Fungsi Songsang</h3>
 <ul>
 <li>$f^{-1}$ wujud hanya jika $f$ ialah fungsi <b>satu-dengan-satu</b> (ujian garis mengufuk).</li>
@@ -133,6 +155,16 @@ window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{font
 </ul>
 <div class="box"><b>Langkah mencari $f^{-1}(x)$:</b> tulis $y = f(x)$ → ungkapkan $x$ dalam sebutan $y$ → tukar $y$ kepada $x$.</div>
 <div class="ex"><b>Contoh:</b> $f(x) = \dfrac{x+4}{3}$. Biar $y = \dfrac{x+4}{3}$ ⇒ $x = 3y - 4$. Maka $f^{-1}(x) = 3x - 4$.</div>
+<h3>Sifat-sifat Fungsi Songsang</h3>
+<ul><li><b>Ujian garis mengufuk:</b> jika setiap garis mengufuk memotong graf pada <b>satu titik sahaja</b>, fungsi itu satu-dengan-satu dan mempunyai fungsi songsang. Contohnya $f(x) = x^2$ tiada songsang kerana $f(-2) = f(2)$.</li>
+<li>Domain $f^{-1}$ = julat $f$, dan julat $f^{-1}$ = domain $f$.</li>
+<li>Jika titik $(a, b)$ terletak pada graf $f$, maka titik $(b, a)$ terletak pada graf $f^{-1}$.</li>
+<li>Untuk cari $f^{-1}(k)$ tanpa mencari $f^{-1}(x)$: selesaikan $f(y) = k$.</li>
+<li>$(gf)^{-1}(x) = f^{-1}g^{-1}(x)$, dan $f^{-1}f(x) = ff^{-1}(x) = x$ (fungsi identiti).</li></ul>
+<div class="ex"><b>Songsang bagi fungsi pecahan:</b> $f(x) = \dfrac{2x + 1}{x - 3},\ x \ne 3$.<br>
+Katakan $f(y) = x$: $\dfrac{2y + 1}{y - 3} = x \Rightarrow 2y + 1 = xy - 3x \Rightarrow xy - 2y = 3x + 1 \Rightarrow y(x - 2) = 3x + 1$.<br>
+Maka $f^{-1}(x) = \dfrac{3x + 1}{x - 2},\ x \ne 2$.</div>
+<div class="box"><b>Tip:</b> bagi $f(x) = \dfrac{ax + b}{cx + d}$, songsangnya ialah $f^{-1}(x) = \dfrac{-dx + b}{cx - a}$: tukar tempat $a$ dan $d$, dan tukar tanda kedua-duanya.</div>
 <h3>1.4 Mencari Fungsi daripada Fungsi Gubahan</h3>
 <p><b>Kes I: diberi $fg(x)$ dan $f(x)$, cari $g(x)$.</b> Tulis $fg(x) = f[g(x)]$ dengan $g(x)$ sebagai satu unit, kemudian ungkapkan $g(x)$.</p>
 <div class="ex"><b>Contoh:</b> $f(x) = 2x + 3$ dan $fg(x) = 6x^2 - 1$.<br>$2g(x) + 3 = 6x^2 - 1 \Rightarrow g(x) = 3x^2 - 2$.</div>
@@ -321,12 +353,21 @@ const I='\\underset{\\sim}{i}',J='\\underset{\\sim}{j}';
 const vecL=(x,y)=>ex([[x,I],[y,J]]);
 const half=n=>n%2===0?String(n/2):(n/2).toFixed(1);
 // Build question. opts: math strings (rendered in $..$) unless o.text
+let CC=null;
+const kb=t=>`<kbd>${t}</kbd>`,ci=t=>`<code class="cin">${t}</code>`;
+const sg=n=>n<0?`−${-n}`:`+${n}`;
+const cx=(a,v)=>a===1?v:a===-1?'−'+v:(a<0?'−'+(-a):a)+v;
+const CK=(e,x,o)=>[`Taip ${ci(e)} (huruf x guna kekunci ${kb('x')})`,`Tekan ${kb('CALC')}, masukkan x = ${x}, tekan ${kb('=')}`,`Paparan: <b>${o}</b>`];
+const SV=(e,o)=>[`Taip persamaan ${ci(e)} (tanda = guna ${kb('ALPHA')} ${kb('CALC')})`,`Tekan ${kb('SHIFT')} ${kb('CALC')} (SOLVE), kemudian ${kb('=')}`,`Paparan: x = <b>${o}</b>`];
+const PL=(a,b,c)=>[`Tekan ${kb('MENU')}, pilih <b>Equation/Func</b> → <b>Polynomial</b> → darjah <b>2</b>`,`Masukkan a = ${a}, b = ${b}, c = ${c} (tekan ${kb('=')} selepas setiap nombor)`,`Tekan ${kb('=')} untuk melihat $x_1$ dan $x_2$`];
+const CHK=(t,v,e)=>[`Kalkulator boleh <b>menyemak</b> pilihan. Kira nilai sebenar pada x = 2: ${ci(t)} ${kb('=')} → <b>${v}</b>`,`Taip ungkapan setiap pilihan, tekan ${kb('CALC')}, masukkan x = 2, ${kb('=')}`,`Pilihan yang memberi ${v} ialah jawapan betul: ${ci(e)} → ${v}`];
 function Q(q,ans,wrong,steps,o={}){
  const opts=[String(ans)];
  for(const w of wrong){const s=String(w);if(s&&s!=='NaN'&&!s.includes('undefined')&&!opts.includes(s)&&opts.length<4)opts.push(s)}
  if(o.num!==undefined){const fmt=o.fmt||(x=>String(x));let k=1;while(opts.length<4&&k<40){for(const d of [k,-k]){const s=fmt(o.num+d*(o.step||1));if(!opts.includes(s)&&opts.length<4)opts.push(s)}k++}}
  const order=shuffle(opts.map((_,i)=>i));
- return {q,opts:order.map(i=>opts[i]),ans:order.indexOf(0),steps,text:!!o.text,unit:o.unit||''};
+ const calc=CC;CC=null;
+ return {q,opts:order.map(i=>opts[i]),ans:order.indexOf(0),steps,calc,text:!!o.text,unit:o.unit||''};
 }
 
 const GEN={
@@ -334,29 +375,35 @@ const GEN={
 '4-1':[
 ()=>{const a=nz(-4,5),b=nz(-6,6),c=nz(-3,4),d=nz(-5,5),k=R(-3,4);
  const g=c*k+d,fg=a*g+b,fk=a*k+b,gf=c*fk+d;
+ CC=CK(`${a}(${cx(c,'x')}${sg(d)})${sg(b)}`,k,fg);
  return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$ dan $g(x) = ${ex([[c,'x'],[d,'']])}$. Cari nilai $fg(${k})$.`,fg,[gf,fk+g,fk*g,fg+2*a],
  [`Kerjakan $g$ dahulu: $g(${k}) = ${c}${P(k)}${pm(d)} = ${g}$`,`Kemudian $fg(${k}) = f(${g}) = ${a}${P(g)}${pm(b)} = ${fg}$`,`Jawapan: $fg(${k}) = ${fg}$`],{num:fg})},
 ()=>{const a=pick([2,3,4,5,-2,-3,-4]),b=nz(-7,7);
  const inv=(a,b)=>a>0?`\\frac{${ex([[1,'x'],[-b,'']])}}{${a}}`:`\\frac{${ex([[b,''],[-1,'x']])}}{${-a}}`;
  const ans=inv(a,b);
+ CC=[`Kalkulator tidak boleh cari $f^{-1}(x)$ terus, tetapi boleh <b>menyemak</b> pilihan jawapan.`,`Kira $f(2)$: ${ci(`${a}×2${sg(b)}`)} ${kb('=')} → <b>${2*a+b}</b>`,`Fungsi songsang mesti membawa ${2*a+b} kembali ke 2. Taip pilihan, contohnya ${ci(`(x${sg(-b)})÷${P(a)}`)}, tekan ${kb('CALC')}, masukkan x = ${2*a+b}, ${kb('=')}`,`Pilihan yang memberi <b>2</b> ialah jawapan betul.`];
  return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$. Cari $f^{-1}(x)$.`,`f^{-1}(x) = ${ans}`,
  [`f^{-1}(x) = ${inv(a,-b)}`,`f^{-1}(x) = ${ex([[a,'x'],[-b,'']])}`,`f^{-1}(x) = \\frac{1}{${ex([[a,'x'],[b,'']])}}`,`f^{-1}(x) = ${inv(-a,b)}`],
  [`Biar $y = f^{-1}(x)$, maka $f(y) = x$.`,`$${ex([[a,'y'],[b,'']])} = x$`,`$${a}y = ${ex([[1,'x'],[-b,'']])}$`,`$y = \\frac{${ex([[1,'x'],[-b,'']])}}{${a}}$`,`Maka $f^{-1}(x) = ${ans}$`])},
 ()=>{const a=pick([2,3,4,5,-2,-3]),b=nz(-8,8),t=R(-4,6),k=a*t+b;
+ CC=[`$f^{-1}(${k}) = x$ bermaksud $f(x) = ${k}$.`,...SV(`${cx(a,'x')}${sg(b)}=${k}`,t)];
  return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$. Cari nilai $f^{-1}(${k})$.`,t,[a*k+b,-t,t+1,k-b],
  [`Biar $f^{-1}(${k}) = t$. Maka $f(t) = ${k}$.`,`$${ex([[a,'t'],[b,'']])} = ${k}$`,`$${a}t = ${k-b}$`,`$t = ${t}$`,`Jawapan: $f^{-1}(${k}) = ${t}$`],{num:t})},
 ()=>{const a=pick([2,3,4,-2,-3]),b=nz(-5,5),c=nz(-5,5);
  const ans=ex([[a,'x^2'],[a*c+b,'']]);
+ CC=CHK(`${a}(2²${sg(c)})${sg(b)}`,a*(4+c)+b,`${cx(a,'x²')}${sg(a*c+b)}`);
  return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$ dan $g(x) = ${ex([[1,'x^2'],[c,'']])}$. Cari $fg(x)$.`,`fg(x) = ${ans}`,
  [`fg(x) = ${ex([[a*a,'x^2'],[2*a*b,'x'],[b*b+c,'']])}`,`fg(x) = ${ex([[a,'x^2'],[c+b,'']])}`,`fg(x) = ${ex([[a,'x^2'],[a*c-b,'']])}`,`fg(x) = ${ex([[a*a,'x^2'],[a*c+b,'']])}`],
  [`$fg(x) = f[g(x)] = f(${ex([[1,'x^2'],[c,'']])})$`,`$= ${a}(${ex([[1,'x^2'],[c,'']])})${pm(b)}$`,`$= ${ex([[a,'x^2'],[a*c,'']])}${pm(b)}$`,`$fg(x) = ${ans}$`,`Perhatian: $gf(x) = (${ex([[a,'x'],[b,'']])})^2${pm(c)}$ adalah berbeza.`])},
 ()=>{const a=pick([2,3,4,5]),b=nz(-6,6);let k;do k=R(-6,6);while(a*k+b>=0);
  const v=a*k+b,ans=-v;
+ CC=[`Fungsi nilai mutlak: tekan ${kb('SHIFT')} ${kb('(')} untuk <b>Abs</b>`,`Taip ${ci(`Abs(${a}×${P(k)}${sg(b)})`)} ${kb('=')}`,`Paparan: <b>${ans}</b>`];
  return Q(`Diberi $f(x) = |${ex([[a,'x'],[b,'']])}|$. Cari nilai $f(${k})$.`,ans,[v,Math.abs(a*k-b),ans+a,0],
  [`$f(${k}) = |${a}${P(k)}${pm(b)}|$`,`$= |${v}|$`,`Nilai mutlak sentiasa positif: $|${v}| = ${ans}$`],{num:ans})},
 ()=>{let B,C,c;do{B=nz(-5,5);C=nz(-6,6);c=nz(-4,4)}while(2*c+B===0);
  const p1=2*c+B,K=c*c+B*c+C;const fg=ex([[1,'x^2'],[p1,'x'],[K,'']]);
  const fx=(b,k)=>`f(x) = ${ex([[1,'x^2'],[b,'x'],[k,'']])}`;
+ CC=[`Semak pilihan: $g(1) = 1${pm(c)} = ${1+c}$ dan $fg(1) = ${1+p1+K}$ (kira dengan ${kb('CALC')}, x = 1 pada ungkapan $fg(x)$)`,`Maka $f(${1+c})$ mesti sama dengan ${1+p1+K}.`,`Taip setiap pilihan $f(x)$, tekan ${kb('CALC')}, masukkan x = ${1+c}, ${kb('=')}`,`Jawapan betul ${ci(`x²${sg(B)}x${sg(C)}`)} memberi <b>${1+p1+K}</b>.`];
  return Q(`Diberi $g(x) = ${ex([[1,'x'],[c,'']])}$ dan $fg(x) = ${fg}$. Cari $f(x)$.`,fx(B,C),
  [fx(4*c+B,3*c*c+B*c+K),fx(p1,K),fx(B,-C),fx(-B,C),fx(B,C+c)],
  [`$f[g(x)] = ${fg}$, iaitu $f(${ex([[1,'x'],[c,'']])}) = ${fg}$`,`Katakan $t = ${ex([[1,'x'],[c,'']])}$, maka $x = ${ex([[1,'t'],[-c,'']])}$`,
@@ -364,16 +411,19 @@ const GEN={
  `$= ${ex([[1,'t^2'],[-2*c,'t'],[c*c,'']])}${pm(p1)}t${pm(-p1*c)}${pm(K)}$`,`$= ${ex([[1,'t^2'],[B,'t'],[C,'']])}$`,`Gantikan $t$ dengan $x$: $${fx(B,C)}$`])},
 ()=>{const a=pick([2,3,4,-2,-3]),b=nz(-6,6);let B,C;do{B=nz(-5,5);C=nz(-5,5)}while(a*C+b===0);
  const fg=ex([[a,'x^2'],[a*B,'x'],[a*C+b,'']]);const gx=(p,q,r)=>`g(x) = ${ex([[p,'x^2'],[q,'x'],[r,'']])}`;
+ CC=[`Kira $fg(1)$: taip ${ci(`${a}×1²${sg(a*B)}×1${sg(a*C+b)}`)} = <b>${a+a*B+a*C+b}</b>`,`Cari $g(1)$ dengan SOLVE: taip ${ci(`${cx(a,'x')}${sg(b)}=${a+a*B+a*C+b}`)}, tekan ${kb('SHIFT')} ${kb('CALC')} ${kb('=')} → x = <b>${1+B+C}</b>`,`Taip setiap pilihan $g(x)$, ${kb('CALC')}, x = 1. Pilihan yang memberi ${1+B+C} ialah jawapan betul.`];
  return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$ dan $fg(x) = ${fg}$. Cari $g(x)$.`,gx(1,B,C),
  [gx(1,B,C+b),gx(a,a*B,a*C),gx(1,B,a*C+b),gx(1,-B,C),gx(-1,B,C)],
  [`$fg(x) = f[g(x)] = ${a}g(x)${pm(b)}$`,`$${a}g(x)${pm(b)} = ${fg}$`,`$${a}g(x) = ${ex([[a,'x^2'],[a*B,'x'],[a*C,'']])}$`,`$${gx(1,B,C)}$`])},
 ()=>{const a=pick([2,3,4]),b=nz(-5,5);const p=a*a,q=a*b+b;const L=(x,y)=>`a = ${x},\\ b = ${y}`;
+ CC=[`$a = \\sqrt{${p}}$: tekan ${kb('√□')} ${p} ${kb('=')} → <b>${a}</b>`,`$b = \\frac{${q}}{a + 1}$: taip ${ci(`${q}÷(${a}+1)`)} ${kb('=')} → <b>${b}</b>`];
  return Q(`Diberi $f(x) = ax + b$, dengan $a > 0$, dan $f^2(x) = ${ex([[p,'x'],[q,'']])}$. Cari nilai $a$ dan $b$.`,L(a,b),
  [L(-a,b),L(a,q),L(p,b),L(a,-b),L(a,b+1)],
  [`$f^2(x) = f[f(x)] = a(ax + b) + b = a^2x + ab + b$`,`Samakan pekali $x$: $a^2 = ${p} \\Rightarrow a = ${a}$ (kerana $a > 0$)`,
  `Samakan sebutan malar: $ab + b = ${q} \\Rightarrow ${a}b + b = ${q} \\Rightarrow ${a+1}b = ${q} \\Rightarrow b = ${b}$`])},
 ()=>{const a=pick([2,3]),b=nz(-3,3),n=pick([3,4]);const f=k=>[a**k,b*(a**k-1)/(a-1)];const [A,Bc]=f(n);
  const fx=(u,v)=>`f^{${n}}(x) = ${ex([[u,'x'],[v,'']])}`;
+ CC=[`Pekali $x$: taip ${ci(`${a}^${n}`)} (kekunci ${kb('x□')}) ${kb('=')} → <b>${A}</b>`,`Sebutan malar: taip ${ci('0')} ${kb('=')}`,`Kemudian taip ${ci(`${a}Ans${sg(b)}`)} (kekunci ${kb('Ans')}) dan tekan ${kb('=')} sebanyak <b>${n} kali</b>`,`Paparan terakhir: <b>${Bc}</b>. Jadi $f^{${n}}(x) = ${ex([[A,'x'],[Bc,'']])}$`];
  return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$. Cari $f^{${n}}(x)$.`,fx(A,Bc),
  [fx(n*a,n*b),fx(A,n*b),fx(a**(n-1),f(n-1)[1]),fx(A,b*A),fx(A,-Bc)],
  [`$f^2(x) = f[f(x)] = ${a}(${ex([[a,'x'],[b,'']])})${pm(b)} = ${ex([[f(2)[0],'x'],[f(2)[1],'']])}$`,
@@ -381,23 +431,78 @@ const GEN={
  ...(n===4?[`$f^4(x) = f[f^3(x)] = ${a}(${ex([[f(3)[0],'x'],[f(3)[1],'']])})${pm(b)} = ${ex([[A,'x'],[Bc,'']])}$`]:[]),
  `Perhatikan corak: pekali $x$ bagi $f^n$ ialah $${a}^n$.`])},
 ()=>{const a=pick([2,3,4,5]),b=nz(-6,6),k=R(-3,6),p=R(1,4),m=pick([2,3]),c=R(1,6);const Lv=a*(k-p)+b,r=c-m*Lv;
+ CC=SV(`${a}(x−${p})${sg(b)}=(${c}−${P(r)})÷${m}`,k);
  return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$ dan $g(x) = ${ex([[c,''],[-1,'x']])}$. Cari nilai $k$ jika $f(k - ${p}) = \\frac{1}{${m}}g(${r})$.`,k,[k+p,k-p,-k,fr(m*Lv-b,a)],
  [`$g(${r}) = ${c} - ${P(r)} = ${c-r}$, maka $\\frac{1}{${m}}g(${r}) = ${Lv}$`,`$f(k - ${p}) = ${a}(k - ${p})${pm(b)}$`,
  `$${a}(k - ${p})${pm(b)} = ${Lv}$`,`$${a}k${pm(-a*p+b)} = ${Lv}$`,`$${a}k = ${Lv+a*p-b}$`,`$k = ${k}$`],{num:k})},
 ()=>{const a=pick([2,3]),b=nz(-4,4),c=R(1,5);const u=-a,v=a*c+b;const s=R(-3,-1),t=R(3,6);
  const h=x=>u*x+v,hs=Math.abs(h(s)),ht=Math.abs(h(t)),root=v/a,inside=root>=s&&root<=t;
  const lo=inside?0:Math.min(hs,ht),hi=Math.max(hs,ht);const Y=(x,y)=>`${x} \\le y \\le ${y}`;
+ CC=[`Tekan ${kb('MENU')}, pilih <b>Table</b>`,`Taip f(x) = ${ci(`Abs(${cx(u,'x')}${sg(v)})`)} (Abs: ${kb('SHIFT')} ${kb('(')}), tekan ${kb('=')}. Jika diminta g(x), tekan ${kb('=')} sahaja`,`Start = ${s}, End = ${t}, Step = 0.5, tekan ${kb('=')}`,`Lihat lajur f(x): nilai terbesar <b>${hi}</b>. ${inside?`Graf menyentuh paksi-x pada x = $${fr(v,a)}$ (dalam domain), jadi nilai terkecil ialah <b>0</b>.`:`Nilai terkecil <b>${lo}</b>.`}`];
  return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$ dan $g(x) = ${ex([[c,''],[-1,'x']])}$. Bagi graf $y = |fg(x)|$ dengan domain $${s} \\le x \\le ${t}$, nyatakan julat nilai $y$.`,Y(lo,hi),
  [Y(Math.min(h(s),h(t)),Math.max(h(s),h(t))),Y(Math.min(hs,ht),hi),Y(0,Math.min(hs,ht)),Y(lo,hi+a),Y(0,hs+ht),Y(lo+1,hi),Y(lo,hi-1),Y(-hi,hi)],
  [`$fg(x) = f(${ex([[c,''],[-1,'x']])}) = ${a}(${ex([[c,''],[-1,'x']])})${pm(b)} = ${ex([[v,''],[u,'x']])}$`,
  `Apabila $y = 0$: $${ex([[v,''],[u,'x']])} = 0 \\Rightarrow x = ${fr(v,a)}$${inside?' (dalam domain, maka nilai minimum $y$ ialah 0)':' (di luar domain)'}`,
  `Apabila $x = ${s}$: $y = |${h(s)}| = ${hs}$. &nbsp; Apabila $x = ${t}$: $y = |${h(t)}| = ${ht}$`,`Julat: $${Y(lo,hi)}$`])},
+()=>{const a=pick([1,2,3,4,5,6,7]),b=pick([1,2,3,4]),c=nz(-9,9);const den=ex([[b,'x'],[-c,'']]);
+ CC=[`Penyebut tidak boleh sifar. Selesaikan penyebut = 0 dengan SOLVE:`,...SV(`${cx(b,'x')}${sg(-c)}=0`,`$${fr(c,b)}$`)];
+ return Q(`Diberi $f(x) = \\frac{${a}}{${den}}$. Cari nilai $x$ yang menyebabkan $f(x)$ tidak tertakrif.`,`x = ${fr(c,b)}`,[`x = ${fr(-c,b)}`,`x = ${fr(b,c)}`,`x = 0`,`x = ${fr(c+b,b)}`,`x = ${a}`,`x = ${fr(c-b,b)}`,`x = ${fr(2*c,b)}`,`x = ${fr(c+2*b,b)}`],
+ [`$f(x)$ tidak tertakrif apabila penyebut bernilai sifar.`,`$${den} = 0$`,`$x = ${fr(c,b)}$`])},
+()=>{const a=pick([2,3,4,5]),b=nz(-7,7),k=R(2,12);const e=ex([[a,'x'],[b,'']]);const X1=fr(k-b,a),X2=fr(-k-b,a);
+ CC=[`SOLVE hanya memberi satu jawapan, jadi selesaikan dua persamaan berasingan.`,...SV(`${cx(a,'x')}${sg(b)}=${k}`,`$${X1}$`),...SV(`${cx(a,'x')}${sg(b)}=−${k}`,`$${X2}$`)];
+ return Q(`Diberi $g(x) = |${e}|$. Cari objek-objek yang mempunyai imej $${k}$.`,`x = ${X1},\; x = ${X2}`,
+ [`x = ${X1}\\ \\text{sahaja}`,`x = ${fr(k+b,a)},\; x = ${fr(-k+b,a)}`,`x = ${X1},\; x = ${fr(b-k,a)}`,`x = ${X2}\\ \\text{sahaja}`],
+ [`$|${e}| = ${k}$`,`Nilai mutlak memberi dua kes: $${e} = ${k}$ atau $${e} = -${k}$`,`$x = ${X1}$ atau $x = ${X2}$`])},
+()=>{const a=pick([1,2,3]),c=R(-5,5),s=-R(1,3),t=R(2,4);const fs=a*s*s+c,ft=a*t*t+c,hi=Math.max(fs,ft);
+ const Y=(x,y)=>`${x} \\le f(x) \\le ${y}`;
+ CC=[`Tekan ${kb('MENU')}, pilih <b>Table</b>. Taip f(x) = ${ci(`${cx(a,'x²')}${c?sg(c):''}`)}`,`Start = ${s}, End = ${t}, Step = 1`,`Lihat lajur f(x): nilai terkecil <b>${c}</b> (pada x = 0), terbesar <b>${hi}</b>`];
+ return Q(`Diberi $f(x) = ${ex([[a,'x^2'],[c,'']])}$ untuk domain $${s} \\le x \\le ${t}$. Cari julat bagi $f(x)$.`,Y(c,hi),[Y(fs,ft),Y(Math.min(fs,ft),hi),Y(0,hi),Y(c,Math.min(fs,ft)),Y(c,hi+a),Y(c,hi-1),Y(c-1,hi),Y(-hi,hi)],
+ [`Graf $f(x) = ${ex([[a,'x^2'],[c,'']])}$ berbentuk ∪ dengan titik minimum $(0, ${c})$. Oleh kerana $x = 0$ berada dalam domain, nilai minimum ialah $${c}$.`,
+ `$f(${s}) = ${a===1?'':a}${P(s)}^2${pm(c)} = ${fs}$, &nbsp; $f(${t}) = ${a===1?'':a}(${t})^2${pm(c)} = ${ft}$`,`Nilai maksimum $= ${hi}$. Julat: $${Y(c,hi)}$`])},
+()=>{let p,q,r;do{p=nz(-5,5);q=nz(-6,6);r=nz(-5,5)}while(q===-p*r);const nm=(A,B,v='x')=>ex([[A,v],[B,'']]);
+ const F=(n,d,ex2)=>`f^{-1}(x) = \\frac{${n}}{${d}},\\ x \\ne ${ex2}`;const x0=r+1,v=p*x0+q;
+ CC=[`Kalkulator boleh <b>menyemak</b> pilihan. Kira $f(${x0})$: ${ci(`(${p}×${P(x0)}${sg(q)})÷(${P(x0)}${sg(-r)})`)} ${kb('=')} → <b>${v}</b>`,`Songsang mesti membawa ${v} kembali ke ${x0}. Taip setiap pilihan, ${kb('CALC')}, masukkan x = ${v}, ${kb('=')}`,`Pilihan yang memberi <b>${x0}</b> ialah jawapan betul.`];
+ return Q(`Diberi $f(x) = \\frac{${nm(p,q)}}{${nm(1,-r)}},\\ x \\ne ${r}$. Cari $f^{-1}(x)$.`,F(nm(r,q),nm(1,-p),p),
+ [F(nm(r,-q),nm(1,-p),p),F(nm(p,q),nm(1,-r),r),F(nm(r,q),nm(1,p),-p),`f^{-1}(x) = \\frac{${nm(1,-p)}}{${nm(r,q)}}`],
+ [`Katakan $f^{-1}(x) = y$, maka $f(y) = x$`,`$\\frac{${nm(p,q,'y')}}{${nm(1,-r,'y')}} = x$`,`$${nm(p,q,'y')} = xy${pm(-r)}x$`,`$${ex([[1,'xy'],[-p,'y']])} = ${nm(r,q)}$`,`$y(${nm(1,-p)}) = ${nm(r,q)}$`,`$${F(nm(r,q),nm(1,-p),p)}$`])},
+()=>{const k=pick([1,2,3]),p=nz(-4,4);const X=fr(1-k*p,2*k);
+ CC=SV(`${k===1?'':k}x²${sg(p)}=${k===1?'':k}(x${sg(p)})²`,`$${X}$`);
+ return Q(`Diberi $f(x) = ${ex([[1,'x'],[p,'']])}$ dan $g(x) = ${ex([[k,'x^2']])}$. Cari nilai $x$ jika $fg(x) = gf(x)$.`,`x = ${X}`,[`x = ${fr(1+k*p,2*k)}`,`x = ${fr(k*p-1,2*k)}`,`x = ${fr(1-k*p,k)}`,`x = ${fr(p,2)}`,`x = ${fr(-p,2*k)}`],
+ [`$fg(x) = f(${ex([[k,'x^2']])}) = ${ex([[k,'x^2'],[p,'']])}$`,`$gf(x) = g(${ex([[1,'x'],[p,'']])}) = ${k===1?'':k}(${ex([[1,'x'],[p,'']])})^2 = ${ex([[k,'x^2'],[2*k*p,'x'],[k*p*p,'']])}$`,
+ `$${ex([[k,'x^2'],[p,'']])} = ${ex([[k,'x^2'],[2*k*p,'x'],[k*p*p,'']])}$`,`$${-2*k*p}x = ${k*p*p-p}$`,`$x = ${X}$`])},
+()=>{const a=pick([6,8,10,12,4,9]);const ds=[1,2,3,a].filter(d=>a%d===0);const k=pick(ds)*pick([1,-1]),r=nz(-4,4);const ans=r+a/k;
+ CC=SV(`${a}÷(x${sg(-r)})=${k}`,ans);
+ return Q(`Diberi $f(x) = \\frac{${a}}{${ex([[1,'x'],[-r,'']])}},\\ x \\ne ${r}$. Cari nilai $f^{-1}(${k})$.`,ans,[r-a/k,a/k,k===r?ans+2:fr(a,k-r),ans+1],
+ [`Katakan $f^{-1}(${k}) = y$, maka $f(y) = ${k}$`,`$\\frac{${a}}{${ex([[1,'y'],[-r,'']])}} = ${k}$`,`$${ex([[1,'y'],[-r,'']])} = ${fr(a,k)}$`,`$y = ${ans}$`],{num:ans})},
+()=>{const n=pick([2,3,4,5]),m=nz(-7,7);const L2=(x,y)=>`a = ${x},\\ b = ${y}`;
+ CC=[`Semak dengan $a = ${n}$, $b = ${-m}$: kira $f(2)$ = ${ci(`${n}×2${sg(-m)}`)} = <b>${2*n-m}</b>`,`Taip $f^{-1}$: ${ci(`(x${sg(m)})÷${n}`)}, ${kb('CALC')}, x = ${2*n-m} → mesti dapat <b>2</b>`];
+ return Q(`Diberi $f(x) = ax + b$ dan $f^{-1}(x) = \\frac{${ex([[1,'x'],[m,'']])}}{${n}}$. Cari nilai $a$ dan $b$.`,L2(n,-m),[L2(n,m),L2(fr(1,n),-m),L2(-n,-m),L2(m,n)],
+ [`Cari $f^{-1}$ daripada $f(x) = ax + b$: katakan $y = ax + b$, maka $x = \\frac{y - b}{a}$`,`Jadi $f^{-1}(x) = \\frac{x - b}{a}$`,`Bandingkan dengan $\\frac{${ex([[1,'x'],[m,'']])}}{${n}}$: $a = ${n}$ dan $-b = ${m}$`,`$b = ${-m}$`])},
+()=>{const a=pick([2,3,4,5]),b=nz(-6,6),t=R(-4,6),v=a*t+b,c=nz(-4,4),k=R(-3,5),d=v-c*k;
+ CC=[`Kira $g(${k})$: ${ci(`${c}×${P(k)}${sg(d)}`)} ${kb('=')} → <b>${v}</b>`,`Kemudian $f^{-1}(${v})$ bermaksud selesaikan $f(x) = ${v}$:`,...SV(`${cx(a,'x')}${sg(b)}=${v}`,t)];
+ return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$ dan $g(x) = ${ex([[c,'x'],[d,'']])}$. Cari nilai $f^{-1}g(${k})$.`,t,[fr(c*(k-b)+d*a,a),a*v+b,fr(v+b,a),t+1],
+ [`Kerjakan $g$ dahulu: $g(${k}) = ${c}${P(k)}${pm(d)} = ${v}$`,`$f^{-1}g(${k}) = f^{-1}(${v})$`,`Katakan $f^{-1}(${v}) = y$, maka $f(y) = ${v}$: $${ex([[a,'y'],[b,'']])} = ${v}$`,`$y = ${t}$`],{num:t})},
+()=>{const ys=[4,5,6,7,8,9];const good=[1,2,3].map(x=>[x,pick(ys)]);const S=ps=>`\\{${ps.map(([x,y])=>`(${x}, ${y})`).join(', ')}\\}`;
+ const wrongs=[];let g=0;while(wrongs.length<3&&g++<50){const ps=[0,1,2].map(i=>[i+1,pick(ys)]);const rx=R(1,3);let y2;do y2=pick(ys);while(y2===ps[rx-1][1]);ps.splice(rx,0,[rx,y2]);const st=S(ps);if(!wrongs.includes(st))wrongs.push(st)}
+ CC=[`Soalan konsep, jadi kalkulator tidak diperlukan.`,`Tip: lihat unsur pertama setiap pasangan. Jika unsur pertama berulang dengan imej berbeza, hubungan itu bukan fungsi.`];
+ return Q(`Antara hubungan berikut, yang manakah ialah suatu fungsi?`,S(good),wrongs,
+ [`Fungsi: setiap objek mempunyai <b>tepat satu</b> imej.`,`Dalam $${S(good)}$, objek 1, 2 dan 3 masing-masing muncul sekali sahaja, jadi ia ialah fungsi.`,`Pilihan lain mempunyai objek yang dipetakan kepada dua imej (satu-dengan-banyak), jadi bukan fungsi.`])},
+()=>{const good=['f(x) = 3x - 2','f(x) = x^3','f(x) = \\frac{1}{x},\\ x \\ne 0','f(x) = 5 - 2x','f(x) = \\sqrt{x},\\ x \\ge 0','f(x) = x^3 + 1'];
+ const bad=['f(x) = x^2','f(x) = |x|','f(x) = x^2 - 4','f(x) = |2x - 1|','f(x) = 3 - x^2','f(x) = (x - 1)^2'];const G=pick(good),W=shuffle([...bad]).slice(0,3);
+ CC=[`Soalan konsep. Tip guna ${kb('MENU')} → <b>Table</b>: masukkan fungsi, Start = −3, End = 3, Step = 1.`,`Jika dua nilai x berbeza memberi f(x) yang sama (contohnya $f(-2) = f(2)$ bagi $x^2$), fungsi itu banyak-dengan-satu dan <b>tiada</b> fungsi songsang.`];
+ return Q(`Fungsi manakah yang mempunyai fungsi songsang?`,G,W,
+ [`Fungsi songsang wujud hanya bagi fungsi <b>satu-dengan-satu</b>.`,`Ujian garis mengufuk: garis mengufuk memotong graf $${G}$ pada satu titik sahaja, jadi ia satu-dengan-satu.`,`Graf seperti $x^2$ dan $|x|$ dipotong garis mengufuk pada dua titik (contohnya $f(-2) = f(2)$), jadi banyak-dengan-satu dan tiada fungsi songsang.`])},
+()=>{const a=pick([2,3,4]),b=nz(-6,6),s=R(-3,0),t=R(2,5);const lo=a*s+b,hi=a*t+b;const D=(x,y)=>`${x} \\le x \\le ${y}`;
+ CC=[`Kira julat $f$ (iaitu domain $f^{-1}$) dengan ${kb('CALC')} pada ${ci(`${cx(a,'x')}${sg(b)}`)}:`,`x = ${s} → <b>${lo}</b>; x = ${t} → <b>${hi}</b>`];
+ return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$ untuk domain $${D(s,t)}$. Nyatakan domain bagi $f^{-1}$.`,D(lo,hi),[D(s,t),D(fr(s-b,a),fr(t-b,a)),D(a*s-b,a*t-b),D(lo,hi+a)],
+ [`Sifat fungsi songsang: <b>domain $f^{-1}$ = julat $f$</b>, dan julat $f^{-1}$ = domain $f$.`,`$f(${s}) = ${lo}$, &nbsp; $f(${t}) = ${hi}$`,`Julat $f$: $${lo} \\le f(x) \\le ${hi}$`,`Maka domain $f^{-1}$: $${D(lo,hi)}$`])},
 ],
 /* ---------- BAB 2 FUNGSI KUADRATIK ---------- */
 '4-2':[
 ()=>{let m,r,s;do{m=pick([1,1,2,3]);r=nz(-6,6);s=nz(-6,6)}while(m*s+r===0||(m===1&&r===s)||gcd(m,r)!==1);
  const A=m,B=m*s+r,C=r*s,x1=fr(-r,m),x2=String(-s),y1=fr(r,m),y2=String(s);
  const fac=`(${ex([[m,'x'],[r,'']])})(${ex([[1,'x'],[s,'']])})`;
+ CC=[...PL(A,B,C),`Paparan: $x_1$, $x_2$ ialah <b>$${x1}$</b> dan <b>$${x2}$</b> (urutan mungkin berbeza)`];
  return Q(`Selesaikan persamaan kuadratik $${ex([[A,'x^2'],[B,'x'],[C,'']])} = 0$.`,`x = ${x1},\\; x = ${x2}`,
  [`x = ${y1},\\; x = ${y2}`,`x = ${x1},\\; x = ${y2}`,`x = ${y1},\\; x = ${x2}`,`x = ${fr(-m,r)},\\; x = ${x2}`],
  [`Faktorkan: $${fac} = 0$`,`$${ex([[m,'x'],[r,'']])} = 0 \\Rightarrow x = ${x1}$`,`$${ex([[1,'x'],[s,'']])} = 0 \\Rightarrow x = ${x2}$`])},
@@ -407,12 +512,14 @@ const GEN={
  else{a=pick([1,2,3]);b=R(-4,4);c=Math.floor(b*b/(4*a))+R(1,4);if(Math.random()<.4){a=-a;c=-c}}
  const D=b*b-4*a*c;const T={b:'Dua punca nyata dan berbeza',s:'Dua punca nyata dan sama',t:'Tiada punca nyata'};
  const ty=D>0?'b':D===0?'s':'t';
+ CC=[`Kira pembeza terus: ${ci(`${P(b)}²−4×${P(a)}×${P(c)}`)} ${kb('=')} → <b>${D}</b>`,`Atau guna Polynomial (lihat Bab 2 soalan punca): jika kalkulator papar jawapan dengan <b>i</b> atau "No Real Roots", tiada punca nyata; jika $x_1 = x_2$, punca sama.`];
  return Q(`Tentukan jenis punca bagi persamaan $${ex([[a,'x^2'],[b,'x'],[c,'']])} = 0$.`,T[ty],
  Object.keys(T).filter(k=>k!==ty).map(k=>T[k]).concat(['Satu punca nyata sahaja']),
  [`$a = ${a},\\ b = ${b},\\ c = ${c}$`,`$b^2 - 4ac = ${P(b)}^2 - 4${P(a)}${P(c)} = ${D}$`,
  D>0?`Oleh kerana $b^2 - 4ac > 0$, persamaan mempunyai dua punca nyata dan berbeza.`:D===0?`Oleh kerana $b^2 - 4ac = 0$, persamaan mempunyai dua punca nyata dan sama.`:`Oleh kerana $b^2 - 4ac < 0$, persamaan tidak mempunyai punca nyata.`],{text:true})},
 ()=>{const a=pick([1,1,2,3]),b=nz(-7,7),dist=Math.random()<.5;const v=fr(b*b,4*a),nv=fr(-b*b,4*a);
  const ans=dist?`k < ${v}`:`k > ${v}`;
+ CC=[`Syarat: $b^2 - 4ac ${dist?'>':'<'} 0$, iaitu $k ${dist?'<':'>'} \\frac{b^2}{4a}$`,`Taip ${ci(`${P(b)}²÷(4×${a})`)} ${kb('=')} → <b>$${v}$</b> (tekan ${kb('S⇔D')} untuk tukar pecahan/perpuluhan)`];
  return Q(`Persamaan kuadratik $${ex([[a,'x^2'],[b,'x']])} + k = 0$ ${dist?'mempunyai dua punca nyata dan berbeza':'tidak mempunyai punca nyata'}. Cari julat nilai $k$.`,ans,
  [dist?`k > ${v}`:`k < ${v}`,`k < ${nv}`,`k > ${nv}`],
  [`$a = ${a},\\ b = ${b},\\ c = k$`,dist?`Dua punca nyata berbeza: $b^2 - 4ac > 0$`:`Tiada punca nyata: $b^2 - 4ac < 0$`,
@@ -422,15 +529,18 @@ const GEN={
  const L=(x,y,t)=>`(${x}, ${y})\\ \\text{${t}}`;
  const st=a===1?[`$f(x) = x^2${pm(B)}x${pm(C)}$`.replace('x^2 + -','x^2 - '),`$= (x${pm(-h)})^2 - ${h*h}${pm(C)}$`,`$= (x${pm(-h)})^2${pm(k)}$`]
  :[`$f(x) = ${a}\\left[x^2${pm(-2*h)}x\\right]${pm(C)}$`,`$= ${a}\\left[(x${pm(-h)})^2 - ${h*h}\\right]${pm(C)}$`,`$= ${a}(x${pm(-h)})^2${pm(-a*h*h)}${pm(C)} = ${a}(x${pm(-h)})^2${pm(k)}$`];
+ CC=[...PL(a,B,C),`Teruskan tekan ${kb('=')} selepas $x_1$ dan $x_2$: kalkulator papar <b>x-Value ${a>0?'Minimum':'Maximum'} = ${h}</b> dan <b>y-Value ${a>0?'Minimum':'Maximum'} = ${k}</b>`,`Titik pusingan: $(${h}, ${k})$, titik ${ty}`];
  return Q(`Dengan menggunakan kaedah penyempurnaan kuasa dua, cari titik pusingan bagi $f(x) = ${ex([[a,'x^2'],[B,'x'],[C,'']])}$ dan nyatakan jenisnya.`,L(h,k,ty),
  [L(-h,k,ty),L(h,k,ot),L(h,-k,ty),L(-h,-k,ot)],
  [...st,`Bentuk $a(x-h)^2 + k$ memberi titik pusingan $(${h}, ${k})$.`,`$a = ${a} ${a>0?'> 0':'< 0'}$, maka titik itu ialah titik ${ty}.`])},
 ()=>{let p,q;do{p=nz(-6,6);q=nz(-6,6)}while(p===q||p+q===0);
  const s=p+q,pr=p*q;const e=(b,c)=>`${ex([[1,'x^2'],[b,'x'],[c,'']])} = 0`;
+ CC=[`Semak setiap pilihan dengan mod Polynomial: ${kb('MENU')} → Equation/Func → Polynomial → 2`,`Masukkan pekali pilihan. Jawapan betul (a = 1, b = ${-s}, c = ${pr}) memberi $x = ${p}$ dan $x = ${q}$.`];
  return Q(`Bentukkan persamaan kuadratik yang mempunyai punca-punca $${p}$ dan $${q}$.`,e(-s,pr),[e(s,pr),e(-s,-pr),e(s,-pr)],
  [`Hasil tambah punca: $${p} + ${P(q)} = ${s}$`,`Hasil darab punca: $${p} \\times ${P(q)} = ${pr}$`,`$x^2 - (\\text{HTP})x + (\\text{HDP}) = 0$`,`$${e(-s,pr)}$`])},
 ()=>{let p,q;do{p=R(-6,5);q=R(p+1,7)}while(p===-q||p===0&&q===0);const lt=Math.random()<.5;
  const s=p+q,pr=p*q;const A=`${p} < x < ${q}`,B=`x < ${p}\\ \\text{atau}\\ x > ${q}`;
+ CC=[`Tekan ${kb('MENU')}, pilih <b>Inequality</b> → darjah <b>2</b>`,`Pilih bentuk <b>${lt?'ax²+bx+c<0':'ax²+bx+c>0'}</b>`,`Masukkan a = 1, b = ${-s}, c = ${pr}, tekan ${kb('=')}`,`Paparan: <b>${lt?`${p} < x < ${q}`:`x < ${p}, ${q} < x`}</b>`];
  return Q(`Cari julat nilai $x$ bagi $${ex([[1,'x^2'],[-s,'x'],[pr,'']])} ${lt?'<':'>'} 0$.`,lt?A:B,
  [lt?B:A,`${-q} < x < ${-p}`,`x < ${-q}\\ \\text{atau}\\ x > ${-p}`],
  [`Faktorkan: $(${ex([[1,'x'],[-p,'']])})(${ex([[1,'x'],[-q,'']])}) ${lt?'<':'>'} 0$`,`Punca: $x = ${p}$ dan $x = ${q}$`,
@@ -449,6 +559,7 @@ const GEN={
  const E6=red(comb(E4,E5[1],E5,E4[1]));if(E6[0]===0)continue;
  const eq=E=>`${ex([[E[0],'x'],[E[1],'y'],[E[2],'z']])} = ${E[3]}`;
  const t=(a,b,c)=>`x = ${a},\\ y = ${b},\\ z = ${c}`;
+ CC=[`Tekan ${kb('MENU')}, pilih <b>Equation/Func</b> → <b>Simul Equation</b> → <b>3</b> (3 unknowns)`,`Masukkan pekali setiap baris (a, b, c, d):<br>(1): ${E1.join(', ')}<br>(2): ${E2.join(', ')}<br>(3): ${E3.join(', ')}`,`Tekan ${kb('=')} berulang kali: <b>x = ${X}, y = ${Y}, z = ${Z}</b>`];
  return Q(`Selesaikan sistem persamaan linear berikut:<br>$${eq(E1)}$ &nbsp;…(1)<br>$${eq(E2)}$ &nbsp;…(2)<br>$${eq(E3)}$ &nbsp;…(3)`,t(X,Y,Z),
  [t(Y,X,Z),t(X,Z,Y),t(-X,Y,-Z),t(X,-Y,Z),t(Z,Y,X),t(X+1,Y,Z-1),t(X,Y+1,Z+1),t(X-1,Y-1,Z),t(X+2,Y,Z)],
  [`Hapuskan $z$ daripada (1) dan (2): (1)×${P(E2[2])} − (2)×${P(E1[2])}, permudahkan: $${eq(E4)}$ …(4)`,
@@ -463,6 +574,7 @@ const GEN={
  const key=(a,b,c,d)=>[`${a},${b}`,`${c},${d}`].sort().join('|');
  const ck=key(x1,y1,x2,y2);
  const cands=[[y1,x1,y2,x2],[x1,-y1,x2,-y2],[-x1,y1,-x2,y2],[-x1,-y1,-x2,-y2],[x1,y2,x2,y1],[y1,y1,x2,x2]].filter(c=>key(...c)!==ck).map(c=>pr(...c));
+ CC=[`Gantikan $y$ dahulu (lihat Cara 1) untuk dapat $${ex([[2,'x^2'],[2*m,'x'],[m*m-r,'']])} = 0$`,...PL(2,2*m,m*m-r),`Paparan: x = <b>${x1}</b> dan <b>${x2}</b>`,`Cari y: taip ${ci(`x${sg(m)}`)}, ${kb('CALC')} x = ${x1} → ${y1}; ${kb('CALC')} x = ${x2} → ${y2}`];
  return Q(`Selesaikan persamaan serentak:<br>$y = ${ex([[1,'x'],[m,'']])}$ dan $x^2 + y^2 = ${r}$`,pr(x1,y1,x2,y2),cands,
  [`Gantikan $y = ${ex([[1,'x'],[m,'']])}$ ke dalam $x^2 + y^2 = ${r}$:`,`$x^2 + (${ex([[1,'x'],[m,'']])})^2 = ${r}$`,
  `$${ex([[2,'x^2'],[2*m,'x'],[m*m-r,'']])} = 0$`,`Bahagi dengan 2: $${ex([[1,'x^2'],[m,'x'],[(m*m-r)/2,'']])} = 0$`,
@@ -470,6 +582,7 @@ const GEN={
  `Apabila $x = ${x1}$: $y = ${y1}$. &nbsp; Apabila $x = ${x2}$: $y = ${y2}$.`])},
 ()=>{let a,b;do{a=nz(-5,6);b=nz(-5,6)}while(a===b);const s=a+b,p=a*b;
  const pr=(x,y,z,w)=>`(${x}, ${y})\\ \\text{dan}\\ (${z}, ${w})`;
+ CC=[`$y = ${s} - x$, maka $x^2 ${pm(-s)}x ${pm(p)} = 0$`,...PL(1,-s,p),`Paparan: x = <b>${a}</b> dan <b>${b}</b>`,`$y = ${s} - x$: apabila x = ${a}, y = ${b}; apabila x = ${b}, y = ${a}`];
  return Q(`Selesaikan persamaan serentak $x + y = ${s}$ dan $xy = ${p}$.`,pr(a,b,b,a),
  [pr(-a,-b,-b,-a),pr(a,-b,b,-a),pr(a,a,b,b),pr(a+1,b-1,b-1,a+1)],
  [`Daripada $x + y = ${s}$: $y = ${ex([[s,''],[-1,'x']])}$`,`Gantikan: $x(${ex([[s,''],[-1,'x']])}) = ${p}$`,
@@ -481,41 +594,51 @@ const GEN={
 ()=>{for(;;){const b=pick([2,3]),m=R(1,3);let n;do n=R(1,3);while(n===m);const x0=R(-3,5),p=nz(-3,3);
  const num=m*(x0+p);if(num%n)continue;const q=num/n-x0;if(Math.abs(q)>8)continue;
  const B1=b**m,B2=b**n;const e1=ex([[1,'x'],[p,'']]),e2=ex([[1,'x'],[q,'']]);
+ CC=SV(`${B1}^(x${p?sg(p):''})=${B2}^(x${q?sg(q):''})`,x0);
  return Q(`Selesaikan persamaan $${B1}^{${e1}} = ${B2}^{${e2}}$.`,x0,[-x0,x0+1,x0-2,fr(n*q+m*p,m-n)],
  [`Tukar kepada asas yang sama: $${b}^{${m}(${e1})} = ${b}^{${n}(${e2})}$`,`Samakan indeks: $${m}(${e1}) = ${n}(${e2})$`,
  `$${ex([[m,'x'],[m*p,'']])} = ${ex([[n,'x'],[n*q,'']])}$`,`$${m-n}x = ${n*q-m*p}$`,`$x = ${x0}$`],{num:x0})}},
 ()=>{const b=pick([2,3,5]);const n=R(2,4);const z=pick([3,6,7,10,11].filter(v=>v%b));const k1=R(1,n-1);const y=b**k1,x=z*b**(n-k1);
+ CC=[`Soalan minta tanpa kalkulator, tetapi anda boleh <b>menyemak</b> jawapan:`,`Guna kekunci ${kb('log□□')} (log dengan asas)`,`Taip ${ci(`log${b}(${x})+log${b}(${y})−log${b}(${z})`)} ${kb('=')}`,`Paparan: <b>${n}</b>`];
  return Q(`Tanpa menggunakan kalkulator, cari nilai $\\log_{${b}} ${x} + \\log_{${b}} ${y} - \\log_{${b}} ${z}$.`,n,[n+1,n-1,n+2,2*n],
  [`$= \\log_{${b}} \\frac{${x} \\times ${y}}{${z}}$`,`$= \\log_{${b}} ${x*y/z}$`,`$= \\log_{${b}} ${b}^{${n}}$`,`$= ${n}\\log_{${b}} ${b} = ${n}$`],{num:n})},
 ()=>{let k,m,n,d;do{k=nz(-3,3);m=pick([2,3,5,6,7,10,11]);n=R(1,3);d=m-n*n}while(d===0||Math.abs(d)>8);
  const p=k*d;const c=v=>v===1?'':v===-1?'-':String(v);
  const ans=`${c(k)}\\sqrt{${m}}${pm(k*n)}`;
  const lhs=p<0?`-\\frac{${-p}}{\\sqrt{${m}} - ${n}}`:`\\frac{${p}}{\\sqrt{${m}} - ${n}}`;
+ CC=[`Kira nilai soalan: ${ci(`${p}÷(√${m}−${n})`)} ${kb('=')} → <b>${(p/(Math.sqrt(m)-n)).toFixed(4)}</b> (tekan ${kb('S⇔D')} jika perlu perpuluhan)`,`Kira setiap pilihan dengan cara sama, contohnya ${ci(`${k}√${m}${sg(k*n)}`)} ${kb('=')}`,`Pilihan yang memberi ${(p/(Math.sqrt(m)-n)).toFixed(4)} ialah jawapan betul.`];
  return Q(`Rasionalkan penyebut dan permudahkan $${lhs}$.`,ans,[`${c(k)}\\sqrt{${m}}${pm(-k*n)}`,`${c(-k)}\\sqrt{${m}}${pm(k*n)}`,`${c(p)}\\sqrt{${m}}${pm(p*n)}`,`${c(k)}\\sqrt{${m}}${pm(n)}`,`${c(k)}\\sqrt{${m}}${pm(k*n+1)}`,`${c(2*k)}\\sqrt{${m}}${pm(k*n)}`,`${c(k)}\\sqrt{${m}}${pm(k*n-2)}`],
  [`Darab atas dan bawah dengan konjugat $\\sqrt{${m}} + ${n}$:`,`$\\frac{${p}(\\sqrt{${m}} + ${n})}{(\\sqrt{${m}})^2 - ${n}^2} = \\frac{${p}(\\sqrt{${m}} + ${n})}{${d}}$`,`$= ${k===1?'':k===-1?'-':k}(\\sqrt{${m}} + ${n}) = ${ans}$`])},
 ()=>{const b=pick([2,3]),n=R(1,3),a=R(1,4),x0=R(1,9);const c=b**n-a*x0;
+ CC=SV(`log${b}(${cx(a,'x')}${sg(c)})=${n}`,x0);
  return Q(`Selesaikan persamaan $\\log_{${b}}(${ex([[a,'x'],[c,'']])}) = ${n}$.`,x0,[x0+1,-x0,fr(b*n-c,a),fr(n-c,a)],
  [`Tukar ke bentuk indeks: $${ex([[a,'x'],[c,'']])} = ${b}^{${n}}$`,`$${ex([[a,'x'],[c,'']])} = ${b**n}$`,`$${a===1?'':a}x = ${b**n-c}$`,`$x = ${x0}$`],{num:x0})},
 ()=>{const i=R(1,3),j=R(1,2);const N=2**i*3**j;const e=(u,v)=>ex([[u,'p'],[v,'q']]);
+ CC=[`Pilih asas a = 10 untuk menyemak. Taip ${ci('log(2)')}, tekan ${kb('SHIFT')} ${kb('RCL')} ${kb('(−)')} untuk simpan ke <b>A</b>`,`Taip ${ci('log(3)')}, tekan ${kb('SHIFT')} ${kb('RCL')} ${kb('°′″')} untuk simpan ke <b>B</b>`,`Kira ${ci(`log(${N})`)} → <b>${Math.log10(N).toFixed(4)}</b>`,`Kira setiap pilihan, contohnya ${ci(`${i}A+${j}B`)} (A: ${kb('ALPHA')} ${kb('(−)')}, B: ${kb('ALPHA')} ${kb('°′″')}). Pilihan yang memberi ${Math.log10(N).toFixed(4)} ialah jawapan betul.`];
  return Q(`Diberi $\\log_a 2 = p$ dan $\\log_a 3 = q$. Ungkapkan $\\log_a ${N}$ dalam sebutan $p$ dan $q$.`,e(i,j),[e(j,i),`${i*j===1?'':i*j}pq`,e(i+1,j),e(i,j+1)],
  [`$${N} = ${i>1?`2^{${i}}`:'2'} \\times ${j>1?`3^{${j}}`:'3'}$`,`$\\log_a ${N} = \\log_a ${i>1?`2^{${i}}`:'2'} + \\log_a ${j>1?`3^{${j}}`:'3'}$`,`$= ${i>1?i:''}\\log_a 2 + ${j>1?j:''}\\log_a 3$`,`$= ${e(i,j)}$`])},
 ],
 /* ---------- BAB 5 JANJANG ---------- */
 '4-5':[
 ()=>{const a=nz(-10,15),d=nz(-5,6),n=R(8,25);const T=a+(n-1)*d;
+ CC=CK(`${a}+(x−1)×${P(d)}`,n,T);
  return Q(`Cari sebutan ke-$${n}$ bagi janjang aritmetik $${a}, ${a+d}, ${a+2*d}, \\dots$`,T,[a+n*d,a+(n-2)*d,n*d,T+a],
  [`$a = ${a},\\ d = ${a+d} - ${P(a)} = ${d}$`,`$T_n = a + (n-1)d$`,`$T_{${n}} = ${a} + (${n}-1)${P(d)} = ${a} + ${P((n-1)*d)} = ${T}$`],{num:T})},
 ()=>{const a=nz(-8,12),d=nz(-4,5),n=R(8,20);const S=n*(2*a+(n-1)*d)/2,T=a+(n-1)*d;
+ CC=[`Guna fungsi Σ: tekan ${kb('SHIFT')} ${kb('x')}`,`Taip ${ci(`Σ(${a}+(x−1)×${P(d)}, 1, ${n})`)} — sebutan ke-x, dari x = 1 hingga ${n}`,`Tekan ${kb('=')}: <b>${S}</b>`];
  return Q(`Cari hasil tambah $${n}$ sebutan pertama bagi janjang aritmetik $${a}, ${a+d}, ${a+2*d}, \\dots$`,S,[n*(2*a+(n-1)*d),(n-1)*(2*a+(n-2)*d)/2,S+T,n*(a+(n-1)*d)],
  [`$a = ${a},\\ d = ${d},\\ n = ${n}$`,`$S_n = \\frac{n}{2}[2a + (n-1)d]$`,`$S_{${n}} = \\frac{${n}}{2}[2${P(a)} + (${n-1})${P(d)}]$`,`$= ${n/2}(${2*a+(n-1)*d}) = ${S}$`],{num:S})},
 ()=>{const a=nz(-4,5),r=pick([2,3,-2,-3]),n=R(5,7);const T=a*r**(n-1);
+ CC=[`Taip ${ci(`${a}×${P(r)}^${n-1}`)} (kekunci ${kb('x□')}) ${kb('=')}`,`Paparan: <b>${T}</b>`];
  return Q(`Cari sebutan ke-$${n}$ bagi janjang geometri $${a}, ${a*r}, ${a*r*r}, \\dots$`,T,[a*r**n,a*r**(n-2),-T,(a*r)**(n-1)],
  [`$a = ${a},\\ r = \\frac{${a*r}}{${a}} = ${r}$`,`$T_n = ar^{n-1}$`,`$T_{${n}} = ${a}${P(r)}^{${n-1}} = ${a} \\times ${r**(n-1)} = ${T}$`],{num:T})},
 ()=>{const [nn,dd]=pick([[1,2],[1,3],[2,3],[-1,2],[1,4],[3,4],[-1,3],[-2,3]]);const a=dd*dd*R(1,6);
  const S=fr(a*dd,dd-nn);
+ CC=[`Taip ${ci(`${a}÷(1−${nn<0?`(${nn}/${dd})`:`${nn}/${dd}`})`)} (pecahan guna kekunci ${kb('□/□')}) ${kb('=')}`,`Paparan: <b>$${S}$</b>`];
  return Q(`Cari hasil tambah hingga ketakterhinggaan bagi janjang geometri $${a}, ${fr(a*nn,dd)}, ${fr(a*nn*nn,dd*dd)}, \\dots$`,S,[fr(a*dd,dd+nn),fr(a*(dd-nn),dd),fr(a*dd,Math.abs(nn)),fr(2*a*dd,dd-nn)],
  [`$a = ${a},\\ r = ${fr(nn,dd)}$ (dan $-1 < r < 1$)`,`$S_\\infty = \\frac{a}{1-r} = \\frac{${a}}{1 - ${nn<0?`(${fr(nn,dd)})`:fr(nn,dd)}}$`,`$= \\frac{${a}}{${fr(dd-nn,dd)}} = ${S}$`])},
 ()=>{const a=nz(-6,12),d=nz(-4,6),n=R(9,30);const l=a+(n-1)*d;
+ CC=SV(`${a}+(x−1)×${P(d)}=${l}`,n);
  return Q(`Berapakah bilangan sebutan dalam janjang aritmetik $${a}, ${a+d}, ${a+2*d}, \\dots, ${l}$?`,n,[n-1,n+1,n+2,n-2],
  [`$a = ${a},\\ d = ${d},\\ T_n = ${l}$`,`$${a} + (n-1)${P(d)} = ${l}$`,`$(n-1)${P(d)} = ${l-a}$`,`$n - 1 = ${n-1}$`,`$n = ${n}$`],{num:n})},
 ],
@@ -523,6 +646,7 @@ const GEN={
 '4-6':[
 ()=>{const p=nz(-4,5),q=nz(-6,8),x1=R(1,3),x2=x1+R(2,5);const Y1=p*x1+q,Y2=p*x2+q;
  const L=(a,b)=>`p = ${a},\\ q = ${b}`;
+ CC=[`Bentuk linear: $\\frac{y}{x} = px + q$. Gunakan mod statistik untuk cari kecerunan dan pintasan.`,`Tekan ${kb('MENU')}, pilih <b>Statistics</b> → <b>y=a+bx</b>`,`Lajur x: ${x1}, ${x2}. Lajur y: ${Y1}, ${Y2}`,`Tekan ${kb('AC')}, ${kb('OPTN')} → <b>Regression Calc</b>: a = <b>${q}</b> (pintasan = q), b = <b>${p}</b> (kecerunan = p)`];
  return Q(`Pemboleh ubah $x$ dan $y$ dihubungkan oleh persamaan $y = px^2 + qx$. Graf garis lurus diperoleh dengan memplot $\\frac{y}{x}$ melawan $x$. Garis itu melalui titik $(${x1}, ${Y1})$ dan $(${x2}, ${Y2})$. Cari nilai $p$ dan $q$.`,L(p,q),
  [L(q,p),L(-p,q),L(p,Y1),L(p,-q)],
  [`Bahagi kedua-dua belah dengan $x$: $\\frac{y}{x} = px + q$`,`Bandingkan dengan $Y = mX + c$: $m = p$, $c = q$`,
@@ -535,10 +659,12 @@ const GEN={
  {eq:'y = px + \\frac{q}{x}',Y:'xy',X:'x^2',st:['Darab dengan $x$: $xy = px^2 + q$']},
  {eq:'y = \\frac{p}{x^2} + q',Y:'y',X:'\\frac{1}{x^2}',st:['$y = p\\left(\\frac{1}{x^2}\\right) + q$']}];
  const L=pick(laws);const f=l=>`Y = ${l.Y},\\ X = ${l.X}`;
+ CC=[`Soalan ini menguji bentuk persamaan, jadi kalkulator tidak diperlukan.`,`Tip: susun semula persamaan supaya satu sebutan ialah pemalar sahaja ($c$) dan satu lagi ialah pemalar didarab dengan sesuatu ($mX$).`];
  return Q(`Persamaan $${L.eq}$, dengan keadaan ${L.eq.includes('a')?'$a$':'$p$'} dan ${L.eq.includes('b')?'$b$':L.eq.includes('n')?'$n$':'$q$'} ialah pemalar, ditukar kepada bentuk linear $Y = mX + c$. Apakah $Y$ dan $X$?`,f(L),shuffle(laws.filter(l=>l!==L)).map(f),
  [...L.st,`Bandingkan dengan $Y = mX + c$: $${f(L)}$`])},
 ()=>{const vals=[[2,'0.301'],[3,'0.477'],[5,'0.699'],[10,'1.000']];const A=pick(vals);let B;do B=pick(vals);while(B===A);
  const L=(a,b)=>`a = ${a},\\ b = ${b}`;
+ CC=[`$b = 10^{${B[1]}}$: tekan ${kb('SHIFT')} ${kb('log')} (10^□), taip ${B[1]}, ${kb('=')} → ≈ <b>${B[0]}</b>`,`$a = 10^{${A[1]}}$: tekan ${kb('SHIFT')} ${kb('log')}, taip ${A[1]}, ${kb('=')} → ≈ <b>${A[0]}</b>`];
  return Q(`Pemboleh ubah $x$ dan $y$ dihubungkan oleh $y = ab^x$. Graf $\\log_{10} y$ melawan $x$ ialah garis lurus dengan kecerunan $${B[1]}$ dan pintasan-$Y$ $${A[1]}$. Cari nilai $a$ dan $b$.`,L(A[0],B[0]),
  [L(B[0],A[0]),L(A[1],B[1]),L(B[1],A[1]),L(A[0]*10,B[0])],
  [`$\\log_{10} y = (\\log_{10} b)x + \\log_{10} a$`,`Kecerunan: $\\log_{10} b = ${B[1]} \\Rightarrow b = 10^{${B[1]}} = ${B[0]}$`,`Pintasan-$Y$: $\\log_{10} a = ${A[1]} \\Rightarrow a = 10^{${A[1]}} = ${A[0]}$`])},
@@ -547,12 +673,14 @@ const GEN={
 '4-7':[
 ()=>{let m,n;do{m=R(1,3);n=R(1,3)}while(m===n);const px=R(-5,4),py=R(-5,4),ux=nz(-3,3),uy=nz(-3,3);
  const Qx=px+(m+n)*ux,Qy=py+(m+n)*uy,Rx=px+m*ux,Ry=py+m*uy;const pt=(a,b)=>`(${a}, ${b})`;
+ CC=[`Koordinat-x: ${ci(`(${n}×${P(px)}+${m}×${P(Qx)})÷${m+n}`)} ${kb('=')} → <b>${Rx}</b>`,`Koordinat-y: ${ci(`(${n}×${P(py)}+${m}×${P(Qy)})÷${m+n}`)} ${kb('=')} → <b>${Ry}</b>`];
  return Q(`Titik $R$ membahagi tembereng garis yang menghubungkan $P${pt(px,py)}$ dan $Q${pt(Qx,Qy)}$ dengan nisbah $PR : RQ = ${m} : ${n}$. Cari koordinat $R$.`,pt(Rx,Ry),
  [pt(px+n*ux,py+n*uy),pt(Ry,Rx),pt(px-m*ux,py-m*uy),pt(Qx+m*ux,Qy+m*uy),pt(-Rx,Ry)],
  [`$R = \\left(\\frac{nx_1 + mx_2}{m+n}, \\frac{ny_1 + my_2}{m+n}\\right)$ dengan $m = ${m}, n = ${n}$`,
  `$x = \\frac{${n}${P(px)} + ${m}${P(Qx)}}{${m+n}} = \\frac{${n*px+m*Qx}}{${m+n}} = ${Rx}$`,`$y = \\frac{${n}${P(py)} + ${m}${P(Qy)}}{${m+n}} = \\frac{${n*py+m*Qy}}{${m+n}} = ${Ry}$`,`$R${pt(Rx,Ry)}$`])},
 ()=>{let x1,y1,x2,y2,x3,y3,s;do{[x1,y1,x2,y2,x3,y3]=[0,0,0,0,0,0].map(()=>R(-4,6));s=(x1*y2+x2*y3+x3*y1)-(x2*y1+x3*y2+x1*y3)}while(s===0);
  const a2=Math.abs(s);const u=v=>`${half(v)}\\ \\text{unit}^2`;
+ CC=[`Tekan ${kb('MENU')}, pilih <b>Matrix</b>, takrifkan <b>MatA</b> bersaiz 3×3`,`Masukkan baris: (${x1}, ${y1}, 1), (${x2}, ${y2}, 1), (${x3}, ${y3}, 1)`,`Tekan ${kb('AC')}, ${kb('OPTN')} → <b>Determinant</b>, ${kb('OPTN')} → MatA, ${kb('=')} → <b>${s}</b>`,`Luas = ½ × |${s}| = <b>${half(a2)}</b> unit²`];
  return Q(`Cari luas segi tiga dengan bucu-bucu $A(${x1}, ${y1})$, $B(${x2}, ${y2})$ dan $C(${x3}, ${y3})$.`,u(a2),[u(2*a2),u(a2+2),u(Math.abs(x1*y2+x2*y3+x3*y1)),u(a2-1)],
  [`Luas $= \\frac{1}{2}\\left|(x_1y_2 + x_2y_3 + x_3y_1) - (x_2y_1 + x_3y_2 + x_1y_3)\\right|$`,
  `$= \\frac{1}{2}\\left|(${x1*y2} + ${P(x2*y3)} + ${P(x3*y1)}) - (${x2*y1} + ${P(x3*y2)} + ${P(x1*y3)})\\right|$`,
@@ -560,10 +688,12 @@ const GEN={
 ()=>{const m=pick([2,3,4,-2,-3,1,-1]),c=nz(-6,6),t=R(-3,3),h=m*t,k=R(-5,5);
  const ln=(n,d,c)=>{const g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d}let s;if(d===1)s=n===1?'x':n===-1?'-x':`${n}x`;else s=`${n<0?'-':''}\\frac{${Math.abs(n)}}{${d}}x`;return `y = ${s}${pm(c)}`};
  const ans=ln(-1,m,k+t);
+ CC=[`Kecerunan baharu: ${ci(`−1÷${P(m)}`)} ${kb('=')} → $${fr(-1,m)}$`,`Pintasan-y: ${ci(`${P(k)}−(−1÷${P(m)})×${P(h)}`)} ${kb('=')} → <b>${k+t}</b>`,`Maka $${ans}$`];
  return Q(`Cari persamaan garis lurus yang melalui titik $(${h}, ${k})$ dan berserenjang dengan garis $y = ${ex([[m,'x'],[c,'']])}$.`,ans,
  [ln(m,1,k-m*h),ln(1,m,k-t),ln(-1,m,k-t),ln(-1,m,c),ln(-1,m,k+t+1),ln(1,m,k+t+2),ln(-1,m,k+t-2)],
  [`Kecerunan garis diberi $m_1 = ${m}$`,`Serenjang: $m_1m_2 = -1 \\Rightarrow m_2 = ${fr(-1,m)}$`,`$y - ${P(k)} = ${fr(-1,m)}(x - ${P(h)})$`,`$${ans}$`])},
 ()=>{const a=nz(-4,4),b=nz(-4,4),r=R(2,5);const e=(p,q,c)=>`${ex([[1,'x^2'],[1,'y^2'],[p,'x'],[q,'y'],[c,'']])} = 0`;const C=a*a+b*b-r*r;
+ CC=[`Pekali x: ${ci(`−2×${P(a)}`)} = <b>${-2*a}</b>. Pekali y: ${ci(`−2×${P(b)}`)} = <b>${-2*b}</b>`,`Pemalar: ${ci(`${P(a)}²+${P(b)}²−${r}²`)} ${kb('=')} → <b>${C}</b>`];
  return Q(`Titik $P(x, y)$ bergerak dengan keadaan jaraknya dari titik $A(${a}, ${b})$ sentiasa $${r}$ unit. Cari persamaan lokus $P$.`,e(-2*a,-2*b,C),
  [e(2*a,2*b,C),e(-2*a,-2*b,a*a+b*b+r*r),e(-2*a,-2*b,a*a+b*b-r),e(-a,-b,C)],
  [`$PA = ${r}$`,`$\\sqrt{(x - ${P(a)})^2 + (y - ${P(b)})^2} = ${r}$`,`Kuasaduakan: $(x${pm(-a)})^2 + (y${pm(-b)})^2 = ${r*r}$`,
@@ -572,17 +702,21 @@ const GEN={
 /* ---------- BAB 8 VEKTOR ---------- */
 '4-8':[
 ()=>{let [a,b,c]=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15]]);if(Math.random()<.5)[a,b]=[b,a];a*=pick([1,-1]);b*=pick([1,-1]);
+ CC=[`Tekan ${kb('SHIFT')} ${kb('+')} untuk <b>Pol</b> (koordinat kutub)`,`Taip ${ci(`Pol(${a}, ${b})`)} ${kb('=')}`,`Paparan: r = <b>${c}</b> (θ ialah arah vektor)`];
  return Q(`Diberi $\\underset{\\sim}{r} = ${vecL(a,b)}$. Cari $|\\underset{\\sim}{r}|$.`,`${c}`,[`${Math.abs(a)+Math.abs(b)}`,`${c*c}`,`\\sqrt{${Math.abs(a*a-b*b)}}`,`${Math.abs(Math.abs(a)-Math.abs(b))}`],
  [`$|\\underset{\\sim}{r}| = \\sqrt{x^2 + y^2}$`,`$= \\sqrt{${P(a)}^2 + ${P(b)}^2} = \\sqrt{${a*a+b*b}} = ${c}$`])},
 ()=>{let [a,b,c]=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[12,5,13]]);a*=pick([1,-1]);b*=pick([1,-1]);
  const u=k=>`\\frac{1}{${k}}(${vecL(a,b)})`;
+ CC=[`Cari magnitud dengan ${kb('SHIFT')} ${kb('+')} (Pol): ${ci(`Pol(${a}, ${b})`)} ${kb('=')} → r = <b>${c}</b>`,`Vektor unit = $\\frac{1}{${c}}(${vecL(a,b)})$`];
  return Q(`Cari vektor unit dalam arah $\\underset{\\sim}{a} = ${vecL(a,b)}$.`,u(c),[u(c*c),u(Math.abs(a)+Math.abs(b)),`${c}(${vecL(a,b)})`],
  [`$|\\underset{\\sim}{a}| = \\sqrt{${P(a)}^2 + ${P(b)}^2} = ${c}$`,`$\\hat{a} = \\frac{\\underset{\\sim}{a}}{|\\underset{\\sim}{a}|} = ${u(c)}$`])},
 ()=>{let p,q;do{p=nz(-5,5);q=nz(-5,5)}while(Math.abs(p)===Math.abs(q));const t=pick([2,3,-2,-3,4]);const k=t*p,s=t*q;
+ CC=[`$t = \\frac{${s}}{${q}}$, kemudian $k = t \\times ${P(p)}$`,`Taip ${ci(`${s}÷${P(q)}×${P(p)}`)} ${kb('=')} → <b>${k}</b>`];
  return Q(`Diberi $\\underset{\\sim}{a} = ${vecL(p,q)}$ dan $\\underset{\\sim}{b} = ${ex([[1,'k'+I]])}${pm(s)}${J}$. Jika $\\underset{\\sim}{a}$ selari dengan $\\underset{\\sim}{b}$, cari nilai $k$.`,k,[-k,k+t,s,t],
  [`Selari: $\\underset{\\sim}{b} = t\\underset{\\sim}{a}$`,`Bandingkan komponen $${J}$: $${s} = t${P(q)} \\Rightarrow t = ${t}$`,`Bandingkan komponen $${I}$: $k = ${t}${P(p)} = ${k}$`],{num:k})},
 ()=>{const a1=nz(-5,5),a2=nz(-5,5),b1=nz(-5,5),b2=nz(-5,5),m=pick([2,3]),n=pick([-3,-2,2,3]);
  const r1=m*a1+n*b1,r2=m*a2+n*b2;const lab=`${m}\\underset{\\sim}{a}${n<0?' - ':' + '}${Math.abs(n)}\\underset{\\sim}{b}`;
+ CC=[`Tekan ${kb('MENU')}, pilih <b>Vector</b>. Takrifkan <b>VctA</b> dimensi 2: (${a1}, ${a2}); <b>VctB</b>: (${b1}, ${b2})`,`Tekan ${kb('AC')}, taip ${ci(`${m}VctA${sg(n)}VctB`)} (VctA/VctB dari ${kb('OPTN')}) ${kb('=')}`,`Paparan: <b>[${r1}, ${r2}]</b>, iaitu $${vecL(r1,r2)}$`];
  return Q(`Diberi $\\underset{\\sim}{a} = ${vecL(a1,a2)}$ dan $\\underset{\\sim}{b} = ${vecL(b1,b2)}$. Ungkapkan $${lab}$ dalam sebutan $${I}$ dan $${J}$.`,vecL(r1,r2),
  [vecL(m*a1-n*b1,m*a2-n*b2),vecL(r2,r1),vecL(a1+b1,a2+b2),vecL(r1,-r2),vecL(-r1,r2),vecL(r1+1,r2),vecL(r1,r2-1),vecL(r1-2,r2+1)],
  [`$${lab} = ${m}(${vecL(a1,a2)}) ${n<0?'-':'+'} ${Math.abs(n)}(${vecL(b1,b2)})$`,`$= (${vecL(m*a1,m*a2)}) + (${vecL(n*b1,n*b2)})$`,`$= ${vecL(r1,r2)}$`])},
@@ -590,35 +724,42 @@ const GEN={
 /* ---------- BAB 9 PENYELESAIAN SEGI TIGA ---------- */
 '4-9':[
 ()=>{const A=R(30,80),B=R(30,Math.min(110,165-A)),a=R(50,200)/10;const b=a*sinD(B)/sinD(A),C=180-A-B;const u=v=>`${f2(v)}\\text{ cm}`;
+ CC=[`Pastikan mod darjah: ${kb('SHIFT')} ${kb('MENU')} → Angle Unit → <b>Degree</b> (huruf D di atas skrin)`,`Taip ${ci(`${a}×sin(${B})÷sin(${A})`)} ${kb('=')}`,`Paparan: <b>${f2(b)}</b> cm`];
  return Q(`Dalam segi tiga $ABC$, $\\angle BAC = ${A}^\\circ$, $\\angle ABC = ${B}^\\circ$ dan $BC = ${a}$ cm. Cari panjang $AC$.`,u(b),[u(a*sinD(A)/sinD(B)),u(a*sinD(B)),u(a*sinD(C)/sinD(A)),u(b+1),u(b-1.3),u(a*cosD(B)/cosD(A>89?60:A))],
  [`$BC$ bertentangan dengan $\\angle A$, $AC$ bertentangan dengan $\\angle B$.`,`Petua sinus: $\\frac{AC}{\\sin ${B}^\\circ} = \\frac{${a}}{\\sin ${A}^\\circ}$`,`$AC = \\frac{${a} \\times \\sin ${B}^\\circ}{\\sin ${A}^\\circ} = ${f2(b)}$ cm`])},
 ()=>{const b=R(5,15),c=R(5,15),A=R(35,125);const a2=b*b+c*c-2*b*c*cosD(A),a=Math.sqrt(a2);const u=v=>`${f2(v)}\\text{ cm}`;
+ CC=[`Pastikan mod darjah (D)`,`Taip ${ci(`√(${c}²+${b}²−2×${c}×${b}×cos(${A}))`)} ${kb('=')}`,`Paparan: <b>${f2(a)}</b> cm`];
  return Q(`Dalam segi tiga $ABC$, $AB = ${c}$ cm, $AC = ${b}$ cm dan $\\angle BAC = ${A}^\\circ$. Cari panjang $BC$.`,u(a),[u(Math.sqrt(b*b+c*c+2*b*c*cosD(A))),u(Math.sqrt(b*b+c*c)),u(a2),u(a+1.5),u(Math.sqrt(Math.abs(b*b+c*c-b*c*cosD(A)))),u(a-1.2)],
  [`Petua kosinus: $BC^2 = AB^2 + AC^2 - 2(AB)(AC)\\cos A$`,`$BC^2 = ${c}^2 + ${b}^2 - 2(${c})(${b})\\cos ${A}^\\circ = ${f2(a2)}$`,`$BC = \\sqrt{${f2(a2)}} = ${f2(a)}$ cm`])},
 ()=>{const a=R(4,15),b=R(4,15),C=R(25,150);const L=.5*a*b*sinD(C);const u=v=>`${f2(v)}\\text{ cm}^2`;
+ CC=[`Pastikan mod darjah (D)`,`Taip ${ci(`(1÷2)×${a}×${b}×sin(${C})`)} ${kb('=')}`,`Paparan: <b>${f2(L)}</b> cm²`];
  return Q(`Dalam segi tiga $PQR$, $PQ = ${a}$ cm, $QR = ${b}$ cm dan $\\angle PQR = ${C}^\\circ$. Cari luas segi tiga $PQR$.`,u(L),[u(2*L),u(Math.abs(.5*a*b*cosD(C))),u(.5*a*b),u(L+3)],
  [`Luas $= \\frac{1}{2}(PQ)(QR)\\sin \\angle PQR$`,`$= \\frac{1}{2}(${a})(${b})\\sin ${C}^\\circ$`,`$= ${f2(L)}$ cm²`])},
 ()=>{let a,b,c;do{a=R(4,14);b=R(4,14);c=R(4,14)}while(a+b<=c+1||a+c<=b+1||b+c<=a+1||a===b||b===c||a===c);
  const cA=(b*b+c*c-a*a)/(2*b*c),A=acosD(cA),B=acosD((a*a+c*c-b*b)/(2*a*c)),C=180-A-B;const u=v=>`${f2(v)}^\\circ`;
+ CC=[`Pastikan mod darjah (D). Kekunci cos⁻¹ ialah ${kb('SHIFT')} ${kb('cos')}`,`Taip ${ci(`cos⁻¹((${c}²+${b}²−${a}²)÷(2×${c}×${b}))`)} ${kb('=')}`,`Paparan: <b>${f2(A)}</b>°`];
  return Q(`Dalam segi tiga $ABC$, $AB = ${c}$ cm, $AC = ${b}$ cm dan $BC = ${a}$ cm. Cari $\\angle BAC$.`,u(A),[u(180-A),u(B),u(C),u(A+5)],
  [`$\\cos A = \\frac{AB^2 + AC^2 - BC^2}{2(AB)(AC)}$`,`$\\cos A = \\frac{${c*c} + ${b*b} - ${a*a}}{2(${c})(${b})} = \\frac{${b*b+c*c-a*a}}{${2*b*c}}$`,`$A = \\cos^{-1}\\left(${(cA).toFixed(4)}\\right) = ${f2(A)}^\\circ$`])},
 ],
 /* ---------- BAB 10 NOMBOR INDEKS ---------- */
 '4-10':[
 ()=>{const P0=R(20,90)*pick([1,1,2]),Iv=R(21,32)*5,P1=P0*Iv/100,mode=pick([0,1,2]);const rm=v=>`\\text{RM}${f2(v)}`;
+ CC=mode===0?[`Taip ${ci(`${f2(P1)}÷${f2(P0)}×100`)} ${kb('=')} → <b>${Iv}</b>`,`Harga tahun semasa di atas, tahun asas di bawah.`]:mode===1?[`<b>Cara A (susun rumus):</b> taip ${ci(`${Iv}×${f2(P0)}÷100`)} ${kb('=')} → <b>${f2(P1)}</b>`,`<b>Cara B (SOLVE, tak perlu susun rumus):</b> taip ${ci(`${Iv}=x÷${f2(P0)}×100`)}, tekan ${kb('SHIFT')} ${kb('CALC')} ${kb('=')} → x = <b>${f2(P1)}</b>`,`Semak: indeks > 100, jadi jawapan mesti lebih besar daripada ${f2(P0)}.`]:[`<b>Cara A:</b> taip ${ci(`${f2(P1)}×100÷${Iv}`)} ${kb('=')} → <b>${f2(P0)}</b>`,`<b>Cara B (SOLVE):</b> taip ${ci(`${Iv}=${f2(P1)}÷x×100`)}, ${kb('SHIFT')} ${kb('CALC')} ${kb('=')} → x = <b>${f2(P0)}</b>`,`Semak: jawapan mesti lebih kecil daripada ${f2(P1)}.`];
  if(mode===0)return Q(`Harga sebuah barang ialah RM${f2(P0)} pada tahun 2020 dan RM${f2(P1)} pada tahun 2024. Cari indeks harga barang itu pada tahun 2024 berasaskan tahun 2020.`,Iv,[f1(P0/P1*100),Iv-100,Iv+10,Iv-15],
-  [`$I = \\frac{P_{2024}}{P_{2020}} \\times 100$`,`$= \\frac{${f2(P1)}}{${f2(P0)}} \\times 100 = ${Iv}$`],{num:Iv,step:5});
+  [`$I = \\frac{P_{2024}}{P_{2020}} \\times 100$`,`$= \\frac{${f2(P1)}}{${f2(P0)}} \\times 100 = ${Iv}$`,`Ingat: harga tahun semasa di atas, harga tahun asas di bawah.`],{num:Iv,step:5});
  if(mode===1)return Q(`Indeks harga sejenis barang pada tahun 2024 berasaskan tahun 2020 ialah $${Iv}$. Harganya pada tahun 2020 ialah RM${f2(P0)}. Cari harganya pada tahun 2024.`,rm(P1),[rm(P0*100/Iv),rm(P0+Iv/10),rm(P0*(Iv-100)/100),rm(P1+5)],
-  [`$${Iv} = \\frac{P_{2024}}{${f2(P0)}} \\times 100$`,`$P_{2024} = \\frac{${Iv} \\times ${f2(P0)}}{100} = ${f2(P1)}$`,`Harga = RM${f2(P1)}`]);
+  [`$${Iv} = \\frac{P_{2024}}{${f2(P0)}} \\times 100$`,`$P_{2024} = \\frac{${Iv} \\times ${f2(P0)}}{100} = ${f2(P1)}$`,`Harga = RM${f2(P1)}`,`Semak: $I = ${Iv} > 100$, jadi harga tahun 2024 mesti <b>lebih tinggi</b> daripada RM${f2(P0)}. Kesilapan biasa: mengira $\\frac{${f2(P0)}}{${Iv}} \\times 100$ (terbalik).`]);
  return Q(`Indeks harga sejenis barang pada tahun 2024 berasaskan tahun 2020 ialah $${Iv}$. Harganya pada tahun 2024 ialah RM${f2(P1)}. Cari harganya pada tahun 2020.`,rm(P0),[rm(P1*Iv/100),rm(P1-Iv/10),rm(P1*(Iv-100)/100),rm(P0+4)],
-  [`$${Iv} = \\frac{${f2(P1)}}{P_{2020}} \\times 100$`,`$P_{2020} = \\frac{${f2(P1)} \\times 100}{${Iv}} = ${f2(P0)}$`,`Harga = RM${f2(P0)}`])},
+  [`$${Iv} = \\frac{${f2(P1)}}{P_{2020}} \\times 100$`,`$P_{2020} = \\frac{${f2(P1)} \\times 100}{${Iv}} = ${f2(P0)}$`,`Harga = RM${f2(P0)}`,`Semak: $I = ${Iv} > 100$, jadi harga tahun asas 2020 mesti <b>lebih rendah</b> daripada RM${f2(P1)}.`])},
 ()=>{const n=R(3,4),names=['A','B','C','D'];let Is,ws;do{Is=Array.from({length:n},()=>R(19,32)*5);ws=Array.from({length:n},()=>R(1,6))}while(new Set(ws).size<2||new Set(Is).size<2);
  const SIw=Is.reduce((s,v,i)=>s+v*ws[i],0),Sw=ws.reduce((a,b)=>a+b,0),ans=SIw/Sw,mean=Is.reduce((a,b)=>a+b,0)/n;
  const rw=[...ws].reverse(),alt=Is.reduce((s,v,i)=>s+v*rw[i],0)/Sw;
  const tb=`<div class="scroll"><table class="t"><tr><th>Bahan</th>${names.slice(0,n).map(x=>`<th>${x}</th>`).join('')}</tr><tr><td>Indeks harga</td>${Is.map(v=>`<td>${v}</td>`).join('')}</tr><tr><td>Pemberat</td>${ws.map(v=>`<td>${v}</td>`).join('')}</tr></table></div>`;
+ CC=[`Hidupkan lajur kekerapan: ${kb('SHIFT')} ${kb('MENU')} → Statistics → <b>Frequency: On</b>`,`Tekan ${kb('MENU')}, pilih <b>Statistics</b> → <b>1-Variable</b>`,`Lajur x (indeks): ${Is.join(', ')}. Lajur Freq (pemberat): ${ws.join(', ')}`,`Tekan ${kb('AC')}, ${kb('OPTN')} → <b>1-Variable Calc</b>: $\\bar{x}$ = <b>${f1(ans)}</b> (inilah indeks gubahan)`];
  return Q(`Jadual di bawah menunjukkan indeks harga dan pemberat bagi ${n} bahan yang digunakan untuk membuat sejenis kuih.${tb}Cari indeks gubahan.`,f1(ans),[f1(mean),f1(alt),f1(SIw/n),f1(ans+2)],
  [`$\\bar{I} = \\frac{\\sum I_iw_i}{\\sum w_i}$`,`$\\sum I_iw_i = ${Is.map((v,i)=>`${v}(${ws[i]})`).join(' + ')} = ${SIw}$`,`$\\sum w_i = ${ws.join(' + ')} = ${Sw}$`,`$\\bar{I} = \\frac{${SIw}}{${Sw}} = ${f1(ans)}$`],{num:Math.round(ans*10)/10,fmt:f1,step:.5})},
 ()=>{const A=R(21,28)*5,B=R(21,26)*5,ans=A*B/100;
+ CC=[`Taip ${ci(`${A}×${B}÷100`)} ${kb('=')} → <b>${f1(ans)}</b>`];
  return Q(`Indeks harga sejenis barang pada tahun 2022 berasaskan tahun 2021 ialah $${A}$, dan pada tahun 2021 berasaskan tahun 2020 ialah $${B}$. Cari indeks harga barang itu pada tahun 2022 berasaskan tahun 2020.`,f1(ans),[f1(A+B-100),f1((A+B)/2),f1(B*100/A),f1(A*B/1000)],
  [`$I_{2022/2020} = \\frac{I_{2022/2021} \\times I_{2021/2020}}{100}$`,`$= \\frac{${A} \\times ${B}}{100} = ${f1(ans)}$`],{num:ans,fmt:f1,step:2})},
 ],
@@ -628,6 +769,76 @@ const GEN={
 const CH={
  4:['Fungsi','Fungsi Kuadratik','Sistem Persamaan','Indeks, Surd dan Logaritma','Janjang','Hukum Linear','Geometri Koordinat','Vektor','Penyelesaian Segi Tiga','Nombor Indeks'],
  5:['Sukatan Membulat','Pembezaan','Pengamiran','Pilih Atur dan Gabungan','Taburan Kebarangkalian','Fungsi Trigonometri','Pengaturcaraan Linear','Kinematik Gerakan Linear']};
+const FORM={
+'4-1':[
+[String.raw`$fg(x) = f[g(x)]$ — kerjakan $g$ dahulu, kemudian $f$`],
+[String.raw`Katakan $f^{-1}(x) = y$, maka $f(y) = x$`,String.raw`$f(x) = ax + b \Rightarrow f^{-1}(x) = \frac{x - b}{a}$`],
+[String.raw`$f^{-1}(k) = y \iff f(y) = k$`],
+[String.raw`$fg(x) = f[g(x)]$`,String.raw`Biasanya $fg(x) \ne gf(x)$`],
+[String.raw`$|A| = A$ jika $A \ge 0$`,String.raw`$|A| = -A$ jika $A < 0$`],
+[String.raw`Diberi $fg(x)$ dan $g(x)$: katakan $t = g(x)$, ungkapkan $x$ dalam $t$, gantikan, kemudian tukar $t$ kepada $x$`],
+[String.raw`Diberi $fg(x)$ dan $f(x)$: tulis $f[g(x)]$ dengan $g(x)$ sebagai satu unit, kemudian ungkapkan $g(x)$`],
+[String.raw`$f(x) = ax + b \Rightarrow f^2(x) = a^2x + ab + b$`,String.raw`Samakan pekali $x$ dan sebutan malar`],
+[String.raw`$f^2(x) = f[f(x)]$, $f^3(x) = f[f^2(x)]$, …`,String.raw`$f(x) = ax + b \Rightarrow$ pekali $x$ bagi $f^n$ ialah $a^n$`],
+[String.raw`$fg(x) = f[g(x)]$`,String.raw`Gantikan nilai ke dalam fungsi, kemudian selesaikan persamaan linear`],
+[String.raw`$|A| \ge 0$ — nilai minimum ialah 0 jika $A = 0$ berlaku dalam domain`,String.raw`Kira $y$ pada kedua-dua hujung domain`],
+[String.raw`$\frac{a}{B}$ tidak tertakrif apabila $B = 0$`],
+[String.raw`$|A| = k \Rightarrow A = k$ atau $A = -k$`],
+[String.raw`Julat: bandingkan nilai di titik pusingan dan di hujung domain`,String.raw`$ax^2 + c$ ($a > 0$): nilai minimum $c$ pada $x = 0$`],
+[String.raw`Katakan $f(y) = x$, kemudian ungkapkan $y$`,String.raw`$f(x) = \frac{ax + b}{cx + d} \Rightarrow f^{-1}(x) = \frac{-dx + b}{cx - a}$`],
+[String.raw`$fg(x) = f[g(x)]$, $gf(x) = g[f(x)]$`,String.raw`$(x + p)^2 = x^2 + 2px + p^2$`],
+[String.raw`$f^{-1}(k) = y \iff f(y) = k$`],
+[String.raw`$f(x) = ax + b \Rightarrow f^{-1}(x) = \frac{x - b}{a}$`],
+[String.raw`$f^{-1}g(k) = f^{-1}[g(k)]$ — kerjakan $g$ dahulu`,String.raw`$f^{-1}(v) = y \iff f(y) = v$`],
+[String.raw`Fungsi: setiap objek mempunyai <b>tepat satu</b> imej`],
+[String.raw`$f^{-1}$ wujud hanya jika $f$ satu-dengan-satu (ujian garis mengufuk)`],
+[String.raw`Domain $f^{-1}$ = julat $f$`,String.raw`Julat $f^{-1}$ = domain $f$`]],
+'4-2':[
+[String.raw`Pemfaktoran: $(px + q)(x + r) = 0$`,String.raw`$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$`],
+[String.raw`$b^2 - 4ac > 0$: dua punca nyata berbeza`,String.raw`$b^2 - 4ac = 0$: dua punca sama`,String.raw`$b^2 - 4ac < 0$: tiada punca nyata`],
+[String.raw`Dua punca berbeza: $b^2 - 4ac > 0$`,String.raw`Tiada punca nyata: $b^2 - 4ac < 0$`],
+[String.raw`$f(x) = a(x - h)^2 + k \Rightarrow$ titik pusingan $(h, k)$`,String.raw`$a > 0$: minimum, $a < 0$: maksimum`],
+[String.raw`$x^2 - (\alpha + \beta)x + \alpha\beta = 0$`],
+[String.raw`$(x - p)(x - q) < 0 \Rightarrow p < x < q$`,String.raw`$(x - p)(x - q) > 0 \Rightarrow x < p$ atau $x > q$`]],
+'4-3':[
+[String.raw`Kaedah penghapusan: hapuskan satu pemboleh ubah daripada dua pasang persamaan, selesaikan, kemudian gantikan semula`],
+[String.raw`Ungkapkan $y$ daripada persamaan linear, gantikan ke dalam persamaan tak linear`,String.raw`$(x + m)^2 = x^2 + 2mx + m^2$`],
+[String.raw`$y = s - x$, gantikan ke dalam $xy = p$`,String.raw`Selesaikan persamaan kuadratik`]],
+'4-4':[
+[String.raw`$(a^m)^n = a^{mn}$`,String.raw`$a^x = a^y \Rightarrow x = y$`],
+[String.raw`$\log_a x + \log_a y = \log_a xy$`,String.raw`$\log_a x - \log_a y = \log_a \frac{x}{y}$`,String.raw`$\log_a a^n = n$`],
+[String.raw`Darab dengan konjugat: $(\sqrt{m} - n)(\sqrt{m} + n) = m - n^2$`],
+[String.raw`$\log_a N = x \iff N = a^x$`],
+[String.raw`$\log_a xy = \log_a x + \log_a y$`,String.raw`$\log_a x^n = n\log_a x$`]],
+'4-5':[
+[String.raw`JA: $T_n = a + (n-1)d$`,String.raw`$d = T_2 - T_1$`],
+[String.raw`JA: $S_n = \frac{n}{2}[2a + (n-1)d]$`],
+[String.raw`JG: $T_n = ar^{n-1}$`,String.raw`$r = \frac{T_2}{T_1}$`],
+[String.raw`$S_\infty = \frac{a}{1 - r}$, dengan $-1 < r < 1$`],
+[String.raw`JA: $T_n = a + (n-1)d$, cari $n$`]],
+'4-6':[
+[String.raw`Bentuk linear $Y = mX + c$`,String.raw`$m = \frac{Y_2 - Y_1}{X_2 - X_1}$`,String.raw`$y = px^2 + qx \Rightarrow \frac{y}{x} = px + q$`],
+[String.raw`Tukar ke bentuk $Y = mX + c$: $Y$ dan $X$ mesti mengandungi pemboleh ubah sahaja, $m$ dan $c$ pemalar sahaja`,String.raw`$\log_{10} xy = \log_{10} x + \log_{10} y$, $\log_{10} x^n = n\log_{10} x$`],
+[String.raw`$y = ab^x \Rightarrow \log_{10} y = (\log_{10} b)x + \log_{10} a$`,String.raw`$\log_{10} b = m \Rightarrow b = 10^m$`]],
+'4-7':[
+[String.raw`$R = \left(\frac{nx_1 + mx_2}{m+n}, \frac{ny_1 + my_2}{m+n}\right)$ bagi nisbah $m : n$`],
+[String.raw`Luas $= \frac{1}{2}\left|(x_1y_2 + x_2y_3 + x_3y_1) - (x_2y_1 + x_3y_2 + x_1y_3)\right|$`],
+[String.raw`Serenjang: $m_1m_2 = -1$`,String.raw`$y - y_1 = m(x - x_1)$`],
+[String.raw`Jarak $= \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$`,String.raw`Lokus jarak tetap $r$ dari $(a, b)$: $(x - a)^2 + (y - b)^2 = r^2$`]],
+'4-8':[
+[String.raw`$|x\underset{\sim}{i} + y\underset{\sim}{j}| = \sqrt{x^2 + y^2}$`],
+[String.raw`$\hat{r} = \frac{\underset{\sim}{r}}{|\underset{\sim}{r}|}$`,String.raw`$|\underset{\sim}{r}| = \sqrt{x^2 + y^2}$`],
+[String.raw`Selari: $\underset{\sim}{b} = t\underset{\sim}{a}$ — bandingkan komponen $\underset{\sim}{i}$ dan $\underset{\sim}{j}$`],
+[String.raw`Darab skalar setiap komponen, kemudian tambah komponen $\underset{\sim}{i}$ dengan $\underset{\sim}{i}$, $\underset{\sim}{j}$ dengan $\underset{\sim}{j}$`]],
+'4-9':[
+[String.raw`Petua sinus: $\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}$`],
+[String.raw`Petua kosinus: $a^2 = b^2 + c^2 - 2bc\cos A$`],
+[String.raw`Luas $= \frac{1}{2}ab\sin C$`],
+[String.raw`$\cos A = \frac{b^2 + c^2 - a^2}{2bc}$`]],
+'4-10':[
+[String.raw`$I = \frac{Q_1}{Q_0} \times 100$`,String.raw`$Q_1$: tahun semasa (atas), $Q_0$: tahun asas (bawah)`],
+[String.raw`$\bar{I} = \frac{\sum I_iw_i}{\sum w_i}$`],
+[String.raw`$I_{C/A} = \frac{I_{C/B} \times I_{B/A}}{100}$`]]};
 const L=['A','B','C','D'];
 const COL={4:['#2f5be0','#e0662f','#12a37f','#8a4bd6','#d93f6a','#0f8fb8','#b5740f','#3b9a3b','#c43c3c','#5562c9'],
  5:['#b8459a','#1f7fd1','#d0562c','#2a9a8c','#7a55c9','#c2443e','#3f8f45','#a86d12']};
@@ -705,7 +916,7 @@ function view(){
    <div class="qtext">${q.q}</div><div class="opts">${q.opts.map((o,k)=>{let cl='';let tg='';if(k===my&&!ok){cl='wrong';tg='Jawapan anda'}if(op&&k===q.ans){cl='right';tg=k===my?'Jawapan anda · Betul':'Jawapan betul'}else if(k===my&&ok){cl='right';tg='Jawapan anda · Betul'}
     return `<div class="opt ${cl}"><span class="L">${L[k]}</span><span>${optHTML(o,!q.text)}</span>${tg?`<span class="tag">${tg}</span>`:''}</div>`}).join('')}</div>
    <div class="row" style="margin-top:10px"><button class="btn ${op?'o':''}" data-open="${j}">${op?'Sembunyikan jawapan':'Tunjuk Jawapan & Cara Kerja'}</button></div>
-   ${op?`<div class="steps"><b class="lex">Jawapan: ${L[q.ans]}</b><ol>${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>`:''}</div>`}).join('')}
+   ${op?`<div class="steps"><b class="lex">Jawapan: ${L[q.ans]}</b><div class="sol">${(()=>{const [k,g]=q.key.split('#');const F=(FORM[k]||[])[+g];return F?`<aside class="form"><span class="wt">Formula yang digunakan</span><ul>${F.map(x=>`<li>${x}</li>`).join('')}</ul></aside>`:''})()}<div><div class="way"><span class="wt">Cara 1 · Kaedah biasa</span><ol>${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>${q.calc?`<div class="way calc"><span class="wt">Cara 2 · Guna kalkulator (Casio fx-570EX / 991EX)</span><ol>${q.calc.map(s=>`<li>${s}</li>`).join('')}</ol></div>`:''}</div></div></div>`:''}</div>`}).join('')}
   <div class="row"><button class="btn" data-again>Ujian Baru (soalan rawak lain)</button><button class="btn o" data-go="result">Kembali ke Keputusan</button></div>`;
  }
  app.innerHTML=h;
