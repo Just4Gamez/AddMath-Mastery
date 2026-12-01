@@ -1,790 +1,763 @@
 <!DOCTYPE html>
-<html lang="ms" class="scroll-smooth">
+<html lang="ms">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mastery AddMath: Bab 1 hingga Bab 10 (KSSM Tingkatan 4)</title>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
-                    colors: {
-                        brand: { 50: '#f5f3ff', 100: '#ede9fe', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9', 900: '#4c1d95' }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .view-section { display: none; }
-        .view-section.active { display: block; animation: fadeIn 0.4s ease-in-out; }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; animation: fadeIn 0.4s ease-in-out; }
-        .submenu-container { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; opacity: 0; }
-        .submenu-container.active { max-height: 500px; opacity: 1; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    </style>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8bd4fd">
+<title>Add Math Master</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* VOICE: cikgu yang tenang & jelas — buku latihan, bukan iklan
+   IDEA: buku latihan berpetak + pen merah semakan cikgu
+   PICTURE: graf parabola & tangen di atas kertas petak pada skrin utama
+   COLOUR and TYPE: kertas putih, garis petak biru, dakwat biru pen, pen merah tanda; Lexend + Atkinson Hyperlegible
+   LAYOUT: satu lajur tenang, kad bab dalam grid, kuiz satu soalan sesuatu masa */
+:root{color-scheme:light;
+ --bg:light-dark(#ffffff,#0f131c);--grid:light-dark(#e3ebf6,#1a2130);--ink:light-dark(#18213a,#e7ecf6);
+ --mute:light-dark(#3f4a66,#9aa5bf);--card:light-dark(#ffffff,#161c29);--line:light-dark(#d5deec,#2a3346);
+ --pen:light-dark(#2140c9,#8ea4ff);--penbg:light-dark(#eef2ff,#1b2342);--red:light-dark(#d1253a,#ff7584);--redbg:light-dark(#fff0f1,#3a1820);
+ --ok:light-dark(#137a4d,#5fd39b);--okbg:light-dark(#ebf8f1,#123326);
+ --b0:light-dark(#8bd4fd,#16304a);--b1:light-dark(#8bd4fd,#121a2c);--b2:light-dark(#c5eafe,#0f1524);--b3:light-dark(#ffffff,#0f131c);--gl:light-dark(rgb(255 255 255/.45),rgb(255 255 255/.04))}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;
+ background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px),
+  radial-gradient(60% 40% at 100% 0%,var(--b0),transparent 70%),linear-gradient(180deg,var(--b1) 0%,var(--b2) 45%,var(--b3) 100%);
+ background-size:24px 24px,24px 24px,100% 100%,100% 100%;background-attachment:scroll}
+h1,h2,h3,.btn,.tab,.lex{font-family:Lexend,system-ui,sans-serif}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance;font-weight:700}
+h2{font-size:26px;line-height:1.2;margin:0 0 12px}
+h3{font-size:19px;margin:22px 0 6px;color:var(--pen)}
+.wrap{max-width:860px;margin:0 auto;padding:16px max(4vw,14px) 64px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 0 14px}
+.top b{font-family:Lexend;font-size:18px}.top .sp{flex:1}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--pen);color:#fff;display:grid;place-items:center;font:700 17px Lexend}
+.btn{appearance:none;border:2px solid var(--pen);background:var(--pen);color:#fff;font-size:16px;font-weight:500;border-radius:12px;padding:10px 18px;min-height:46px;cursor:pointer}
+.btn.o{background:var(--card);color:var(--pen)}.btn.r{border-color:var(--red);background:var(--red)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,.card:focus-visible,.tab:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin:8px 0 22px}
+.hero p{color:var(--mute);margin:0 0 18px;font-size:18px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero svg{max-height:200px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;display:block;width:100%}
+.card:hover{border-color:var(--pen)}
+.card .n{font:600 13px Lexend;color:var(--pen)}.card .t{font:600 17px/1.3 Lexend;margin-top:2px}.card .s{color:var(--mute);font-size:14px;margin-top:4px}
+.card.off{opacity:.55;cursor:default}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.big .card{padding:22px}.big .card .t{font-size:22px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px;cursor:pointer}
+.tab.on{background:var(--pen);border-color:var(--pen);color:#fff}
+.tab .soon{font-size:11px;opacity:.8;margin-left:4px}
+.paper{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.note p,.note li{max-width:70ch}.note ul{padding-left:20px}
+.box{background:var(--penbg);border-left:4px solid var(--pen);border-radius:8px;padding:10px 14px;margin:10px 0;overflow-x:auto}
+.ex{background:var(--okbg);border-left:4px solid var(--ok);border-radius:8px;padding:10px 14px;margin:10px 0;overflow-x:auto}
+table.t{border-collapse:collapse;margin:8px 0;font-size:15px}table.t td,table.t th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.scroll{overflow-x:auto}
+label.f{display:block;font:500 15px Lexend;margin:14px 0 6px}
+select{font:16px inherit;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px;width:100%;max-width:420px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--pen);transition:width .25s}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.qhead{display:flex;justify-content:space-between;color:var(--mute);font:500 14px Lexend}
+.qtext{font-size:18px;margin:8px 0 16px;overflow-x:auto}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:52px;cursor:pointer;color:var(--ink);font:inherit;overflow-x:auto}
+.opt .L{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:600 14px Lexend}
+.opt.sel{border-color:var(--c,var(--pen));background:color-mix(in srgb,var(--c,var(--pen)) 12%,var(--card))}.opt.sel .L{background:var(--c,var(--pen));border-color:var(--c,var(--pen));color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--redbg)}.opt.wrong .L{background:var(--red);border-color:var(--red);color:#fff}
+.opt .tag{margin-left:auto;font:600 13px Lexend;white-space:nowrap}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.pal button{width:38px;height:38px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Lexend;cursor:pointer}
+.pal button.a{background:var(--penbg);border-color:var(--pen)}.pal button.c{outline:2px solid var(--pen)}
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{width:130px;height:130px;flex:none}
+.res{border:2px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--card)}
+.res.w{border-color:var(--red)}.res.k{border-color:var(--ok)}
+.stamp{font:700 14px Lexend;display:inline-block;padding:2px 10px;border-radius:999px}
+.stamp.w{color:var(--red);background:var(--redbg)}.stamp.k{color:var(--ok);background:var(--okbg)}.stamp.s{color:var(--mute);background:var(--grid)}
+.steps{margin-top:10px;border-top:1.5px dashed var(--line);padding-top:10px}
+.steps ol{padding-left:22px;margin:6px 0}.steps li{margin:6px 0;overflow-x:auto}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:9}
+.modal .paper{max-width:420px}
+.muted{color:var(--mute);font-size:15px}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.card.ch{--c:var(--pen);background:color-mix(in srgb,var(--c) 11%,var(--card));border-color:color-mix(in srgb,var(--c) 40%,transparent);border-width:2px}
+.card.ch:hover{border-color:var(--c)}.card.ch .n{color:var(--c)}
+.ic{width:48px;height:48px;border-radius:13px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 15px/1 Lexend;margin-bottom:10px;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 60%,#000)}
+.chead{background:var(--c);color:#fff;border-radius:18px;padding:20px 22px;margin:4px 0 16px;display:flex;gap:16px;align-items:center;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#000)}
+.chead .ic{background:#fff;color:var(--c);margin:0;flex:none;box-shadow:none}.chead h2{margin:0;color:#fff}.chead p{margin:0;opacity:.9;font:500 14px Lexend}
+.note h3{color:var(--c)}.note .box{border-left-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chip{--c:var(--pen);border:2px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,var(--card));color:var(--ink);border-radius:12px;padding:8px 12px;min-height:44px;font:500 14px Lexend;cursor:pointer;display:flex;gap:8px;align-items:center;text-align:left}
+.chip i{font-style:normal;min-width:26px;padding:0 4px;height:26px;border-radius:8px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 11px Lexend;flex:none}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}.chip.on i{background:#fff;color:var(--c)}
+.strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}.strip span{width:26px;height:10px;border-radius:5px;background:var(--c)}
+.qtag{--c:var(--pen);background:var(--c);color:#fff;border-radius:999px;padding:2px 10px;font:600 13px Lexend}
+.big .card.ch .t{color:var(--c)}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},
+ startup:{typeset:false,ready(){MathJax.startup.defaultReady();document.dispatchEvent(new Event('mjready'))}}};
+</script>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col selection:bg-purple-500 selection:text-white">
+<body>
+<div class="wrap" id="app"><p class="muted">Memuatkan…</p></div>
 
-    <header class="bg-slate-900/90 border-b border-slate-800 backdrop-blur-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-purple-500/30">
-                    <i class="fa-solid fa-graduation-cap text-white text-xl"></i>
-                </div>
-                <div>
-                    <h1 class="text-lg font-extrabold tracking-tight bg-gradient-to-r from-white via-purple-200 to-purple-400 bg-clip-text text-transparent">AddMath Mastery</h1>
-                    <p class="text-xs text-purple-400 font-medium">KSSM Tingkatan 4 • Modul Interaktif Bab 1 - Bab 10</p>
-                </div>
-            </div>
-            <div class="hidden sm:flex items-center gap-2">
-                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                    <i class="fa-solid fa-circle-check mr-1.5"></i> Modul Penuh (Bab 1 - 10)
-                </span>
-            </div>
-        </div>
-    </header>
+<!-- ===================== NOTA TINGKATAN 4 ===================== -->
+<template id="n4-1">
+<h3>1.1 Hubungan dan Fungsi</h3>
+<ul>
+<li>Jenis hubungan: <b>satu-dengan-satu</b>, <b>banyak-dengan-satu</b>, <b>satu-dengan-banyak</b>, <b>banyak-dengan-banyak</b>.</li>
+<li><b>Fungsi</b> ialah hubungan yang setiap objek mempunyai <b>tepat satu imej</b> (satu-dengan-satu atau banyak-dengan-satu).</li>
+<li>Ujian garis mencancang: jika garis mencancang memotong graf di lebih daripada satu titik, graf itu <b>bukan</b> fungsi.</li>
+<li>Tatatanda: $f : x \to 2x+1$ atau $f(x) = 2x+1$. Domain = set objek, kodomain = set sasaran, julat = set imej sebenar.</li>
+<li>Fungsi nilai mutlak: $|f(x)| = f(x)$ jika $f(x)\ge 0$, dan $|f(x)| = -f(x)$ jika $f(x) < 0$.</li>
+</ul>
+<h3>1.2 Fungsi Gubahan</h3>
+<div class="box">$fg(x) = f[g(x)]$ &nbsp;—&nbsp; kerjakan $g$ dahulu, kemudian $f$.<br>Secara amnya $fg(x) \ne gf(x)$. &nbsp; $f^2(x) = ff(x)$.</div>
+<div class="ex"><b>Contoh:</b> $f(x)=3x-1$, $g(x)=x^2$. Maka $fg(x) = 3x^2 - 1$ dan $gf(x) = (3x-1)^2$.</div>
+<ul><li>Jika diberi $fg(x)$ dan $f(x)$, cari $g(x)$ dengan menggantikan $g(x)$ ke dalam $f$ lalu selesaikan.</li>
+<li>Jika diberi $fg(x)$ dan $g(x)$, cari $f(x)$ dengan menggunakan gantian $u = g(x)$.</li></ul>
+<h3>1.3 Fungsi Songsang</h3>
+<ul>
+<li>$f^{-1}$ wujud hanya jika $f$ ialah fungsi <b>satu-dengan-satu</b> (ujian garis mengufuk).</li>
+<li>$f(a) = b \iff f^{-1}(b) = a$. &nbsp; $ff^{-1}(x) = f^{-1}f(x) = x$.</li>
+<li>Graf $f^{-1}$ ialah pantulan graf $f$ pada garis $y = x$.</li>
+</ul>
+<div class="box"><b>Langkah mencari $f^{-1}(x)$:</b> tulis $y = f(x)$ → ungkapkan $x$ dalam sebutan $y$ → tukar $y$ kepada $x$.</div>
+<div class="ex"><b>Contoh:</b> $f(x) = \dfrac{x+4}{3}$. Biar $y = \dfrac{x+4}{3}$ ⇒ $x = 3y - 4$. Maka $f^{-1}(x) = 3x - 4$.</div>
+<h3>1.4 Mencari Fungsi daripada Fungsi Gubahan</h3>
+<p><b>Kes I: diberi $fg(x)$ dan $f(x)$, cari $g(x)$.</b> Tulis $fg(x) = f[g(x)]$ dengan $g(x)$ sebagai satu unit, kemudian ungkapkan $g(x)$.</p>
+<div class="ex"><b>Contoh:</b> $f(x) = 2x + 3$ dan $fg(x) = 6x^2 - 1$.<br>$2g(x) + 3 = 6x^2 - 1 \Rightarrow g(x) = 3x^2 - 2$.</div>
+<p><b>Kes II: diberi $fg(x)$ dan $g(x)$, cari $f(x)$.</b> Gunakan gantian: katakan $t = g(x)$, ungkapkan $x$ dalam sebutan $t$, kemudian gantikan.</p>
+<div class="ex"><b>Contoh:</b> $g(x) = x - 2$ dan $fg(x) = x^2 - 4x + 7$.<br>$f(x - 2) = x^2 - 4x + 7$. Katakan $t = x - 2$, maka $x = t + 2$.<br>
+$f(t) = (t+2)^2 - 4(t+2) + 7 = t^2 + 3$. Maka $f(x) = x^2 + 3$.</div>
+<h3>1.5 Fungsi Gubahan Berulang $f^n$</h3>
+<ul><li>$f^2(x) = f[f(x)]$, $f^3(x) = f[f^2(x)]$, dan seterusnya.</li>
+<li>Jika $f(x) = ax + b$, maka $f^2(x) = a^2x + ab + b$. Samakan pekali $x$ dan sebutan malar untuk mencari $a$ dan $b$.</li>
+<li>Cari $f^2$, $f^3$, $f^4$, kemudian perhatikan corak pekali dan sebutan malar untuk mengitlakkan $f^n(x)$.</li></ul>
+<div class="ex"><b>Contoh:</b> $f(x) = 3x + 1$: $f^2(x) = 9x + 4$, $f^3(x) = 27x + 13$. Pekali $x$ ialah $3^n$ dan sebutan malar ialah $\dfrac{3^n - 1}{2}$.<br>Maka $f^n(x) = 3^n x + \dfrac{3^n - 1}{2}$.</div>
+<h3>1.6 Graf $y = |f(x)|$ dan Julat</h3>
+<div class="box">1. Cari titik $f(x) = 0$ (graf menyentuh paksi-$x$).<br>2. Kira nilai $y$ pada kedua-dua hujung domain.<br>3. Lakar bentuk V. Bahagian di bawah paksi-$x$ dipantulkan ke atas.<br>4. Jika titik sifar berada dalam domain, nilai minimum $y$ ialah $0$.</div>
+<div class="ex"><b>Contoh:</b> $y = |4 - 2x|$ untuk $-1 \le x \le 4$.<br>Sifar: $x = 2$ (dalam domain). $x = -1$: $y = 6$. $x = 4$: $y = |-4| = 4$.<br>Julat: $0 \le y \le 6$.</div>
+</template>
 
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            
-            <aside class="lg:col-span-1 space-y-3">
-                <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-4 shadow-xl space-y-3 sticky top-24 max-h-[85vh] overflow-y-auto">
-                    <h3 class="text-xs font-bold text-purple-400 uppercase tracking-wider px-3 mb-1">Modul Pembelajaran</h3>
-                    
-                    <!-- BAB 1 -->
-                    <div class="space-y-1">
-                        <button onclick="toggleChapter('bab1')" id="btn-ch1" class="ch-btn w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-bold rounded-2xl transition-all bg-purple-600 text-white shadow-md shadow-purple-600/30">
-                            <div class="flex items-center gap-3"><i class="fa-solid fa-book-open w-5 text-center"></i><span class="text-left">Bab 1: Fungsi</span></div>
-                            <i id="icon-ch1" class="fa-solid fa-chevron-down text-xs transition-transform rotate-180"></i>
-                        </button>
-                        <div id="sub-bab1" class="submenu-container active pl-4 space-y-1 border-l-2 border-purple-500/30 ml-4 my-1">
-                            <button onclick="switchTab('bab1', 'dash')" id="bab1-btn-dash" class="sub-tab-bab1 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all bg-purple-500/20 text-purple-300">Ringkasan Bab 1</button>
-                            <button onclick="switchTab('bab1', 'nota')" id="bab1-btn-nota" class="sub-tab-bab1 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Nota Ringkas</button>
-                            <button onclick="switchTab('bab1', 'kuiz')" id="bab1-btn-kuiz" class="sub-tab-bab1 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Kuiz Bab 1</button>
-                        </div>
-                    </div>
+<template id="n4-2">
+<h3>2.1 Persamaan dan Ketaksamaan Kuadratik</h3>
+<div class="box">Bentuk am: $ax^2 + bx + c = 0$, &nbsp; $a \ne 0$.<br>Rumus: $x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$</div>
+<ul>
+<li>Kaedah: pemfaktoran, penyempurnaan kuasa dua, rumus.</li>
+<li>Persamaan daripada punca $\alpha$ dan $\beta$: $x^2 - (\alpha+\beta)x + \alpha\beta = 0$.</li>
+<li>Hasil tambah punca $\alpha+\beta = -\dfrac{b}{a}$, hasil darab punca $\alpha\beta = \dfrac{c}{a}$.</li>
+<li>Ketaksamaan, dengan $p < q$:<br>$(x-p)(x-q) < 0 \Rightarrow p < x < q$<br>$(x-p)(x-q) > 0 \Rightarrow x < p$ atau $x > q$</li>
+</ul>
+<h3>2.2 Jenis-jenis Punca</h3>
+<div class="scroll"><table class="t"><tr><th>Pembeza $b^2-4ac$</th><th>Jenis punca</th><th>Graf dan paksi-$x$</th></tr>
+<tr><td>$> 0$</td><td>Dua punca nyata berbeza</td><td>Bersilang di dua titik</td></tr>
+<tr><td>$= 0$</td><td>Dua punca nyata sama</td><td>Menyentuh di satu titik</td></tr>
+<tr><td>$< 0$</td><td>Tiada punca nyata</td><td>Tidak bersilang</td></tr></table></div>
+<p>Punca nyata (berbeza atau sama): $b^2 - 4ac \ge 0$.</p>
+<h3>2.3 Fungsi Kuadratik</h3>
+<ul>
+<li>$a > 0$: graf berbentuk ∪, ada titik <b>minimum</b>. $a < 0$: graf berbentuk ∩, ada titik <b>maksimum</b>.</li>
+<li>Bentuk verteks $f(x) = a(x-h)^2 + k$: titik pusingan $(h, k)$, paksi simetri $x = h$.</li>
+<li>Bentuk pintasan $f(x) = a(x-p)(x-q)$: pintasan-$x$ ialah $p$ dan $q$.</li>
+</ul>
+<div class="ex"><b>Penyempurnaan kuasa dua:</b> $x^2 - 6x + 5 = (x-3)^2 - 9 + 5 = (x-3)^2 - 4$. Titik minimum $(3, -4)$.</div>
+</template>
 
-                    <!-- BAB 2 -->
-                    <div class="space-y-1">
-                        <button onclick="toggleChapter('bab2')" id="btn-ch2" class="ch-btn w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-bold rounded-2xl transition-all text-slate-300 hover:text-white hover:bg-slate-800">
-                            <div class="flex items-center gap-3"><i class="fa-solid fa-square-root-variable w-5 text-center"></i><span class="text-left">Bab 2: Kuadratik</span></div>
-                            <i id="icon-ch2" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
-                        </button>
-                        <div id="sub-bab2" class="submenu-container pl-4 space-y-1 border-l-2 border-slate-800 ml-4 my-1">
-                            <button onclick="switchTab('bab2', 'dash')" id="bab2-btn-dash" class="sub-tab-bab2 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all bg-purple-500/20 text-purple-300">Ringkasan Bab 2</button>
-                            <button onclick="switchTab('bab2', 'nota')" id="bab2-btn-nota" class="sub-tab-bab2 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Nota Ringkas</button>
-                            <button onclick="switchTab('bab2', 'kuiz')" id="bab2-btn-kuiz" class="sub-tab-bab2 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Kuiz Bab 2</button>
-                        </div>
-                    </div>
+<template id="n4-3">
+<h3>3.1 Persamaan Linear dalam Tiga Pemboleh Ubah</h3>
+<ul>
+<li>Bentuk: $ax + by + cz = d$. Setiap persamaan mewakili satu <b>satah</b> dalam ruang tiga dimensi.</li>
+<li>Kemungkinan: satu penyelesaian unik, tak terhingga penyelesaian, atau tiada penyelesaian.</li>
+</ul>
+<div class="box"><b>Kaedah penghapusan:</b><br>
+1. Labelkan (1), (2), (3).<br>
+2. Hapuskan satu pemboleh ubah (contohnya $z$) daripada dua pasangan persamaan untuk mendapat (4) dan (5).<br>
+3. Selesaikan (4) dan (5) bagi dua pemboleh ubah.<br>
+4. Gantikan semula untuk mendapat pemboleh ubah ketiga.</div>
+<p>Kaedah penggantian juga boleh digunakan: ungkapkan satu pemboleh ubah daripada satu persamaan, kemudian gantikan ke dalam dua persamaan yang lain.</p>
+<h3>3.2 Persamaan Serentak Linear dan Tak Linear</h3>
+<div class="box">1. Daripada persamaan linear, ungkapkan $y$ dalam sebutan $x$ (atau sebaliknya).<br>
+2. Gantikan ke dalam persamaan tak linear.<br>
+3. Selesaikan persamaan kuadratik yang terhasil.<br>
+4. Gantikan setiap nilai ke dalam persamaan linear untuk mendapat pasangan $(x, y)$.</div>
+<div class="ex"><b>Contoh:</b> $x + y = 5$, $xy = 6$. Gantikan $y = 5 - x$: $x(5-x) = 6 \Rightarrow x^2 - 5x + 6 = 0 \Rightarrow x = 2, 3$. Penyelesaian: $(2, 3)$ dan $(3, 2)$.</div>
+</template>
 
-                    <!-- BAB 3 -->
-                    <div class="space-y-1">
-                        <button onclick="toggleChapter('bab3')" id="btn-ch3" class="ch-btn w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-bold rounded-2xl transition-all text-slate-300 hover:text-white hover:bg-slate-800">
-                            <div class="flex items-center gap-3"><i class="fa-solid fa-cube w-5 text-center"></i><span class="text-left">Bab 3: Persamaan</span></div>
-                            <i id="icon-ch3" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
-                        </button>
-                        <div id="sub-bab3" class="submenu-container pl-4 space-y-1 border-l-2 border-slate-800 ml-4 my-1">
-                            <button onclick="switchTab('bab3', 'dash')" id="bab3-btn-dash" class="sub-tab-bab3 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all bg-purple-500/20 text-purple-300">Ringkasan Bab 3</button>
-                            <button onclick="switchTab('bab3', 'nota')" id="bab3-btn-nota" class="sub-tab-bab3 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Nota Ringkas</button>
-                            <button onclick="switchTab('bab3', 'kuiz')" id="bab3-btn-kuiz" class="sub-tab-bab3 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Kuiz Bab 3</button>
-                        </div>
-                    </div>
+<template id="n4-4">
+<h3>4.1 Hukum Indeks</h3>
+<div class="box">$a^m \times a^n = a^{m+n}$ &nbsp;&nbsp; $a^m \div a^n = a^{m-n}$ &nbsp;&nbsp; $(a^m)^n = a^{mn}$<br>
+$a^0 = 1$ &nbsp;&nbsp; $a^{-n} = \dfrac{1}{a^n}$ &nbsp;&nbsp; $a^{\frac{1}{n}} = \sqrt[n]{a}$ &nbsp;&nbsp; $a^{\frac{m}{n}} = (\sqrt[n]{a})^m$ &nbsp;&nbsp; $(ab)^n = a^n b^n$</div>
+<p><b>Persamaan indeks:</b> samakan asas kedua-dua belah, kemudian samakan indeks: $a^x = a^y \Rightarrow x = y$.</p>
+<h3>4.2 Surd</h3>
+<ul>
+<li>$\sqrt{a}\times\sqrt{b} = \sqrt{ab}$, &nbsp; $\dfrac{\sqrt{a}}{\sqrt{b}} = \sqrt{\dfrac{a}{b}}$, &nbsp; $\sqrt{a}\times\sqrt{a} = a$.</li>
+<li>Konjugat bagi $\sqrt{a} + b$ ialah $\sqrt{a} - b$.</li>
+<li>Merasionalkan penyebut: darab atas dan bawah dengan konjugat. Contoh: $\dfrac{1}{\sqrt{3}-1} = \dfrac{\sqrt{3}+1}{2}$.</li>
+</ul>
+<h3>4.3 &amp; 4.4 Logaritma</h3>
+<div class="box">$N = a^x \iff \log_a N = x$ &nbsp; ($a > 0$, $a \ne 1$, $N > 0$)<br>
+$\log_a a = 1$ &nbsp;&nbsp; $\log_a 1 = 0$ &nbsp;&nbsp; $\log_a a^x = x$<br>
+$\log_a xy = \log_a x + \log_a y$ &nbsp;&nbsp; $\log_a \dfrac{x}{y} = \log_a x - \log_a y$ &nbsp;&nbsp; $\log_a x^n = n\log_a x$<br>
+Tukar asas: $\log_a b = \dfrac{\log_c b}{\log_c a}$, &nbsp; $\log_a b = \dfrac{1}{\log_b a}$</div>
+<p>Untuk menyelesaikan persamaan logaritma, gabungkan log menjadi satu sebutan, kemudian tukar ke bentuk indeks. Semak supaya nombor di dalam log adalah positif.</p>
+</template>
 
-                    <!-- BAB 4 -->
-                    <div class="space-y-1">
-                        <button onclick="toggleChapter('bab4')" id="btn-ch4" class="ch-btn w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-bold rounded-2xl transition-all text-slate-300 hover:text-white hover:bg-slate-800">
-                            <div class="flex items-center gap-3"><i class="fa-solid fa-calculator w-5 text-center"></i><span class="text-left">Bab 4: Indeks & Log</span></div>
-                            <i id="icon-ch4" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
-                        </button>
-                        <div id="sub-bab4" class="submenu-container pl-4 space-y-1 border-l-2 border-slate-800 ml-4 my-1">
-                            <button onclick="switchTab('bab4', 'dash')" id="bab4-btn-dash" class="sub-tab-bab4 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all bg-purple-500/20 text-purple-300">Ringkasan Bab 4</button>
-                            <button onclick="switchTab('bab4', 'nota')" id="bab4-btn-nota" class="sub-tab-bab4 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Nota Ringkas</button>
-                            <button onclick="switchTab('bab4', 'kuiz')" id="bab4-btn-kuiz" class="sub-tab-bab4 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Kuiz Bab 4</button>
-                        </div>
-                    </div>
+<template id="n4-5">
+<h3>5.1 Janjang Aritmetik (JA)</h3>
+<div class="box">Beza sepunya $d = T_2 - T_1$<br>
+$T_n = a + (n-1)d$<br>
+$S_n = \dfrac{n}{2}[2a + (n-1)d] = \dfrac{n}{2}(a + l)$, dengan $l$ ialah sebutan terakhir</div>
+<ul><li>$T_n = S_n - S_{n-1}$.</li><li>Tiga sebutan berturutan JA: $T_2 - T_1 = T_3 - T_2$.</li></ul>
+<h3>5.2 Janjang Geometri (JG)</h3>
+<div class="box">Nisbah sepunya $r = \dfrac{T_2}{T_1}$<br>
+$T_n = ar^{n-1}$<br>
+$S_n = \dfrac{a(1 - r^n)}{1 - r}$ untuk $|r| < 1$, &nbsp; $S_n = \dfrac{a(r^n - 1)}{r - 1}$ untuk $|r| > 1$<br>
+Hasil tambah hingga ketakterhinggaan: $S_\infty = \dfrac{a}{1-r}$, dengan syarat $-1 < r < 1$</div>
+<div class="ex"><b>Perpuluhan jadi semula:</b> $0.\dot{4} = 0.4 + 0.04 + \dots = \dfrac{0.4}{1 - 0.1} = \dfrac{4}{9}$.</div>
+</template>
 
-                    <!-- BAB 5 -->
-                    <div class="space-y-1">
-                        <button onclick="toggleChapter('bab5')" id="btn-ch5" class="ch-btn w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-bold rounded-2xl transition-all text-slate-300 hover:text-white hover:bg-slate-800">
-                            <div class="flex items-center gap-3"><i class="fa-solid fa-chart-area w-5 text-center"></i><span class="text-left">Bab 5: Hukum Linear</span></div>
-                            <i id="icon-ch5" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
-                        </button>
-                        <div id="sub-bab5" class="submenu-container pl-4 space-y-1 border-l-2 border-slate-800 ml-4 my-1">
-                            <button onclick="switchTab('bab5', 'dash')" id="bab5-btn-dash" class="sub-tab-bab5 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all bg-purple-500/20 text-purple-300">Ringkasan Bab 5</button>
-                            <button onclick="switchTab('bab5', 'nota')" id="bab5-btn-nota" class="sub-tab-bab5 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Nota Ringkas</button>
-                            <button onclick="switchTab('bab5', 'kuiz')" id="bab5-btn-kuiz" class="sub-tab-bab5 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Kuiz Bab 5</button>
-                        </div>
-                    </div>
+<template id="n4-6">
+<h3>6.1 Garis Lurus Penyuaian Terbaik</h3>
+<ul><li>Garis lurus yang dilukis supaya melalui seberapa banyak titik yang mungkin, dengan titik selebihnya diagihkan sama banyak di kedua-dua belah garis.</li>
+<li>Digunakan untuk menganggar nilai (interpolasi dan ekstrapolasi).</li></ul>
+<h3>6.2 Hukum Linear dan Hubungan Tak Linear</h3>
+<div class="box">Tukar persamaan tak linear ke bentuk $Y = mX + c$.<br>$m$ = kecerunan, $c$ = pintasan-$Y$.</div>
+<div class="scroll"><table class="t"><tr><th>Persamaan asal</th><th>Bentuk linear</th><th>$Y$</th><th>$X$</th></tr>
+<tr><td>$y = px^2 + qx$</td><td>$\dfrac{y}{x} = px + q$</td><td>$\dfrac{y}{x}$</td><td>$x$</td></tr>
+<tr><td>$y = \dfrac{p}{x} + q$</td><td>$y = p\left(\dfrac{1}{x}\right) + q$</td><td>$y$</td><td>$\dfrac{1}{x}$</td></tr>
+<tr><td>$y = ax^n$</td><td>$\log_{10} y = n\log_{10} x + \log_{10} a$</td><td>$\log_{10} y$</td><td>$\log_{10} x$</td></tr>
+<tr><td>$y = ab^x$</td><td>$\log_{10} y = (\log_{10} b)x + \log_{10} a$</td><td>$\log_{10} y$</td><td>$x$</td></tr></table></div>
+<h3>6.3 Aplikasi</h3>
+<p>Kira kecerunan $m = \dfrac{Y_2 - Y_1}{X_2 - X_1}$ dan pintasan $c$, kemudian padankan dengan pemalar asal. Contohnya, untuk $y = ab^x$: $\log_{10} b = m \Rightarrow b = 10^m$ dan $a = 10^c$.</p>
+</template>
 
-                    <!-- BAB 6 -->
-                    <div class="space-y-1">
-                        <button onclick="toggleChapter('bab6')" id="btn-ch6" class="ch-btn w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-bold rounded-2xl transition-all text-slate-300 hover:text-white hover:bg-slate-800">
-                            <div class="flex items-center gap-3"><i class="fa-solid fa-shapes w-5 text-center"></i><span class="text-left">Bab 6: Geo. Koordinat</span></div>
-                            <i id="icon-ch6" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
-                        </button>
-                        <div id="sub-bab6" class="submenu-container pl-4 space-y-1 border-l-2 border-slate-800 ml-4 my-1">
-                            <button onclick="switchTab('bab6', 'dash')" id="bab6-btn-dash" class="sub-tab-bab6 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all bg-purple-500/20 text-purple-300">Ringkasan Bab 6</button>
-                            <button onclick="switchTab('bab6', 'nota')" id="bab6-btn-nota" class="sub-tab-bab6 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Nota Ringkas</button>
-                            <button onclick="switchTab('bab6', 'kuiz')" id="bab6-btn-kuiz" class="sub-tab-bab6 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Kuiz Bab 6</button>
-                        </div>
-                    </div>
+<template id="n4-7">
+<h3>7.1 Pembahagi Tembereng Garis</h3>
+<div class="box">Titik $R$ membahagi $P(x_1,y_1)$ ke $Q(x_2,y_2)$ dengan nisbah $m : n$:<br>
+$R = \left(\dfrac{nx_1 + mx_2}{m+n},\ \dfrac{ny_1 + my_2}{m+n}\right)$<br>
+Titik tengah: $\left(\dfrac{x_1+x_2}{2}, \dfrac{y_1+y_2}{2}\right)$ &nbsp; Jarak: $\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$</div>
+<h3>7.2 Garis Lurus Selari dan Serenjang</h3>
+<ul><li>Selari: $m_1 = m_2$. &nbsp; Serenjang: $m_1 m_2 = -1$.</li>
+<li>Persamaan garis lurus: $y - y_1 = m(x - x_1)$ atau $y = mx + c$.</li>
+<li>Kecerunan $m = \dfrac{y_2 - y_1}{x_2 - x_1} = -\dfrac{\text{pintasan-}y}{\text{pintasan-}x}$.</li></ul>
+<h3>7.3 Luas Poligon</h3>
+<div class="box">Luas segi tiga $= \dfrac{1}{2}\left|(x_1y_2 + x_2y_3 + x_3y_1) - (x_2y_1 + x_3y_2 + x_1y_3)\right|$</div>
+<p>Susun bucu mengikut arah (lawan jam atau ikut jam) dan ulang bucu pertama di hujung. Jika luas $= 0$, ketiga-tiga titik adalah segaris.</p>
+<h3>7.4 Persamaan Lokus</h3>
+<ul><li>Jarak tetap $r$ dari titik $A(a,b)$: $(x-a)^2 + (y-b)^2 = r^2$ (bulatan).</li>
+<li>Sama jarak dari $A$ dan $B$: $PA = PB$, iaitu pembahagi dua sama serenjang bagi $AB$.</li>
+<li>Nisbah $PA : PB = m : n$: $n\cdot PA = m\cdot PB$, kemudian kuasaduakan kedua-dua belah.</li></ul>
+</template>
 
-                    <!-- BAB 7 -->
-                    <div class="space-y-1">
-                        <button onclick="toggleChapter('bab7')" id="btn-ch7" class="ch-btn w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-bold rounded-2xl transition-all text-slate-300 hover:text-white hover:bg-slate-800">
-                            <div class="flex items-center gap-3"><i class="fa-solid fa-wave-square w-5 text-center"></i><span class="text-left">Bab 7: Sukatan Membulat</span></div>
-                            <i id="icon-ch7" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
-                        </button>
-                        <div id="sub-bab7" class="submenu-container pl-4 space-y-1 border-l-2 border-slate-800 ml-4 my-1">
-                            <button onclick="switchTab('bab7', 'dash')" id="bab7-btn-dash" class="sub-tab-bab7 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all bg-purple-500/20 text-purple-300">Ringkasan Bab 7</button>
-                            <button onclick="switchTab('bab7', 'nota')" id="bab7-btn-nota" class="sub-tab-bab7 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Nota Ringkas</button>
-                            <button onclick="switchTab('bab7', 'kuiz')" id="bab7-btn-kuiz" class="sub-tab-bab7 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Kuiz Bab 7</button>
-                        </div>
-                    </div>
+<template id="n4-8">
+<h3>8.1 &amp; 8.2 Vektor</h3>
+<ul><li><b>Vektor</b> mempunyai magnitud dan arah. <b>Skalar</b> hanya mempunyai magnitud.</li>
+<li>Tatatanda: $\overrightarrow{AB}$, $\underset{\sim}{a}$. Magnitud: $|\overrightarrow{AB}|$.</li>
+<li>$\overrightarrow{BA} = -\overrightarrow{AB}$. Vektor sifar: $\underset{\sim}{0}$.</li>
+<li>Selari: $\underset{\sim}{a} = k\underset{\sim}{b}$. Jika $h\underset{\sim}{a} = k\underset{\sim}{b}$ dan $\underset{\sim}{a}$, $\underset{\sim}{b}$ tidak selari, maka $h = k = 0$.</li>
+<li>Titik $A$, $B$, $C$ segaris jika $\overrightarrow{AB} = k\overrightarrow{BC}$.</li></ul>
+<h3>8.3 Penambahan dan Penolakan</h3>
+<div class="box">Hukum segi tiga: $\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$<br>
+Hukum segi empat selari: $\overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AC}$<br>
+Penolakan: $\underset{\sim}{a} - \underset{\sim}{b} = \underset{\sim}{a} + (-\underset{\sim}{b})$</div>
+<h3>8.4 Vektor dalam Satah Cartes</h3>
+<div class="box">$\underset{\sim}{r} = x\underset{\sim}{i} + y\underset{\sim}{j} = \begin{pmatrix}x\\y\end{pmatrix}$<br>
+Magnitud: $|\underset{\sim}{r}| = \sqrt{x^2 + y^2}$<br>
+Vektor unit: $\hat{r} = \dfrac{\underset{\sim}{r}}{|\underset{\sim}{r}|} = \dfrac{x\underset{\sim}{i} + y\underset{\sim}{j}}{\sqrt{x^2+y^2}}$<br>
+Vektor kedudukan: $\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}$</div>
+</template>
 
-                    <!-- BAB 8 -->
-                    <div class="space-y-1">
-                        <button onclick="toggleChapter('bab8')" id="btn-ch8" class="ch-btn w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-bold rounded-2xl transition-all text-slate-300 hover:text-white hover:bg-slate-800">
-                            <div class="flex items-center gap-3"><i class="fa-solid fa-location-arrow w-5 text-center"></i><span class="text-left">Bab 8: Vektor</span></div>
-                            <i id="icon-ch8" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
-                        </button>
-                        <div id="sub-bab8" class="submenu-container pl-4 space-y-1 border-l-2 border-slate-800 ml-4 my-1">
-                            <button onclick="switchTab('bab8', 'dash')" id="bab8-btn-dash" class="sub-tab-bab8 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all bg-purple-500/20 text-purple-300">Ringkasan Bab 8</button>
-                            <button onclick="switchTab('bab8', 'nota')" id="bab8-btn-nota" class="sub-tab-bab8 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Nota Ringkas</button>
-                            <button onclick="switchTab('bab8', 'kuiz')" id="bab8-btn-kuiz" class="sub-tab-bab8 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Kuiz Bab 8</button>
-                        </div>
-                    </div>
+<template id="n4-9">
+<h3>9.1 Petua Sinus</h3>
+<div class="box">$\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C}$</div>
+<p>Guna petua ini apabila diberi dua sudut dan satu sisi, atau dua sisi dan satu sudut yang <b>bukan</b> sudut kandung.</p>
+<p><b>Kes berambiguiti:</b> apabila diberi sisi $a$, $b$ dan sudut tirus $A$, dengan $b\sin A < a < b$, terdapat <b>dua</b> segi tiga yang mungkin ($\angle B$ tirus atau cakah, iaitu $180^\circ - B$).</p>
+<h3>9.2 Petua Kosinus</h3>
+<div class="box">$a^2 = b^2 + c^2 - 2bc\cos A$ &nbsp;&nbsp; $\cos A = \dfrac{b^2 + c^2 - a^2}{2bc}$</div>
+<p>Guna petua ini apabila diberi dua sisi dan sudut kandung, atau ketiga-tiga sisi.</p>
+<h3>9.3 Luas Segi Tiga</h3>
+<div class="box">Luas $= \dfrac{1}{2}ab\sin C$<br>Rumus Heron: Luas $= \sqrt{s(s-a)(s-b)(s-c)}$, &nbsp; $s = \dfrac{a+b+c}{2}$</div>
+<p>Sisi $a$ bertentangan dengan sudut $A$. Pastikan kalkulator berada dalam mod darjah (D).</p>
+</template>
 
-                    <!-- BAB 9 -->
-                    <div class="space-y-1">
-                        <button onclick="toggleChapter('bab9')" id="btn-ch9" class="ch-btn w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-bold rounded-2xl transition-all text-slate-300 hover:text-white hover:bg-slate-800">
-                            <div class="flex items-center gap-3"><i class="fa-solid fa-triangle-circle-square w-5 text-center"></i><span class="text-left">Bab 9: Segitiga</span></div>
-                            <i id="icon-ch9" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
-                        </button>
-                        <div id="sub-bab9" class="submenu-container pl-4 space-y-1 border-l-2 border-slate-800 ml-4 my-1">
-                            <button onclick="switchTab('bab9', 'dash')" id="bab9-btn-dash" class="sub-tab-bab9 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all bg-purple-500/20 text-purple-300">Ringkasan Bab 9</button>
-                            <button onclick="switchTab('bab9', 'nota')" id="bab9-btn-nota" class="sub-tab-bab9 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Nota Ringkas</button>
-                            <button onclick="switchTab('bab9', 'kuiz')" id="bab9-btn-kuiz" class="sub-tab-bab9 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Kuiz Bab 9</button>
-                        </div>
-                    </div>
+<template id="n4-10">
+<h3>10.1 Nombor Indeks</h3>
+<div class="box">$I = \dfrac{Q_1}{Q_0} \times 100$<br>$Q_0$ = kuantiti pada masa asas, $Q_1$ = kuantiti pada masa tertentu</div>
+<ul><li>$I > 100$: kuantiti meningkat. $I < 100$: kuantiti menurun. $I = 100$: tiada perubahan.</li>
+<li>Contoh: $I = 125$ bermaksud kenaikan sebanyak $25\%$.</li></ul>
+<h3>10.2 Indeks Gubahan</h3>
+<div class="box">$\bar{I} = \dfrac{\sum I_i w_i}{\sum w_i}$, dengan $w_i$ ialah pemberat</div>
+<p>Pemberat boleh diberi sebagai nombor, peratusan, nisbah atau sudut carta pai.</p>
+<div class="box">Indeks berantai: $I_{C/A} = \dfrac{I_{C/B} \times I_{B/A}}{100}$</div>
+<div class="ex"><b>Contoh:</b> $I_{2021/2020} = 120$ dan $I_{2022/2021} = 110$. Maka $I_{2022/2020} = \dfrac{110 \times 120}{100} = 132$.</div>
+</template>
 
-                    <!-- BAB 10 -->
-                    <div class="space-y-1">
-                        <button onclick="toggleChapter('bab10')" id="btn-ch10" class="ch-btn w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-bold rounded-2xl transition-all text-slate-300 hover:text-white hover:bg-slate-800">
-                            <div class="flex items-center gap-3"><i class="fa-solid fa-chart-line w-5 text-center"></i><span class="text-left">Bab 10: Nombor Indeks</span></div>
-                            <i id="icon-ch10" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
-                        </button>
-                        <div id="sub-bab10" class="submenu-container pl-4 space-y-1 border-l-2 border-slate-800 ml-4 my-1">
-                            <button onclick="switchTab('bab10', 'dash')" id="bab10-btn-dash" class="sub-tab-bab10 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all bg-purple-500/20 text-purple-300">Ringkasan Bab 10</button>
-                            <button onclick="switchTab('bab10', 'nota')" id="bab10-btn-nota" class="sub-tab-bab10 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Nota Ringkas</button>
-                            <button onclick="switchTab('bab10', 'kuiz')" id="bab10-btn-kuiz" class="sub-tab-bab10 w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800">Kuiz Bab 10</button>
-                        </div>
-                    </div>
+<script>
+{
+/*GEN-START*/
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const nz=(a,b)=>{let v;do v=R(a,b);while(v===0);return v};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function fr(n,d=1){if(d<0){n=-n;d=-d}const g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);return (n<0?'-':'')+`\\frac{${Math.abs(n)}}{${d}}`}
+function ex(terms){let s='';for(const [c,v] of terms){if(c===0)continue;const a=Math.abs(c);const t=(a===1&&v)?v:a+v;if(!s)s=(c<0?'-':'')+t;else s+=(c<0?' - ':' + ')+t}return s||'0'}
+const pm=b=>b===0?'':(b<0?` - ${-b}`:` + ${b}`);
+const P=n=>n<0?`(${n})`:String(n);
+const f2=x=>(Math.round(x*100)/100).toFixed(2);
+const f1=x=>(Math.round(x*10)/10).toFixed(1);
+const sinD=x=>Math.sin(x*Math.PI/180),cosD=x=>Math.cos(x*Math.PI/180),acosD=x=>Math.acos(x)*180/Math.PI;
+const I='\\underset{\\sim}{i}',J='\\underset{\\sim}{j}';
+const vecL=(x,y)=>ex([[x,I],[y,J]]);
+const half=n=>n%2===0?String(n/2):(n/2).toFixed(1);
+// Build question. opts: math strings (rendered in $..$) unless o.text
+function Q(q,ans,wrong,steps,o={}){
+ const opts=[String(ans)];
+ for(const w of wrong){const s=String(w);if(s&&s!=='NaN'&&!s.includes('undefined')&&!opts.includes(s)&&opts.length<4)opts.push(s)}
+ if(o.num!==undefined){const fmt=o.fmt||(x=>String(x));let k=1;while(opts.length<4&&k<40){for(const d of [k,-k]){const s=fmt(o.num+d*(o.step||1));if(!opts.includes(s)&&opts.length<4)opts.push(s)}k++}}
+ const order=shuffle(opts.map((_,i)=>i));
+ return {q,opts:order.map(i=>opts[i]),ans:order.indexOf(0),steps,text:!!o.text,unit:o.unit||''};
+}
 
-                </div>
-            </aside>
+const GEN={
+/* ---------- BAB 1 FUNGSI ---------- */
+'4-1':[
+()=>{const a=nz(-4,5),b=nz(-6,6),c=nz(-3,4),d=nz(-5,5),k=R(-3,4);
+ const g=c*k+d,fg=a*g+b,fk=a*k+b,gf=c*fk+d;
+ return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$ dan $g(x) = ${ex([[c,'x'],[d,'']])}$. Cari nilai $fg(${k})$.`,fg,[gf,fk+g,fk*g,fg+2*a],
+ [`Kerjakan $g$ dahulu: $g(${k}) = ${c}${P(k)}${pm(d)} = ${g}$`,`Kemudian $fg(${k}) = f(${g}) = ${a}${P(g)}${pm(b)} = ${fg}$`,`Jawapan: $fg(${k}) = ${fg}$`],{num:fg})},
+()=>{const a=pick([2,3,4,5,-2,-3,-4]),b=nz(-7,7);
+ const inv=(a,b)=>a>0?`\\frac{${ex([[1,'x'],[-b,'']])}}{${a}}`:`\\frac{${ex([[b,''],[-1,'x']])}}{${-a}}`;
+ const ans=inv(a,b);
+ return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$. Cari $f^{-1}(x)$.`,`f^{-1}(x) = ${ans}`,
+ [`f^{-1}(x) = ${inv(a,-b)}`,`f^{-1}(x) = ${ex([[a,'x'],[-b,'']])}`,`f^{-1}(x) = \\frac{1}{${ex([[a,'x'],[b,'']])}}`,`f^{-1}(x) = ${inv(-a,b)}`],
+ [`Biar $y = f^{-1}(x)$, maka $f(y) = x$.`,`$${ex([[a,'y'],[b,'']])} = x$`,`$${a}y = ${ex([[1,'x'],[-b,'']])}$`,`$y = \\frac{${ex([[1,'x'],[-b,'']])}}{${a}}$`,`Maka $f^{-1}(x) = ${ans}$`])},
+()=>{const a=pick([2,3,4,5,-2,-3]),b=nz(-8,8),t=R(-4,6),k=a*t+b;
+ return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$. Cari nilai $f^{-1}(${k})$.`,t,[a*k+b,-t,t+1,k-b],
+ [`Biar $f^{-1}(${k}) = t$. Maka $f(t) = ${k}$.`,`$${ex([[a,'t'],[b,'']])} = ${k}$`,`$${a}t = ${k-b}$`,`$t = ${t}$`,`Jawapan: $f^{-1}(${k}) = ${t}$`],{num:t})},
+()=>{const a=pick([2,3,4,-2,-3]),b=nz(-5,5),c=nz(-5,5);
+ const ans=ex([[a,'x^2'],[a*c+b,'']]);
+ return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$ dan $g(x) = ${ex([[1,'x^2'],[c,'']])}$. Cari $fg(x)$.`,`fg(x) = ${ans}`,
+ [`fg(x) = ${ex([[a*a,'x^2'],[2*a*b,'x'],[b*b+c,'']])}`,`fg(x) = ${ex([[a,'x^2'],[c+b,'']])}`,`fg(x) = ${ex([[a,'x^2'],[a*c-b,'']])}`,`fg(x) = ${ex([[a*a,'x^2'],[a*c+b,'']])}`],
+ [`$fg(x) = f[g(x)] = f(${ex([[1,'x^2'],[c,'']])})$`,`$= ${a}(${ex([[1,'x^2'],[c,'']])})${pm(b)}$`,`$= ${ex([[a,'x^2'],[a*c,'']])}${pm(b)}$`,`$fg(x) = ${ans}$`,`Perhatian: $gf(x) = (${ex([[a,'x'],[b,'']])})^2${pm(c)}$ adalah berbeza.`])},
+()=>{const a=pick([2,3,4,5]),b=nz(-6,6);let k;do k=R(-6,6);while(a*k+b>=0);
+ const v=a*k+b,ans=-v;
+ return Q(`Diberi $f(x) = |${ex([[a,'x'],[b,'']])}|$. Cari nilai $f(${k})$.`,ans,[v,Math.abs(a*k-b),ans+a,0],
+ [`$f(${k}) = |${a}${P(k)}${pm(b)}|$`,`$= |${v}|$`,`Nilai mutlak sentiasa positif: $|${v}| = ${ans}$`],{num:ans})},
+()=>{let B,C,c;do{B=nz(-5,5);C=nz(-6,6);c=nz(-4,4)}while(2*c+B===0);
+ const p1=2*c+B,K=c*c+B*c+C;const fg=ex([[1,'x^2'],[p1,'x'],[K,'']]);
+ const fx=(b,k)=>`f(x) = ${ex([[1,'x^2'],[b,'x'],[k,'']])}`;
+ return Q(`Diberi $g(x) = ${ex([[1,'x'],[c,'']])}$ dan $fg(x) = ${fg}$. Cari $f(x)$.`,fx(B,C),
+ [fx(4*c+B,3*c*c+B*c+K),fx(p1,K),fx(B,-C),fx(-B,C),fx(B,C+c)],
+ [`$f[g(x)] = ${fg}$, iaitu $f(${ex([[1,'x'],[c,'']])}) = ${fg}$`,`Katakan $t = ${ex([[1,'x'],[c,'']])}$, maka $x = ${ex([[1,'t'],[-c,'']])}$`,
+ `$f(t) = (${ex([[1,'t'],[-c,'']])})^2${pm(p1)}(${ex([[1,'t'],[-c,'']])})${pm(K)}$`,
+ `$= ${ex([[1,'t^2'],[-2*c,'t'],[c*c,'']])}${pm(p1)}t${pm(-p1*c)}${pm(K)}$`,`$= ${ex([[1,'t^2'],[B,'t'],[C,'']])}$`,`Gantikan $t$ dengan $x$: $${fx(B,C)}$`])},
+()=>{const a=pick([2,3,4,-2,-3]),b=nz(-6,6);let B,C;do{B=nz(-5,5);C=nz(-5,5)}while(a*C+b===0);
+ const fg=ex([[a,'x^2'],[a*B,'x'],[a*C+b,'']]);const gx=(p,q,r)=>`g(x) = ${ex([[p,'x^2'],[q,'x'],[r,'']])}`;
+ return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$ dan $fg(x) = ${fg}$. Cari $g(x)$.`,gx(1,B,C),
+ [gx(1,B,C+b),gx(a,a*B,a*C),gx(1,B,a*C+b),gx(1,-B,C),gx(-1,B,C)],
+ [`$fg(x) = f[g(x)] = ${a}g(x)${pm(b)}$`,`$${a}g(x)${pm(b)} = ${fg}$`,`$${a}g(x) = ${ex([[a,'x^2'],[a*B,'x'],[a*C,'']])}$`,`$${gx(1,B,C)}$`])},
+()=>{const a=pick([2,3,4]),b=nz(-5,5);const p=a*a,q=a*b+b;const L=(x,y)=>`a = ${x},\\ b = ${y}`;
+ return Q(`Diberi $f(x) = ax + b$, dengan $a > 0$, dan $f^2(x) = ${ex([[p,'x'],[q,'']])}$. Cari nilai $a$ dan $b$.`,L(a,b),
+ [L(-a,b),L(a,q),L(p,b),L(a,-b),L(a,b+1)],
+ [`$f^2(x) = f[f(x)] = a(ax + b) + b = a^2x + ab + b$`,`Samakan pekali $x$: $a^2 = ${p} \\Rightarrow a = ${a}$ (kerana $a > 0$)`,
+ `Samakan sebutan malar: $ab + b = ${q} \\Rightarrow ${a}b + b = ${q} \\Rightarrow ${a+1}b = ${q} \\Rightarrow b = ${b}$`])},
+()=>{const a=pick([2,3]),b=nz(-3,3),n=pick([3,4]);const f=k=>[a**k,b*(a**k-1)/(a-1)];const [A,Bc]=f(n);
+ const fx=(u,v)=>`f^{${n}}(x) = ${ex([[u,'x'],[v,'']])}`;
+ return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$. Cari $f^{${n}}(x)$.`,fx(A,Bc),
+ [fx(n*a,n*b),fx(A,n*b),fx(a**(n-1),f(n-1)[1]),fx(A,b*A),fx(A,-Bc)],
+ [`$f^2(x) = f[f(x)] = ${a}(${ex([[a,'x'],[b,'']])})${pm(b)} = ${ex([[f(2)[0],'x'],[f(2)[1],'']])}$`,
+ `$f^3(x) = f[f^2(x)] = ${a}(${ex([[f(2)[0],'x'],[f(2)[1],'']])})${pm(b)} = ${ex([[f(3)[0],'x'],[f(3)[1],'']])}$`,
+ ...(n===4?[`$f^4(x) = f[f^3(x)] = ${a}(${ex([[f(3)[0],'x'],[f(3)[1],'']])})${pm(b)} = ${ex([[A,'x'],[Bc,'']])}$`]:[]),
+ `Perhatikan corak: pekali $x$ bagi $f^n$ ialah $${a}^n$.`])},
+()=>{const a=pick([2,3,4,5]),b=nz(-6,6),k=R(-3,6),p=R(1,4),m=pick([2,3]),c=R(1,6);const Lv=a*(k-p)+b,r=c-m*Lv;
+ return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$ dan $g(x) = ${ex([[c,''],[-1,'x']])}$. Cari nilai $k$ jika $f(k - ${p}) = \\frac{1}{${m}}g(${r})$.`,k,[k+p,k-p,-k,fr(m*Lv-b,a)],
+ [`$g(${r}) = ${c} - ${P(r)} = ${c-r}$, maka $\\frac{1}{${m}}g(${r}) = ${Lv}$`,`$f(k - ${p}) = ${a}(k - ${p})${pm(b)}$`,
+ `$${a}(k - ${p})${pm(b)} = ${Lv}$`,`$${a}k${pm(-a*p+b)} = ${Lv}$`,`$${a}k = ${Lv+a*p-b}$`,`$k = ${k}$`],{num:k})},
+()=>{const a=pick([2,3]),b=nz(-4,4),c=R(1,5);const u=-a,v=a*c+b;const s=R(-3,-1),t=R(3,6);
+ const h=x=>u*x+v,hs=Math.abs(h(s)),ht=Math.abs(h(t)),root=v/a,inside=root>=s&&root<=t;
+ const lo=inside?0:Math.min(hs,ht),hi=Math.max(hs,ht);const Y=(x,y)=>`${x} \\le y \\le ${y}`;
+ return Q(`Diberi $f(x) = ${ex([[a,'x'],[b,'']])}$ dan $g(x) = ${ex([[c,''],[-1,'x']])}$. Bagi graf $y = |fg(x)|$ dengan domain $${s} \\le x \\le ${t}$, nyatakan julat nilai $y$.`,Y(lo,hi),
+ [Y(Math.min(h(s),h(t)),Math.max(h(s),h(t))),Y(Math.min(hs,ht),hi),Y(0,Math.min(hs,ht)),Y(lo,hi+a),Y(0,hs+ht),Y(lo+1,hi),Y(lo,hi-1),Y(-hi,hi)],
+ [`$fg(x) = f(${ex([[c,''],[-1,'x']])}) = ${a}(${ex([[c,''],[-1,'x']])})${pm(b)} = ${ex([[v,''],[u,'x']])}$`,
+ `Apabila $y = 0$: $${ex([[v,''],[u,'x']])} = 0 \\Rightarrow x = ${fr(v,a)}$${inside?' (dalam domain, maka nilai minimum $y$ ialah 0)':' (di luar domain)'}`,
+ `Apabila $x = ${s}$: $y = |${h(s)}| = ${hs}$. &nbsp; Apabila $x = ${t}$: $y = |${h(t)}| = ${ht}$`,`Julat: $${Y(lo,hi)}$`])},
+],
+/* ---------- BAB 2 FUNGSI KUADRATIK ---------- */
+'4-2':[
+()=>{let m,r,s;do{m=pick([1,1,2,3]);r=nz(-6,6);s=nz(-6,6)}while(m*s+r===0||(m===1&&r===s)||gcd(m,r)!==1);
+ const A=m,B=m*s+r,C=r*s,x1=fr(-r,m),x2=String(-s),y1=fr(r,m),y2=String(s);
+ const fac=`(${ex([[m,'x'],[r,'']])})(${ex([[1,'x'],[s,'']])})`;
+ return Q(`Selesaikan persamaan kuadratik $${ex([[A,'x^2'],[B,'x'],[C,'']])} = 0$.`,`x = ${x1},\\; x = ${x2}`,
+ [`x = ${y1},\\; x = ${y2}`,`x = ${x1},\\; x = ${y2}`,`x = ${y1},\\; x = ${x2}`,`x = ${fr(-m,r)},\\; x = ${x2}`],
+ [`Faktorkan: $${fac} = 0$`,`$${ex([[m,'x'],[r,'']])} = 0 \\Rightarrow x = ${x1}$`,`$${ex([[1,'x'],[s,'']])} = 0 \\Rightarrow x = ${x2}$`])},
+()=>{const t=pick(['b','s','t']);let a,b,c;
+ if(t==='s'){a=pick([1,2,3,-1]);const p=nz(-4,4);b=-2*a*p;c=a*p*p}
+ else if(t==='b'){a=pick([1,2,-1,3]);let p,q;do{p=R(-5,5);q=R(-5,5)}while(p===q);b=-a*(p+q);c=a*p*q;if(Math.random()<.5){c-=R(1,3)*Math.sign(a)}}
+ else{a=pick([1,2,3]);b=R(-4,4);c=Math.floor(b*b/(4*a))+R(1,4);if(Math.random()<.4){a=-a;c=-c}}
+ const D=b*b-4*a*c;const T={b:'Dua punca nyata dan berbeza',s:'Dua punca nyata dan sama',t:'Tiada punca nyata'};
+ const ty=D>0?'b':D===0?'s':'t';
+ return Q(`Tentukan jenis punca bagi persamaan $${ex([[a,'x^2'],[b,'x'],[c,'']])} = 0$.`,T[ty],
+ Object.keys(T).filter(k=>k!==ty).map(k=>T[k]).concat(['Satu punca nyata sahaja']),
+ [`$a = ${a},\\ b = ${b},\\ c = ${c}$`,`$b^2 - 4ac = ${P(b)}^2 - 4${P(a)}${P(c)} = ${D}$`,
+ D>0?`Oleh kerana $b^2 - 4ac > 0$, persamaan mempunyai dua punca nyata dan berbeza.`:D===0?`Oleh kerana $b^2 - 4ac = 0$, persamaan mempunyai dua punca nyata dan sama.`:`Oleh kerana $b^2 - 4ac < 0$, persamaan tidak mempunyai punca nyata.`],{text:true})},
+()=>{const a=pick([1,1,2,3]),b=nz(-7,7),dist=Math.random()<.5;const v=fr(b*b,4*a),nv=fr(-b*b,4*a);
+ const ans=dist?`k < ${v}`:`k > ${v}`;
+ return Q(`Persamaan kuadratik $${ex([[a,'x^2'],[b,'x']])} + k = 0$ ${dist?'mempunyai dua punca nyata dan berbeza':'tidak mempunyai punca nyata'}. Cari julat nilai $k$.`,ans,
+ [dist?`k > ${v}`:`k < ${v}`,`k < ${nv}`,`k > ${nv}`],
+ [`$a = ${a},\\ b = ${b},\\ c = k$`,dist?`Dua punca nyata berbeza: $b^2 - 4ac > 0$`:`Tiada punca nyata: $b^2 - 4ac < 0$`,
+ `$${P(b)}^2 - 4(${a})(k) ${dist?'>':'<'} 0$`,`$${b*b} - ${4*a}k ${dist?'>':'<'} 0$`,`$${b*b} ${dist?'>':'<'} ${4*a}k$`,`$${ans}$`])},
+()=>{const a=pick([1,-1,2,-2]),h=nz(-4,4),k=nz(-8,8);const B=-2*a*h,C=a*h*h+k;
+ const ty=a>0?'minimum':'maksimum',ot=a>0?'maksimum':'minimum';
+ const L=(x,y,t)=>`(${x}, ${y})\\ \\text{${t}}`;
+ const st=a===1?[`$f(x) = x^2${pm(B)}x${pm(C)}$`.replace('x^2 + -','x^2 - '),`$= (x${pm(-h)})^2 - ${h*h}${pm(C)}$`,`$= (x${pm(-h)})^2${pm(k)}$`]
+ :[`$f(x) = ${a}\\left[x^2${pm(-2*h)}x\\right]${pm(C)}$`,`$= ${a}\\left[(x${pm(-h)})^2 - ${h*h}\\right]${pm(C)}$`,`$= ${a}(x${pm(-h)})^2${pm(-a*h*h)}${pm(C)} = ${a}(x${pm(-h)})^2${pm(k)}$`];
+ return Q(`Dengan menggunakan kaedah penyempurnaan kuasa dua, cari titik pusingan bagi $f(x) = ${ex([[a,'x^2'],[B,'x'],[C,'']])}$ dan nyatakan jenisnya.`,L(h,k,ty),
+ [L(-h,k,ty),L(h,k,ot),L(h,-k,ty),L(-h,-k,ot)],
+ [...st,`Bentuk $a(x-h)^2 + k$ memberi titik pusingan $(${h}, ${k})$.`,`$a = ${a} ${a>0?'> 0':'< 0'}$, maka titik itu ialah titik ${ty}.`])},
+()=>{let p,q;do{p=nz(-6,6);q=nz(-6,6)}while(p===q||p+q===0);
+ const s=p+q,pr=p*q;const e=(b,c)=>`${ex([[1,'x^2'],[b,'x'],[c,'']])} = 0`;
+ return Q(`Bentukkan persamaan kuadratik yang mempunyai punca-punca $${p}$ dan $${q}$.`,e(-s,pr),[e(s,pr),e(-s,-pr),e(s,-pr)],
+ [`Hasil tambah punca: $${p} + ${P(q)} = ${s}$`,`Hasil darab punca: $${p} \\times ${P(q)} = ${pr}$`,`$x^2 - (\\text{HTP})x + (\\text{HDP}) = 0$`,`$${e(-s,pr)}$`])},
+()=>{let p,q;do{p=R(-6,5);q=R(p+1,7)}while(p===-q||p===0&&q===0);const lt=Math.random()<.5;
+ const s=p+q,pr=p*q;const A=`${p} < x < ${q}`,B=`x < ${p}\\ \\text{atau}\\ x > ${q}`;
+ return Q(`Cari julat nilai $x$ bagi $${ex([[1,'x^2'],[-s,'x'],[pr,'']])} ${lt?'<':'>'} 0$.`,lt?A:B,
+ [lt?B:A,`${-q} < x < ${-p}`,`x < ${-q}\\ \\text{atau}\\ x > ${-p}`],
+ [`Faktorkan: $(${ex([[1,'x'],[-p,'']])})(${ex([[1,'x'],[-q,'']])}) ${lt?'<':'>'} 0$`,`Punca: $x = ${p}$ dan $x = ${q}$`,
+ lt?`Graf ∪ berada di bawah paksi-$x$ di antara punca: $${A}$`:`Graf ∪ berada di atas paksi-$x$ di luar punca: $${B}$`])},
+],
+/* ---------- BAB 3 SISTEM PERSAMAAN ---------- */
+'4-3':[
+()=>{for(let tries=0;tries<500;tries++){
+ const X=R(-3,4),Y=R(-3,4),Z=R(-3,4);if(!X&&!Y&&!Z)continue;
+ const rows=[0,1,2].map(()=>{const a=nz(-3,3),b=nz(-3,3),c=nz(-3,3);return [a,b,c,a*X+b*Y+c*Z]});
+ const [E1,E2,E3]=rows;
+ const red=E=>{const g=E.reduce((s,v)=>gcd(s,v),0)||1;return E.map(v=>v/g)};
+ const comb=(A,p,B,q)=>A.map((v,i)=>p*v-q*B[i]);
+ const E4=red(comb(E1,E2[2],E2,E1[2])),E5=red(comb(E1,E3[2],E3,E1[2]));
+ if(E4[1]===0||E5[1]===0||E4[0]===0)continue;
+ const E6=red(comb(E4,E5[1],E5,E4[1]));if(E6[0]===0)continue;
+ const eq=E=>`${ex([[E[0],'x'],[E[1],'y'],[E[2],'z']])} = ${E[3]}`;
+ const t=(a,b,c)=>`x = ${a},\\ y = ${b},\\ z = ${c}`;
+ return Q(`Selesaikan sistem persamaan linear berikut:<br>$${eq(E1)}$ &nbsp;…(1)<br>$${eq(E2)}$ &nbsp;…(2)<br>$${eq(E3)}$ &nbsp;…(3)`,t(X,Y,Z),
+ [t(Y,X,Z),t(X,Z,Y),t(-X,Y,-Z),t(X,-Y,Z),t(Z,Y,X),t(X+1,Y,Z-1),t(X,Y+1,Z+1),t(X-1,Y-1,Z),t(X+2,Y,Z)],
+ [`Hapuskan $z$ daripada (1) dan (2): (1)×${P(E2[2])} − (2)×${P(E1[2])}, permudahkan: $${eq(E4)}$ …(4)`,
+ `Hapuskan $z$ daripada (1) dan (3): (1)×${P(E3[2])} − (3)×${P(E1[2])}, permudahkan: $${eq(E5)}$ …(5)`,
+ `Hapuskan $y$ daripada (4) dan (5): $${E6[0]}x = ${E6[3]}$, maka $x = ${X}$`,
+ `Gantikan $x = ${X}$ ke dalam (4): $${E4[0]}${P(X)} ${E4[1]<0?'-':'+'} ${Math.abs(E4[1])}y = ${E4[3]}$, maka $y = ${Y}$`,
+ `Gantikan $x$ dan $y$ ke dalam (1): $${E1[0]}${P(X)} ${E1[1]<0?'-':'+'} ${Math.abs(E1[1])}${P(Y)} ${E1[2]<0?'-':'+'} ${Math.abs(E1[2])}z = ${E1[3]}$, maka $z = ${Z}$`,
+ `Penyelesaian: $${t(X,Y,Z)}$`])}},
+()=>{let x1,m;do{x1=nz(-4,4);m=nz(-4,4)}while(-m-x1===x1);
+ const y1=x1+m,x2=-m-x1,y2=-x1,r=x1*x1+y1*y1;
+ const pr=(a,b,c,d)=>`(${a}, ${b})\\ \\text{dan}\\ (${c}, ${d})`;
+ const key=(a,b,c,d)=>[`${a},${b}`,`${c},${d}`].sort().join('|');
+ const ck=key(x1,y1,x2,y2);
+ const cands=[[y1,x1,y2,x2],[x1,-y1,x2,-y2],[-x1,y1,-x2,y2],[-x1,-y1,-x2,-y2],[x1,y2,x2,y1],[y1,y1,x2,x2]].filter(c=>key(...c)!==ck).map(c=>pr(...c));
+ return Q(`Selesaikan persamaan serentak:<br>$y = ${ex([[1,'x'],[m,'']])}$ dan $x^2 + y^2 = ${r}$`,pr(x1,y1,x2,y2),cands,
+ [`Gantikan $y = ${ex([[1,'x'],[m,'']])}$ ke dalam $x^2 + y^2 = ${r}$:`,`$x^2 + (${ex([[1,'x'],[m,'']])})^2 = ${r}$`,
+ `$${ex([[2,'x^2'],[2*m,'x'],[m*m-r,'']])} = 0$`,`Bahagi dengan 2: $${ex([[1,'x^2'],[m,'x'],[(m*m-r)/2,'']])} = 0$`,
+ `$(${ex([[1,'x'],[-x1,'']])})(${ex([[1,'x'],[-x2,'']])}) = 0 \\Rightarrow x = ${x1}$ atau $x = ${x2}$`,
+ `Apabila $x = ${x1}$: $y = ${y1}$. &nbsp; Apabila $x = ${x2}$: $y = ${y2}$.`])},
+()=>{let a,b;do{a=nz(-5,6);b=nz(-5,6)}while(a===b);const s=a+b,p=a*b;
+ const pr=(x,y,z,w)=>`(${x}, ${y})\\ \\text{dan}\\ (${z}, ${w})`;
+ return Q(`Selesaikan persamaan serentak $x + y = ${s}$ dan $xy = ${p}$.`,pr(a,b,b,a),
+ [pr(-a,-b,-b,-a),pr(a,-b,b,-a),pr(a,a,b,b),pr(a+1,b-1,b-1,a+1)],
+ [`Daripada $x + y = ${s}$: $y = ${ex([[s,''],[-1,'x']])}$`,`Gantikan: $x(${ex([[s,''],[-1,'x']])}) = ${p}$`,
+ `$${ex([[1,'x^2'],[-s,'x'],[p,'']])} = 0$`,`$(${ex([[1,'x'],[-a,'']])})(${ex([[1,'x'],[-b,'']])}) = 0 \\Rightarrow x = ${a}$ atau $x = ${b}$`,
+ `Apabila $x = ${a}$, $y = ${b}$; apabila $x = ${b}$, $y = ${a}$.`])},
+],
+/* ---------- BAB 4 INDEKS, SURD, LOG ---------- */
+'4-4':[
+()=>{for(;;){const b=pick([2,3]),m=R(1,3);let n;do n=R(1,3);while(n===m);const x0=R(-3,5),p=nz(-3,3);
+ const num=m*(x0+p);if(num%n)continue;const q=num/n-x0;if(Math.abs(q)>8)continue;
+ const B1=b**m,B2=b**n;const e1=ex([[1,'x'],[p,'']]),e2=ex([[1,'x'],[q,'']]);
+ return Q(`Selesaikan persamaan $${B1}^{${e1}} = ${B2}^{${e2}}$.`,x0,[-x0,x0+1,x0-2,fr(n*q+m*p,m-n)],
+ [`Tukar kepada asas yang sama: $${b}^{${m}(${e1})} = ${b}^{${n}(${e2})}$`,`Samakan indeks: $${m}(${e1}) = ${n}(${e2})$`,
+ `$${ex([[m,'x'],[m*p,'']])} = ${ex([[n,'x'],[n*q,'']])}$`,`$${m-n}x = ${n*q-m*p}$`,`$x = ${x0}$`],{num:x0})}},
+()=>{const b=pick([2,3,5]);const n=R(2,4);const z=pick([3,6,7,10,11].filter(v=>v%b));const k1=R(1,n-1);const y=b**k1,x=z*b**(n-k1);
+ return Q(`Tanpa menggunakan kalkulator, cari nilai $\\log_{${b}} ${x} + \\log_{${b}} ${y} - \\log_{${b}} ${z}$.`,n,[n+1,n-1,n+2,2*n],
+ [`$= \\log_{${b}} \\frac{${x} \\times ${y}}{${z}}$`,`$= \\log_{${b}} ${x*y/z}$`,`$= \\log_{${b}} ${b}^{${n}}$`,`$= ${n}\\log_{${b}} ${b} = ${n}$`],{num:n})},
+()=>{let k,m,n,d;do{k=nz(-3,3);m=pick([2,3,5,6,7,10,11]);n=R(1,3);d=m-n*n}while(d===0||Math.abs(d)>8);
+ const p=k*d;const c=v=>v===1?'':v===-1?'-':String(v);
+ const ans=`${c(k)}\\sqrt{${m}}${pm(k*n)}`;
+ const lhs=p<0?`-\\frac{${-p}}{\\sqrt{${m}} - ${n}}`:`\\frac{${p}}{\\sqrt{${m}} - ${n}}`;
+ return Q(`Rasionalkan penyebut dan permudahkan $${lhs}$.`,ans,[`${c(k)}\\sqrt{${m}}${pm(-k*n)}`,`${c(-k)}\\sqrt{${m}}${pm(k*n)}`,`${c(p)}\\sqrt{${m}}${pm(p*n)}`,`${c(k)}\\sqrt{${m}}${pm(n)}`,`${c(k)}\\sqrt{${m}}${pm(k*n+1)}`,`${c(2*k)}\\sqrt{${m}}${pm(k*n)}`,`${c(k)}\\sqrt{${m}}${pm(k*n-2)}`],
+ [`Darab atas dan bawah dengan konjugat $\\sqrt{${m}} + ${n}$:`,`$\\frac{${p}(\\sqrt{${m}} + ${n})}{(\\sqrt{${m}})^2 - ${n}^2} = \\frac{${p}(\\sqrt{${m}} + ${n})}{${d}}$`,`$= ${k===1?'':k===-1?'-':k}(\\sqrt{${m}} + ${n}) = ${ans}$`])},
+()=>{const b=pick([2,3]),n=R(1,3),a=R(1,4),x0=R(1,9);const c=b**n-a*x0;
+ return Q(`Selesaikan persamaan $\\log_{${b}}(${ex([[a,'x'],[c,'']])}) = ${n}$.`,x0,[x0+1,-x0,fr(b*n-c,a),fr(n-c,a)],
+ [`Tukar ke bentuk indeks: $${ex([[a,'x'],[c,'']])} = ${b}^{${n}}$`,`$${ex([[a,'x'],[c,'']])} = ${b**n}$`,`$${a===1?'':a}x = ${b**n-c}$`,`$x = ${x0}$`],{num:x0})},
+()=>{const i=R(1,3),j=R(1,2);const N=2**i*3**j;const e=(u,v)=>ex([[u,'p'],[v,'q']]);
+ return Q(`Diberi $\\log_a 2 = p$ dan $\\log_a 3 = q$. Ungkapkan $\\log_a ${N}$ dalam sebutan $p$ dan $q$.`,e(i,j),[e(j,i),`${i*j===1?'':i*j}pq`,e(i+1,j),e(i,j+1)],
+ [`$${N} = ${i>1?`2^{${i}}`:'2'} \\times ${j>1?`3^{${j}}`:'3'}$`,`$\\log_a ${N} = \\log_a ${i>1?`2^{${i}}`:'2'} + \\log_a ${j>1?`3^{${j}}`:'3'}$`,`$= ${i>1?i:''}\\log_a 2 + ${j>1?j:''}\\log_a 3$`,`$= ${e(i,j)}$`])},
+],
+/* ---------- BAB 5 JANJANG ---------- */
+'4-5':[
+()=>{const a=nz(-10,15),d=nz(-5,6),n=R(8,25);const T=a+(n-1)*d;
+ return Q(`Cari sebutan ke-$${n}$ bagi janjang aritmetik $${a}, ${a+d}, ${a+2*d}, \\dots$`,T,[a+n*d,a+(n-2)*d,n*d,T+a],
+ [`$a = ${a},\\ d = ${a+d} - ${P(a)} = ${d}$`,`$T_n = a + (n-1)d$`,`$T_{${n}} = ${a} + (${n}-1)${P(d)} = ${a} + ${P((n-1)*d)} = ${T}$`],{num:T})},
+()=>{const a=nz(-8,12),d=nz(-4,5),n=R(8,20);const S=n*(2*a+(n-1)*d)/2,T=a+(n-1)*d;
+ return Q(`Cari hasil tambah $${n}$ sebutan pertama bagi janjang aritmetik $${a}, ${a+d}, ${a+2*d}, \\dots$`,S,[n*(2*a+(n-1)*d),(n-1)*(2*a+(n-2)*d)/2,S+T,n*(a+(n-1)*d)],
+ [`$a = ${a},\\ d = ${d},\\ n = ${n}$`,`$S_n = \\frac{n}{2}[2a + (n-1)d]$`,`$S_{${n}} = \\frac{${n}}{2}[2${P(a)} + (${n-1})${P(d)}]$`,`$= ${n/2}(${2*a+(n-1)*d}) = ${S}$`],{num:S})},
+()=>{const a=nz(-4,5),r=pick([2,3,-2,-3]),n=R(5,7);const T=a*r**(n-1);
+ return Q(`Cari sebutan ke-$${n}$ bagi janjang geometri $${a}, ${a*r}, ${a*r*r}, \\dots$`,T,[a*r**n,a*r**(n-2),-T,(a*r)**(n-1)],
+ [`$a = ${a},\\ r = \\frac{${a*r}}{${a}} = ${r}$`,`$T_n = ar^{n-1}$`,`$T_{${n}} = ${a}${P(r)}^{${n-1}} = ${a} \\times ${r**(n-1)} = ${T}$`],{num:T})},
+()=>{const [nn,dd]=pick([[1,2],[1,3],[2,3],[-1,2],[1,4],[3,4],[-1,3],[-2,3]]);const a=dd*dd*R(1,6);
+ const S=fr(a*dd,dd-nn);
+ return Q(`Cari hasil tambah hingga ketakterhinggaan bagi janjang geometri $${a}, ${fr(a*nn,dd)}, ${fr(a*nn*nn,dd*dd)}, \\dots$`,S,[fr(a*dd,dd+nn),fr(a*(dd-nn),dd),fr(a*dd,Math.abs(nn)),fr(2*a*dd,dd-nn)],
+ [`$a = ${a},\\ r = ${fr(nn,dd)}$ (dan $-1 < r < 1$)`,`$S_\\infty = \\frac{a}{1-r} = \\frac{${a}}{1 - ${nn<0?`(${fr(nn,dd)})`:fr(nn,dd)}}$`,`$= \\frac{${a}}{${fr(dd-nn,dd)}} = ${S}$`])},
+()=>{const a=nz(-6,12),d=nz(-4,6),n=R(9,30);const l=a+(n-1)*d;
+ return Q(`Berapakah bilangan sebutan dalam janjang aritmetik $${a}, ${a+d}, ${a+2*d}, \\dots, ${l}$?`,n,[n-1,n+1,n+2,n-2],
+ [`$a = ${a},\\ d = ${d},\\ T_n = ${l}$`,`$${a} + (n-1)${P(d)} = ${l}$`,`$(n-1)${P(d)} = ${l-a}$`,`$n - 1 = ${n-1}$`,`$n = ${n}$`],{num:n})},
+],
+/* ---------- BAB 6 HUKUM LINEAR ---------- */
+'4-6':[
+()=>{const p=nz(-4,5),q=nz(-6,8),x1=R(1,3),x2=x1+R(2,5);const Y1=p*x1+q,Y2=p*x2+q;
+ const L=(a,b)=>`p = ${a},\\ q = ${b}`;
+ return Q(`Pemboleh ubah $x$ dan $y$ dihubungkan oleh persamaan $y = px^2 + qx$. Graf garis lurus diperoleh dengan memplot $\\frac{y}{x}$ melawan $x$. Garis itu melalui titik $(${x1}, ${Y1})$ dan $(${x2}, ${Y2})$. Cari nilai $p$ dan $q$.`,L(p,q),
+ [L(q,p),L(-p,q),L(p,Y1),L(p,-q)],
+ [`Bahagi kedua-dua belah dengan $x$: $\\frac{y}{x} = px + q$`,`Bandingkan dengan $Y = mX + c$: $m = p$, $c = q$`,
+ `$p = m = \\frac{${Y2} - ${P(Y1)}}{${x2} - ${x1}} = \\frac{${Y2-Y1}}{${x2-x1}} = ${p}$`,`Gantikan $(${x1}, ${Y1})$: $${Y1} = ${p}(${x1}) + q \\Rightarrow q = ${q}$`])},
+()=>{const laws=[
+ {eq:'y = ax^n',Y:'\\log_{10} y',X:'\\log_{10} x',st:['Ambil $\\log_{10}$ kedua-dua belah: $\\log_{10} y = \\log_{10} a + \\log_{10} x^n$','$\\log_{10} y = n\\log_{10} x + \\log_{10} a$']},
+ {eq:'y = ab^x',Y:'\\log_{10} y',X:'x',st:['Ambil $\\log_{10}$: $\\log_{10} y = \\log_{10} a + x\\log_{10} b$','$\\log_{10} y = (\\log_{10} b)x + \\log_{10} a$']},
+ {eq:'y = \\frac{p}{x} + q',Y:'y',X:'\\frac{1}{x}',st:['$y = p\\left(\\frac{1}{x}\\right) + q$']},
+ {eq:'y = px^2 + qx',Y:'\\frac{y}{x}',X:'x',st:['Bahagi dengan $x$: $\\frac{y}{x} = px + q$']},
+ {eq:'y = px + \\frac{q}{x}',Y:'xy',X:'x^2',st:['Darab dengan $x$: $xy = px^2 + q$']},
+ {eq:'y = \\frac{p}{x^2} + q',Y:'y',X:'\\frac{1}{x^2}',st:['$y = p\\left(\\frac{1}{x^2}\\right) + q$']}];
+ const L=pick(laws);const f=l=>`Y = ${l.Y},\\ X = ${l.X}`;
+ return Q(`Persamaan $${L.eq}$, dengan keadaan ${L.eq.includes('a')?'$a$':'$p$'} dan ${L.eq.includes('b')?'$b$':L.eq.includes('n')?'$n$':'$q$'} ialah pemalar, ditukar kepada bentuk linear $Y = mX + c$. Apakah $Y$ dan $X$?`,f(L),shuffle(laws.filter(l=>l!==L)).map(f),
+ [...L.st,`Bandingkan dengan $Y = mX + c$: $${f(L)}$`])},
+()=>{const vals=[[2,'0.301'],[3,'0.477'],[5,'0.699'],[10,'1.000']];const A=pick(vals);let B;do B=pick(vals);while(B===A);
+ const L=(a,b)=>`a = ${a},\\ b = ${b}`;
+ return Q(`Pemboleh ubah $x$ dan $y$ dihubungkan oleh $y = ab^x$. Graf $\\log_{10} y$ melawan $x$ ialah garis lurus dengan kecerunan $${B[1]}$ dan pintasan-$Y$ $${A[1]}$. Cari nilai $a$ dan $b$.`,L(A[0],B[0]),
+ [L(B[0],A[0]),L(A[1],B[1]),L(B[1],A[1]),L(A[0]*10,B[0])],
+ [`$\\log_{10} y = (\\log_{10} b)x + \\log_{10} a$`,`Kecerunan: $\\log_{10} b = ${B[1]} \\Rightarrow b = 10^{${B[1]}} = ${B[0]}$`,`Pintasan-$Y$: $\\log_{10} a = ${A[1]} \\Rightarrow a = 10^{${A[1]}} = ${A[0]}$`])},
+],
+/* ---------- BAB 7 GEOMETRI KOORDINAT ---------- */
+'4-7':[
+()=>{let m,n;do{m=R(1,3);n=R(1,3)}while(m===n);const px=R(-5,4),py=R(-5,4),ux=nz(-3,3),uy=nz(-3,3);
+ const Qx=px+(m+n)*ux,Qy=py+(m+n)*uy,Rx=px+m*ux,Ry=py+m*uy;const pt=(a,b)=>`(${a}, ${b})`;
+ return Q(`Titik $R$ membahagi tembereng garis yang menghubungkan $P${pt(px,py)}$ dan $Q${pt(Qx,Qy)}$ dengan nisbah $PR : RQ = ${m} : ${n}$. Cari koordinat $R$.`,pt(Rx,Ry),
+ [pt(px+n*ux,py+n*uy),pt(Ry,Rx),pt(px-m*ux,py-m*uy),pt(Qx+m*ux,Qy+m*uy),pt(-Rx,Ry)],
+ [`$R = \\left(\\frac{nx_1 + mx_2}{m+n}, \\frac{ny_1 + my_2}{m+n}\\right)$ dengan $m = ${m}, n = ${n}$`,
+ `$x = \\frac{${n}${P(px)} + ${m}${P(Qx)}}{${m+n}} = \\frac{${n*px+m*Qx}}{${m+n}} = ${Rx}$`,`$y = \\frac{${n}${P(py)} + ${m}${P(Qy)}}{${m+n}} = \\frac{${n*py+m*Qy}}{${m+n}} = ${Ry}$`,`$R${pt(Rx,Ry)}$`])},
+()=>{let x1,y1,x2,y2,x3,y3,s;do{[x1,y1,x2,y2,x3,y3]=[0,0,0,0,0,0].map(()=>R(-4,6));s=(x1*y2+x2*y3+x3*y1)-(x2*y1+x3*y2+x1*y3)}while(s===0);
+ const a2=Math.abs(s);const u=v=>`${half(v)}\\ \\text{unit}^2`;
+ return Q(`Cari luas segi tiga dengan bucu-bucu $A(${x1}, ${y1})$, $B(${x2}, ${y2})$ dan $C(${x3}, ${y3})$.`,u(a2),[u(2*a2),u(a2+2),u(Math.abs(x1*y2+x2*y3+x3*y1)),u(a2-1)],
+ [`Luas $= \\frac{1}{2}\\left|(x_1y_2 + x_2y_3 + x_3y_1) - (x_2y_1 + x_3y_2 + x_1y_3)\\right|$`,
+ `$= \\frac{1}{2}\\left|(${x1*y2} + ${P(x2*y3)} + ${P(x3*y1)}) - (${x2*y1} + ${P(x3*y2)} + ${P(x1*y3)})\\right|$`,
+ `$= \\frac{1}{2}\\left|${x1*y2+x2*y3+x3*y1} - ${P(x2*y1+x3*y2+x1*y3)}\\right| = \\frac{1}{2}(${a2}) = ${half(a2)}$ unit²`],{num:a2,fmt:v=>u(Math.max(1,v)),step:1})},
+()=>{const m=pick([2,3,4,-2,-3,1,-1]),c=nz(-6,6),t=R(-3,3),h=m*t,k=R(-5,5);
+ const ln=(n,d,c)=>{const g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d}let s;if(d===1)s=n===1?'x':n===-1?'-x':`${n}x`;else s=`${n<0?'-':''}\\frac{${Math.abs(n)}}{${d}}x`;return `y = ${s}${pm(c)}`};
+ const ans=ln(-1,m,k+t);
+ return Q(`Cari persamaan garis lurus yang melalui titik $(${h}, ${k})$ dan berserenjang dengan garis $y = ${ex([[m,'x'],[c,'']])}$.`,ans,
+ [ln(m,1,k-m*h),ln(1,m,k-t),ln(-1,m,k-t),ln(-1,m,c),ln(-1,m,k+t+1),ln(1,m,k+t+2),ln(-1,m,k+t-2)],
+ [`Kecerunan garis diberi $m_1 = ${m}$`,`Serenjang: $m_1m_2 = -1 \\Rightarrow m_2 = ${fr(-1,m)}$`,`$y - ${P(k)} = ${fr(-1,m)}(x - ${P(h)})$`,`$${ans}$`])},
+()=>{const a=nz(-4,4),b=nz(-4,4),r=R(2,5);const e=(p,q,c)=>`${ex([[1,'x^2'],[1,'y^2'],[p,'x'],[q,'y'],[c,'']])} = 0`;const C=a*a+b*b-r*r;
+ return Q(`Titik $P(x, y)$ bergerak dengan keadaan jaraknya dari titik $A(${a}, ${b})$ sentiasa $${r}$ unit. Cari persamaan lokus $P$.`,e(-2*a,-2*b,C),
+ [e(2*a,2*b,C),e(-2*a,-2*b,a*a+b*b+r*r),e(-2*a,-2*b,a*a+b*b-r),e(-a,-b,C)],
+ [`$PA = ${r}$`,`$\\sqrt{(x - ${P(a)})^2 + (y - ${P(b)})^2} = ${r}$`,`Kuasaduakan: $(x${pm(-a)})^2 + (y${pm(-b)})^2 = ${r*r}$`,
+ `$x^2${pm(-2*a)}x + ${a*a} + y^2${pm(-2*b)}y + ${b*b} = ${r*r}$`,`$${e(-2*a,-2*b,C)}$`])},
+],
+/* ---------- BAB 8 VEKTOR ---------- */
+'4-8':[
+()=>{let [a,b,c]=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15]]);if(Math.random()<.5)[a,b]=[b,a];a*=pick([1,-1]);b*=pick([1,-1]);
+ return Q(`Diberi $\\underset{\\sim}{r} = ${vecL(a,b)}$. Cari $|\\underset{\\sim}{r}|$.`,`${c}`,[`${Math.abs(a)+Math.abs(b)}`,`${c*c}`,`\\sqrt{${Math.abs(a*a-b*b)}}`,`${Math.abs(Math.abs(a)-Math.abs(b))}`],
+ [`$|\\underset{\\sim}{r}| = \\sqrt{x^2 + y^2}$`,`$= \\sqrt{${P(a)}^2 + ${P(b)}^2} = \\sqrt{${a*a+b*b}} = ${c}$`])},
+()=>{let [a,b,c]=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[12,5,13]]);a*=pick([1,-1]);b*=pick([1,-1]);
+ const u=k=>`\\frac{1}{${k}}(${vecL(a,b)})`;
+ return Q(`Cari vektor unit dalam arah $\\underset{\\sim}{a} = ${vecL(a,b)}$.`,u(c),[u(c*c),u(Math.abs(a)+Math.abs(b)),`${c}(${vecL(a,b)})`],
+ [`$|\\underset{\\sim}{a}| = \\sqrt{${P(a)}^2 + ${P(b)}^2} = ${c}$`,`$\\hat{a} = \\frac{\\underset{\\sim}{a}}{|\\underset{\\sim}{a}|} = ${u(c)}$`])},
+()=>{let p,q;do{p=nz(-5,5);q=nz(-5,5)}while(Math.abs(p)===Math.abs(q));const t=pick([2,3,-2,-3,4]);const k=t*p,s=t*q;
+ return Q(`Diberi $\\underset{\\sim}{a} = ${vecL(p,q)}$ dan $\\underset{\\sim}{b} = ${ex([[1,'k'+I]])}${pm(s)}${J}$. Jika $\\underset{\\sim}{a}$ selari dengan $\\underset{\\sim}{b}$, cari nilai $k$.`,k,[-k,k+t,s,t],
+ [`Selari: $\\underset{\\sim}{b} = t\\underset{\\sim}{a}$`,`Bandingkan komponen $${J}$: $${s} = t${P(q)} \\Rightarrow t = ${t}$`,`Bandingkan komponen $${I}$: $k = ${t}${P(p)} = ${k}$`],{num:k})},
+()=>{const a1=nz(-5,5),a2=nz(-5,5),b1=nz(-5,5),b2=nz(-5,5),m=pick([2,3]),n=pick([-3,-2,2,3]);
+ const r1=m*a1+n*b1,r2=m*a2+n*b2;const lab=`${m}\\underset{\\sim}{a}${n<0?' - ':' + '}${Math.abs(n)}\\underset{\\sim}{b}`;
+ return Q(`Diberi $\\underset{\\sim}{a} = ${vecL(a1,a2)}$ dan $\\underset{\\sim}{b} = ${vecL(b1,b2)}$. Ungkapkan $${lab}$ dalam sebutan $${I}$ dan $${J}$.`,vecL(r1,r2),
+ [vecL(m*a1-n*b1,m*a2-n*b2),vecL(r2,r1),vecL(a1+b1,a2+b2),vecL(r1,-r2),vecL(-r1,r2),vecL(r1+1,r2),vecL(r1,r2-1),vecL(r1-2,r2+1)],
+ [`$${lab} = ${m}(${vecL(a1,a2)}) ${n<0?'-':'+'} ${Math.abs(n)}(${vecL(b1,b2)})$`,`$= (${vecL(m*a1,m*a2)}) + (${vecL(n*b1,n*b2)})$`,`$= ${vecL(r1,r2)}$`])},
+],
+/* ---------- BAB 9 PENYELESAIAN SEGI TIGA ---------- */
+'4-9':[
+()=>{const A=R(30,80),B=R(30,Math.min(110,165-A)),a=R(50,200)/10;const b=a*sinD(B)/sinD(A),C=180-A-B;const u=v=>`${f2(v)}\\text{ cm}`;
+ return Q(`Dalam segi tiga $ABC$, $\\angle BAC = ${A}^\\circ$, $\\angle ABC = ${B}^\\circ$ dan $BC = ${a}$ cm. Cari panjang $AC$.`,u(b),[u(a*sinD(A)/sinD(B)),u(a*sinD(B)),u(a*sinD(C)/sinD(A)),u(b+1),u(b-1.3),u(a*cosD(B)/cosD(A>89?60:A))],
+ [`$BC$ bertentangan dengan $\\angle A$, $AC$ bertentangan dengan $\\angle B$.`,`Petua sinus: $\\frac{AC}{\\sin ${B}^\\circ} = \\frac{${a}}{\\sin ${A}^\\circ}$`,`$AC = \\frac{${a} \\times \\sin ${B}^\\circ}{\\sin ${A}^\\circ} = ${f2(b)}$ cm`])},
+()=>{const b=R(5,15),c=R(5,15),A=R(35,125);const a2=b*b+c*c-2*b*c*cosD(A),a=Math.sqrt(a2);const u=v=>`${f2(v)}\\text{ cm}`;
+ return Q(`Dalam segi tiga $ABC$, $AB = ${c}$ cm, $AC = ${b}$ cm dan $\\angle BAC = ${A}^\\circ$. Cari panjang $BC$.`,u(a),[u(Math.sqrt(b*b+c*c+2*b*c*cosD(A))),u(Math.sqrt(b*b+c*c)),u(a2),u(a+1.5),u(Math.sqrt(Math.abs(b*b+c*c-b*c*cosD(A)))),u(a-1.2)],
+ [`Petua kosinus: $BC^2 = AB^2 + AC^2 - 2(AB)(AC)\\cos A$`,`$BC^2 = ${c}^2 + ${b}^2 - 2(${c})(${b})\\cos ${A}^\\circ = ${f2(a2)}$`,`$BC = \\sqrt{${f2(a2)}} = ${f2(a)}$ cm`])},
+()=>{const a=R(4,15),b=R(4,15),C=R(25,150);const L=.5*a*b*sinD(C);const u=v=>`${f2(v)}\\text{ cm}^2`;
+ return Q(`Dalam segi tiga $PQR$, $PQ = ${a}$ cm, $QR = ${b}$ cm dan $\\angle PQR = ${C}^\\circ$. Cari luas segi tiga $PQR$.`,u(L),[u(2*L),u(Math.abs(.5*a*b*cosD(C))),u(.5*a*b),u(L+3)],
+ [`Luas $= \\frac{1}{2}(PQ)(QR)\\sin \\angle PQR$`,`$= \\frac{1}{2}(${a})(${b})\\sin ${C}^\\circ$`,`$= ${f2(L)}$ cm²`])},
+()=>{let a,b,c;do{a=R(4,14);b=R(4,14);c=R(4,14)}while(a+b<=c+1||a+c<=b+1||b+c<=a+1||a===b||b===c||a===c);
+ const cA=(b*b+c*c-a*a)/(2*b*c),A=acosD(cA),B=acosD((a*a+c*c-b*b)/(2*a*c)),C=180-A-B;const u=v=>`${f2(v)}^\\circ`;
+ return Q(`Dalam segi tiga $ABC$, $AB = ${c}$ cm, $AC = ${b}$ cm dan $BC = ${a}$ cm. Cari $\\angle BAC$.`,u(A),[u(180-A),u(B),u(C),u(A+5)],
+ [`$\\cos A = \\frac{AB^2 + AC^2 - BC^2}{2(AB)(AC)}$`,`$\\cos A = \\frac{${c*c} + ${b*b} - ${a*a}}{2(${c})(${b})} = \\frac{${b*b+c*c-a*a}}{${2*b*c}}$`,`$A = \\cos^{-1}\\left(${(cA).toFixed(4)}\\right) = ${f2(A)}^\\circ$`])},
+],
+/* ---------- BAB 10 NOMBOR INDEKS ---------- */
+'4-10':[
+()=>{const P0=R(20,90)*pick([1,1,2]),Iv=R(21,32)*5,P1=P0*Iv/100,mode=pick([0,1,2]);const rm=v=>`\\text{RM}${f2(v)}`;
+ if(mode===0)return Q(`Harga sebuah barang ialah RM${f2(P0)} pada tahun 2020 dan RM${f2(P1)} pada tahun 2024. Cari indeks harga barang itu pada tahun 2024 berasaskan tahun 2020.`,Iv,[f1(P0/P1*100),Iv-100,Iv+10,Iv-15],
+  [`$I = \\frac{P_{2024}}{P_{2020}} \\times 100$`,`$= \\frac{${f2(P1)}}{${f2(P0)}} \\times 100 = ${Iv}$`],{num:Iv,step:5});
+ if(mode===1)return Q(`Indeks harga sejenis barang pada tahun 2024 berasaskan tahun 2020 ialah $${Iv}$. Harganya pada tahun 2020 ialah RM${f2(P0)}. Cari harganya pada tahun 2024.`,rm(P1),[rm(P0*100/Iv),rm(P0+Iv/10),rm(P0*(Iv-100)/100),rm(P1+5)],
+  [`$${Iv} = \\frac{P_{2024}}{${f2(P0)}} \\times 100$`,`$P_{2024} = \\frac{${Iv} \\times ${f2(P0)}}{100} = ${f2(P1)}$`,`Harga = RM${f2(P1)}`]);
+ return Q(`Indeks harga sejenis barang pada tahun 2024 berasaskan tahun 2020 ialah $${Iv}$. Harganya pada tahun 2024 ialah RM${f2(P1)}. Cari harganya pada tahun 2020.`,rm(P0),[rm(P1*Iv/100),rm(P1-Iv/10),rm(P1*(Iv-100)/100),rm(P0+4)],
+  [`$${Iv} = \\frac{${f2(P1)}}{P_{2020}} \\times 100$`,`$P_{2020} = \\frac{${f2(P1)} \\times 100}{${Iv}} = ${f2(P0)}$`,`Harga = RM${f2(P0)}`])},
+()=>{const n=R(3,4),names=['A','B','C','D'];let Is,ws;do{Is=Array.from({length:n},()=>R(19,32)*5);ws=Array.from({length:n},()=>R(1,6))}while(new Set(ws).size<2||new Set(Is).size<2);
+ const SIw=Is.reduce((s,v,i)=>s+v*ws[i],0),Sw=ws.reduce((a,b)=>a+b,0),ans=SIw/Sw,mean=Is.reduce((a,b)=>a+b,0)/n;
+ const rw=[...ws].reverse(),alt=Is.reduce((s,v,i)=>s+v*rw[i],0)/Sw;
+ const tb=`<div class="scroll"><table class="t"><tr><th>Bahan</th>${names.slice(0,n).map(x=>`<th>${x}</th>`).join('')}</tr><tr><td>Indeks harga</td>${Is.map(v=>`<td>${v}</td>`).join('')}</tr><tr><td>Pemberat</td>${ws.map(v=>`<td>${v}</td>`).join('')}</tr></table></div>`;
+ return Q(`Jadual di bawah menunjukkan indeks harga dan pemberat bagi ${n} bahan yang digunakan untuk membuat sejenis kuih.${tb}Cari indeks gubahan.`,f1(ans),[f1(mean),f1(alt),f1(SIw/n),f1(ans+2)],
+ [`$\\bar{I} = \\frac{\\sum I_iw_i}{\\sum w_i}$`,`$\\sum I_iw_i = ${Is.map((v,i)=>`${v}(${ws[i]})`).join(' + ')} = ${SIw}$`,`$\\sum w_i = ${ws.join(' + ')} = ${Sw}$`,`$\\bar{I} = \\frac{${SIw}}{${Sw}} = ${f1(ans)}$`],{num:Math.round(ans*10)/10,fmt:f1,step:.5})},
+()=>{const A=R(21,28)*5,B=R(21,26)*5,ans=A*B/100;
+ return Q(`Indeks harga sejenis barang pada tahun 2022 berasaskan tahun 2021 ialah $${A}$, dan pada tahun 2021 berasaskan tahun 2020 ialah $${B}$. Cari indeks harga barang itu pada tahun 2022 berasaskan tahun 2020.`,f1(ans),[f1(A+B-100),f1((A+B)/2),f1(B*100/A),f1(A*B/1000)],
+ [`$I_{2022/2020} = \\frac{I_{2022/2021} \\times I_{2021/2020}}{100}$`,`$= \\frac{${A} \\times ${B}}{100} = ${f1(ans)}$`],{num:ans,fmt:f1,step:2})},
+],
+};
+/*GEN-END*/
 
-            <div class="lg:col-span-3 space-y-6">
+const CH={
+ 4:['Fungsi','Fungsi Kuadratik','Sistem Persamaan','Indeks, Surd dan Logaritma','Janjang','Hukum Linear','Geometri Koordinat','Vektor','Penyelesaian Segi Tiga','Nombor Indeks'],
+ 5:['Sukatan Membulat','Pembezaan','Pengamiran','Pilih Atur dan Gabungan','Taburan Kebarangkalian','Fungsi Trigonometri','Pengaturcaraan Linear','Kinematik Gerakan Linear']};
+const L=['A','B','C','D'];
+const COL={4:['#2f5be0','#e0662f','#12a37f','#8a4bd6','#d93f6a','#0f8fb8','#b5740f','#3b9a3b','#c43c3c','#5562c9'],
+ 5:['#b8459a','#1f7fd1','#d0562c','#2a9a8c','#7a55c9','#c2443e','#3f8f45','#a86d12']};
+const ICO={4:['f(x)','x²','x,y,z','logₐ','Σ','Y=mX','(x,y)','→','△','I₀'],5:['rad','dy/dx','∫','ⁿCᵣ','P(X)','sin','≤','v,a']};
+const col=(f,c)=>COL[f][c-1];
+const app=document.getElementById('app');
+let S={view:'home',ft:4,ch:1,cat:'4',sel:'all',count:10,quiz:null,i:0,review:'wrong',open:{}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('amm_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('amm_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tex(el){const go=()=>{try{MathJax.typesetClear&&MathJax.typesetClear([el]);MathJax.typesetPromise([el]).catch(()=>{})}catch(e){}};
+ if(window.MathJax&&MathJax.typesetPromise)go();else document.addEventListener('mjready',go,{once:true})}
+const top=(back)=>`<div class="top">${back?`<button class="btn o" data-go="${back}" aria-label="Kembali">← Kembali</button>`:''}<div class="logo">∫</div><b>Add Math Master</b><span class="sp"></span></div>`;
+const optHTML=(o,math)=>math?`$${o}$`:esc(o);
 
-                <!-- BAB 1 -->
-                <section id="chapter-bab1" class="view-section active space-y-6">
-                    <div id="bab1-content-dash" class="tab-content active space-y-6">
-                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 border border-purple-500/20 p-8 sm:p-10 shadow-2xl">
-                            <div class="max-w-2xl space-y-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">KSSM Tingkatan 4</span>
-                                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Bab 1: <span class="text-purple-400">Fungsi</span></h2>
-                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Pemetaan, domain, kodomain, julat, fungsi gubahan, dan fungsi songsang.</p>
-                                <button onclick="switchTab('bab1', 'nota')" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-purple-600/30">Baca Nota Bab 1</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab1-content-nota" class="tab-content space-y-6">
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
-                            <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-file-lines text-purple-400"></i> Nota Ringkas Bab 1: Fungsi</h3>
-                            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2 text-sm text-slate-300">
-                                <h4 class="font-bold text-purple-300">Konsep Asas Fungsi</h4>
-                                <p>Hubungan khas di mana setiap objek mempunyai satu imej sahaja. Domain, kodomain, julat, fungsi gubahan $fg(x)$, dan fungsi songsang $f^{-1}(x)$.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab1-content-kuiz" class="tab-content space-y-6">
-                        <div class="bg-gradient-to-r from-purple-900 via-slate-900 to-indigo-900 border border-purple-500/30 rounded-3xl p-6 sm:p-8 flex justify-between items-center">
-                            <div><span id="q-label-bab1" class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Soalan 1 dari 10</span><h2 class="text-2xl font-bold text-white mt-1">Kuiz Bab 1</h2></div>
-                            <button onclick="startQuizBab1()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs"><i class="fa-solid fa-rotate-right mr-1.5"></i> Mula Semula</button>
-                        </div>
-                        <div id="card-bab1" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-                            <h3 id="question-bab1" class="text-lg font-bold text-white">Memuatkan...</h3>
-                            <div id="options-bab1" class="space-y-3"></div>
-                            <div id="feedback-bab1" class="hidden p-5 rounded-2xl text-sm font-medium space-y-2"></div>
-                            <div class="flex justify-between pt-4 border-t border-slate-800">
-                                <button onclick="prevQuestionBab1()" id="prev-btn-bab1" class="hidden px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Sebelumnya</button>
-                                <button id="next-bab1" onclick="nextQuestionBab1()" class="hidden ml-auto px-6 py-3 rounded-xl bg-purple-600 text-white font-bold text-xs">Seterusnya</button>
-                            </div>
-                        </div>
-                        <div id="result-bab1" class="hidden bg-slate-900 border border-purple-500/40 rounded-3xl p-8 text-center space-y-4">
-                            <h3 class="text-2xl font-bold text-white">Kuiz Bab 1 Selesai!</h3>
-                            <p id="score-bab1" class="text-lg text-slate-300">Markah: 0 / 10</p>
-                            <button onclick="startQuizBab1()" class="px-6 py-3 rounded-xl bg-purple-600 text-white font-semibold text-sm">Cuba Semula</button>
-                        </div>
-                    </div>
-                </section>
+function view(){
+ const v=S.view;let h='';
+ if(v==='home'){
+  h=top()+`<section class="hero"><div><h1>Matematik Tambahan KSSM</h1><p>Nota ringkas setiap bab dan ujian latihan rawak lengkap dengan cara kerja. Untuk Tingkatan 4 &amp; 5.</p><div class="strip" aria-hidden="true" style="margin:0 0 18px">${[...COL[4],...COL[5]].map(c=>`<span style="--c:${c}"></span>`).join('')}</div>
+  <div class="row"><button class="btn" data-go="notes">Nota Ringkas</button><button class="btn o" data-go="setup">Ujian Latihan</button></div></div>
+  <svg viewBox="0 0 320 220" role="img" aria-label="Graf parabola dengan garis tangen">
+   <defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="var(--grid)" stroke-width="1.5"/></pattern></defs>
+   <rect x="4" y="4" width="312" height="212" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/><rect x="12" y="12" width="296" height="196" fill="url(#g)"/>
+   <line x1="20" y1="170" x2="300" y2="170" stroke="var(--mute)" stroke-width="1.5"/><line x1="70" y1="20" x2="70" y2="200" stroke="var(--mute)" stroke-width="1.5"/>
+   <path d="M40 40 Q160 300 280 40" fill="none" stroke="var(--pen)" stroke-width="4" stroke-linecap="round"/>
+   <line x1="160" y1="170" x2="282" y2="56" stroke="var(--red)" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+   <circle cx="160" cy="170" r="6" fill="var(--red)"/><circle cx="220" cy="114" r="6" fill="var(--pen)"/>
+   <text x="232" y="128" font-family="Lexend" font-size="15" fill="var(--pen)">y = f(x)</text>
+  </svg></section>
+  <div class="big"><button class="card ch" style="--c:#2f5be0" data-go="notes"><div class="ic">Aa</div><div class="n">18 bab</div><div class="t">Nota Ringkas</div><div class="s">Rumus penting &amp; contoh bagi setiap bab Tingkatan 4 dan 5.</div></button>
+  <button class="card ch" style="--c:#d93f6a" data-go="setup"><div class="ic">?!</div><div class="n">Soalan rawak</div><div class="t">Ujian Latihan</div><div class="s">Kategori Tingkatan 4, Tingkatan 5 &amp; gaya SPM KSSM. Jawapan tersembunyi sehingga anda hantar.</div></button></div>`;
+ }
+ else if(v==='notes'){
+  h=top('home')+`<h2>Nota Ringkas</h2><div class="tabs">${[4,5].map(f=>`<button class="tab ${S.ft===f?'on':''}" data-ft="${f}">Tingkatan ${f}${f===5?'<span class="soon">· akan datang</span>':''}</button>`).join('')}</div>
+  <div class="cards">${CH[S.ft].map((t,i)=>{const ok=!!document.getElementById(`n${S.ft}-${i+1}`);return `<button class="card ch ${ok?'':'off'}" style="--c:${col(S.ft,i+1)}" ${ok?`data-note="${i+1}"`:'disabled'}><div class="ic">${ICO[S.ft][i]}</div><div class="n">Bab ${i+1}</div><div class="t">${t}</div>${ok?'':'<div class="s">Akan datang</div>'}</button>`}).join('')}</div>`;
+ }
+ else if(v==='note'){
+  const n=CH[S.ft].length;
+  h=top('notes')+`<div style="--c:${col(S.ft,S.ch)}"><div class="chead"><div class="ic">${ICO[S.ft][S.ch-1]}</div><div><p>Tingkatan ${S.ft} · Bab ${S.ch}</p><h2>${CH[S.ft][S.ch-1]}</h2></div></div><article class="paper note" id="nb"></article></div>
+  <div class="row" style="margin-top:16px"><button class="btn" style="background:${col(S.ft,S.ch)};border-color:${col(S.ft,S.ch)}" data-quizch="${S.ch}">Uji bab ini</button><span class="sp" style="flex:1"></span>
+  <button class="btn o" data-nav="-1" ${S.ch<=1?'disabled':''}>‹ Bab sebelum</button><button class="btn o" data-nav="1" ${S.ch>=n?'disabled':''}>Bab seterus ›</button></div>`;
+ }
+ else if(v==='setup'){
+  const best=store.get('best',{});const avail=S.cat==='4';
+  h=top('home')+`<h2>Ujian Latihan</h2><p class="muted">Soalan dijana secara rawak setiap kali. Jawapan disembunyikan sehingga anda menghantar ujian.</p>
+  <label class="f">Kategori</label><div class="tabs">${[['4','Tingkatan 4'],['5','Tingkatan 5'],['spm','SPM KSSM']].map(([k,t])=>`<button class="tab ${S.cat===k?'on':''}" data-cat="${k}">${t}${k!=='4'?'<span class="soon">· akan datang</span>':''}</button>`).join('')}</div>
+  ${avail?`<label class="f">Pilih bab</label><div class="chips"><button class="chip ${S.sel==='all'?'on':''}" data-selch="all" style="--c:#4a5573"><i>★</i>Semua bab (campuran)${best['4-all']!=null?` · ${best['4-all']}%`:''}</button>${CH[4].map((t,i)=>`<button class="chip ${String(S.sel)===String(i+1)?'on':''}" data-selch="${i+1}" style="--c:${col(4,i+1)}"><i>${ICO[4][i]}</i>${i+1}. ${t}${best['4-'+(i+1)]!=null?` · ${best['4-'+(i+1)]}%`:''}</button>`).join('')}</div>
+  <label class="f">Bilangan soalan</label><div class="tabs">${[10,20,30].map(c=>`<button class="tab ${S.count===c?'on':''}" data-count="${c}">${c} soalan</button>`).join('')}</div>
+  <div style="margin-top:18px"><button class="btn" data-start>Mula Ujian</button></div>`
+  :`<div class="paper" style="margin-top:10px"><b>${S.cat==='5'?'Tingkatan 5':'SPM KSSM'}: dalam pembinaan.</b><p class="muted">${S.cat==='5'?'Nota dan soalan 8 bab Tingkatan 5 akan ditambah dalam fasa seterusnya.':'Soalan gaya SPM (Kertas 1 &amp; Kertas 2) yang merangkumi topik Tingkatan 4 dan 5 akan ditambah selepas Tingkatan 5 siap.'}</p></div>`}`;
+ }
+ else if(v==='quiz'){
+  const Z=S.quiz,q=Z.qs[S.i],ans=Z.a;const done=ans.filter(x=>x!=null).length;
+  h=top()+`<div class="qhead"><span>${esc(Z.title)}</span><span>${done}/${Z.qs.length} dijawab</span></div><div class="bar"><i style="background:${S.sel==='all'?'var(--pen)':col(4,+S.sel)};width:${(S.i+1)/Z.qs.length*100}%"></i></div>
+  <div class="paper" id="qb" style="--c:${col(4,q.ch)};border-top:6px solid ${col(4,q.ch)}"><div class="qhead"><span>Soalan ${S.i+1} daripada ${Z.qs.length}</span><span class="qtag" style="--c:${col(4,q.ch)}">Bab ${q.ch} · ${CH[4][q.ch-1]}</span></div>
+  <div class="qtext">${q.q}</div><div class="opts">${q.opts.map((o,j)=>`<button class="opt ${ans[S.i]===j?'sel':''}" data-pick="${j}"><span class="L">${L[j]}</span><span>${optHTML(o,!q.text)}</span></button>`).join('')}</div></div>
+  <div class="row" style="margin-top:14px"><button class="btn o" data-step="-1" ${S.i===0?'disabled':''}>‹ Sebelum</button>${S.i<Z.qs.length-1?`<button class="btn o" data-step="1">Seterus ›</button>`:''}<span style="flex:1"></span><button class="btn r" data-submit>Hantar Jawapan</button></div>
+  <div class="pal" aria-label="Senarai soalan">${Z.qs.map((_,j)=>`<button class="${ans[j]!=null?'a':''} ${j===S.i?'c':''}" data-jump="${j}">${j+1}</button>`).join('')}</div>`;
+ }
+ else if(v==='result'){
+  const Z=S.quiz,n=Z.qs.length,c=Z.qs.filter((q,j)=>Z.a[j]===q.ans).length,p=Math.round(c/n*100);
+  const g=p>=90?'A+':p>=80?'A':p>=70?'A-':p>=65?'B+':p>=60?'B':p>=50?'C+':p>=45?'C':p>=40?'D':'E';
+  const msg=p>=80?'Cemerlang! Teruskan usaha.':p>=50?'Bagus. Semak kesalahan dan cuba lagi.':'Jangan putus asa. Baca nota bab ini, kemudian cuba lagi.';
+  const C=2*Math.PI*52;
+  h=top()+`<h2>Keputusan</h2><div class="paper"><div class="score"><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="${p>=50?'var(--ok)':'var(--red)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-family="Lexend" font-size="26" font-weight="700" fill="var(--ink)">${p}%</text><text x="60" y="80" text-anchor="middle" font-family="Lexend" font-size="14" fill="var(--mute)">Gred ${g}</text></svg>
+  <div><div class="lex" style="font-size:22px;font-weight:600">${c} / ${n} betul</div><p class="muted" style="margin:4px 0 0">${esc(Z.title)}</p><p style="margin:6px 0 0">${msg}</p></div></div>
+  <div class="row" style="margin-top:16px"><button class="btn r" data-rev="wrong" ${c===n?'disabled':''}>Lihat Kesalahan (${n-c})</button><button class="btn o" data-rev="all">Semak Semua Soalan</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn" data-again>Ujian Baru (soalan rawak lain)</button><button class="btn o" data-go="setup">Tukar Bab</button></div></div>`;
+ }
+ else if(v==='review'){
+  const Z=S.quiz;const idx=Z.qs.map((_,j)=>j).filter(j=>S.review==='all'||Z.a[j]!==Z.qs[j].ans);
+  h=top('result')+`<h2>${S.review==='all'?'Semakan Semua Soalan':'Kesalahan Jawapan'}</h2><div class="tabs"><button class="tab ${S.review==='wrong'?'on':''}" data-rev="wrong">Salah sahaja</button><button class="tab ${S.review==='all'?'on':''}" data-rev="all">Semua</button></div>
+  ${idx.length?'':'<p>Tiada kesalahan. Tahniah!</p>'}
+  ${idx.map(j=>{const q=Z.qs[j],my=Z.a[j],ok=my===q.ans,op=!!S.open[j];
+   return `<div class="res ${ok?'k':'w'}"><div class="qhead"><span><span class="qtag" style="--c:${col(4,q.ch)}">Bab ${q.ch}</span> Soalan ${j+1}</span><span class="stamp ${my==null?'s':ok?'k':'w'}">${my==null?'Tidak dijawab':ok?'✓ Betul':'✗ Salah'}</span></div>
+   <div class="qtext">${q.q}</div><div class="opts">${q.opts.map((o,k)=>{let cl='';let tg='';if(k===my&&!ok){cl='wrong';tg='Jawapan anda'}if(op&&k===q.ans){cl='right';tg=k===my?'Jawapan anda · Betul':'Jawapan betul'}else if(k===my&&ok){cl='right';tg='Jawapan anda · Betul'}
+    return `<div class="opt ${cl}"><span class="L">${L[k]}</span><span>${optHTML(o,!q.text)}</span>${tg?`<span class="tag">${tg}</span>`:''}</div>`}).join('')}</div>
+   <div class="row" style="margin-top:10px"><button class="btn ${op?'o':''}" data-open="${j}">${op?'Sembunyikan jawapan':'Tunjuk Jawapan & Cara Kerja'}</button></div>
+   ${op?`<div class="steps"><b class="lex">Jawapan: ${L[q.ans]}</b><ol>${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>`:''}</div>`}).join('')}
+  <div class="row"><button class="btn" data-again>Ujian Baru (soalan rawak lain)</button><button class="btn o" data-go="result">Kembali ke Keputusan</button></div>`;
+ }
+ app.innerHTML=h;
+ if(v==='note'){const nb=document.getElementById('nb');nb.appendChild(document.getElementById(`n${S.ft}-${S.ch}`).content.cloneNode(true))}
+ tex(app);
+}
 
-                <!-- BAB 2 -->
-                <section id="chapter-bab2" class="view-section space-y-6">
-                    <div id="bab2-content-dash" class="tab-content active space-y-6">
-                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 border border-purple-500/20 p-8 sm:p-10 shadow-2xl">
-                            <div class="max-w-2xl space-y-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">KSSM Tingkatan 4</span>
-                                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Bab 2: <span class="text-purple-400">Fungsi Kuadratik</span></h2>
-                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Persamaan kuadratik, jenis punca (diskriminan), dan fungsi kuadratik graf.</p>
-                                <button onclick="switchTab('bab2', 'nota')" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-purple-600/30">Baca Nota Bab 2</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab2-content-nota" class="tab-content space-y-6">
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
-                            <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-file-lines text-purple-400"></i> Nota Ringkas Bab 2: Kuadratik</h3>
-                            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2 text-sm text-slate-300">
-                                <h4 class="font-bold text-purple-300">Diskriminan ($b^2 - 4ac$)</h4>
-                                <p>Menentukan bilangan punca: $>0$ (dua punca berbeza), $=0$ (dua punca sama), $<0$ (tiada punca nyata).</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab2-content-kuiz" class="tab-content space-y-6">
-                        <div class="bg-gradient-to-r from-purple-900 via-slate-900 to-indigo-900 border border-purple-500/30 rounded-3xl p-6 sm:p-8 flex justify-between items-center">
-                            <div><span id="q-label-bab2" class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Soalan 1 dari 10</span><h2 class="text-2xl font-bold text-white mt-1">Kuiz Bab 2</h2></div>
-                            <button onclick="startQuizBab2()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs"><i class="fa-solid fa-rotate-right mr-1.5"></i> Mula Semula</button>
-                        </div>
-                        <div id="card-bab2" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-                            <h3 id="question-bab2" class="text-lg font-bold text-white">Memuatkan...</h3>
-                            <div id="options-bab2" class="space-y-3"></div>
-                            <div id="feedback-bab2" class="hidden p-5 rounded-2xl text-sm font-medium space-y-2"></div>
-                            <div class="flex justify-between pt-4 border-t border-slate-800">
-                                <button onclick="prevQuestionBab2()" id="prev-btn-bab2" class="hidden px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Sebelumnya</button>
-                                <button id="next-bab2" onclick="nextQuestionBab2()" class="hidden ml-auto px-6 py-3 rounded-xl bg-purple-600 text-white font-bold text-xs">Seterusnya</button>
-                            </div>
-                        </div>
-                        <div id="result-bab2" class="hidden bg-slate-900 border border-purple-500/40 rounded-3xl p-8 text-center space-y-4">
-                            <h3 class="text-2xl font-bold text-white">Kuiz Bab 2 Selesai!</h3>
-                            <p id="score-bab2" class="text-lg text-slate-300">Markah: 0 / 10</p>
-                            <button onclick="startQuizBab2()" class="px-6 py-3 rounded-xl bg-purple-600 text-white font-semibold text-sm">Cuba Semula</button>
-                        </div>
-                    </div>
-                </section>
+function makeQuiz(){
+ const keys=S.sel==='all'?CH[4].map((_,i)=>'4-'+(i+1)):['4-'+S.sel];
+ const qs=[];const used=new Set();let guard=0;
+ const bag=keys.flatMap(k=>GEN[k].map((g,gi)=>({k,g,gi})));
+ while(qs.length<S.count&&guard++<S.count*40){
+  const pool=shuffle([...bag]);for(const it of pool){if(qs.length>=S.count)break;
+   const per=qs.filter(x=>x.key===it.k+'#'+it.gi).length;if(per>=Math.ceil(S.count/bag.length)+1)continue;
+   try{const q=it.g();const sig=q.q;if(used.has(sig))continue;used.add(sig);q.ch=+it.k.split('-')[1];q.key=it.k+'#'+it.gi;qs.push(q)}catch(e){}}
+ }
+ shuffle(qs);
+ S.quiz={qs,a:Array(qs.length).fill(null),title:S.sel==='all'?'Tingkatan 4 · Semua bab':`Tingkatan 4 · Bab ${S.sel}: ${CH[4][S.sel-1]}`,key:S.sel==='all'?'4-all':'4-'+S.sel};
+ S.i=0;S.open={};S.view='quiz';
+}
+function finish(){
+ const Z=S.quiz,c=Z.qs.filter((q,j)=>Z.a[j]===q.ans).length,p=Math.round(c/Z.qs.length*100);
+ const best=store.get('best',{});if(best[Z.key]==null||p>best[Z.key]){best[Z.key]=p;store.set('best',best)}
+ S.view='result';S.review='wrong';S.open={};view();window.scrollTo(0,0);
+}
+function modal(html,onOk){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="paper" role="dialog" aria-modal="true">${html}<div class="row" style="margin-top:14px"><button class="btn r" data-ok>Ya, hantar</button><button class="btn o" data-x>Teruskan menjawab</button></div></div>`;
+ document.body.appendChild(m);m.querySelector('[data-x]').focus();m.addEventListener('click',e=>{if(e.target.closest('[data-ok]')){m.remove();onOk()}else if(e.target.closest('[data-x]')||e.target===m)m.remove()})}
 
-                <!-- BAB 3 -->
-                <section id="chapter-bab3" class="view-section space-y-6">
-                    <div id="bab3-content-dash" class="tab-content active space-y-6">
-                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 border border-purple-500/20 p-8 sm:p-10 shadow-2xl">
-                            <div class="max-w-2xl space-y-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">KSSM Tingkatan 4</span>
-                                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Bab 3: <span class="text-purple-400">Sistem Persamaan</span></h2>
-                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Persamaan serentak dengan satu pemboleh ubah linear dan satu tak linear.</p>
-                                <button onclick="switchTab('bab3', 'nota')" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-purple-600/30">Baca Nota Bab 3</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab3-content-nota" class="tab-content space-y-6">
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
-                            <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-file-lines text-purple-400"></i> Nota Ringkas Bab 3: Sistem Persamaan</h3>
-                            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2 text-sm text-slate-300">
-                                <h4 class="font-bold text-purple-300">Kaedah Gantian</h4>
-                                <p>Gunakan persamaan linear untuk menyatakan satu pemboleh ubah dalam sebutan pemboleh ubah lain, kemudian gantikan ke dalam persamaan tak linear.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab3-content-kuiz" class="tab-content space-y-6">
-                        <div class="bg-gradient-to-r from-purple-900 via-slate-900 to-indigo-900 border border-purple-500/30 rounded-3xl p-6 sm:p-8 flex justify-between items-center">
-                            <div><span id="q-label-bab3" class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Soalan 1 dari 10</span><h2 class="text-2xl font-bold text-white mt-1">Kuiz Bab 3</h2></div>
-                            <button onclick="startQuizBab3()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs"><i class="fa-solid fa-rotate-right mr-1.5"></i> Mula Semula</button>
-                        </div>
-                        <div id="card-bab3" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-                            <h3 id="question-bab3" class="text-lg font-bold text-white">Memuatkan...</h3>
-                            <div id="options-bab3" class="space-y-3"></div>
-                            <div id="feedback-bab3" class="hidden p-5 rounded-2xl text-sm font-medium space-y-2"></div>
-                            <div class="flex justify-between pt-4 border-t border-slate-800">
-                                <button onclick="prevQuestionBab3()" id="prev-btn-bab3" class="hidden px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Sebelumnya</button>
-                                <button id="next-bab3" onclick="nextQuestionBab3()" class="hidden ml-auto px-6 py-3 rounded-xl bg-purple-600 text-white font-bold text-xs">Seterusnya</button>
-                            </div>
-                        </div>
-                        <div id="result-bab3" class="hidden bg-slate-900 border border-purple-500/40 rounded-3xl p-8 text-center space-y-4">
-                            <h3 class="text-2xl font-bold text-white">Kuiz Bab 3 Selesai!</h3>
-                            <p id="score-bab3" class="text-lg text-slate-300">Markah: 0 / 10</p>
-                            <button onclick="startQuizBab3()" class="px-6 py-3 rounded-xl bg-purple-600 text-white font-semibold text-sm">Cuba Semula</button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- BAB 4 -->
-                <section id="chapter-bab4" class="view-section space-y-6">
-                    <div id="bab4-content-dash" class="tab-content active space-y-6">
-                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 border border-purple-500/20 p-8 sm:p-10 shadow-2xl">
-                            <div class="max-w-2xl space-y-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">KSSM Tingkatan 4</span>
-                                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Bab 4: <span class="text-purple-400">Indeks, Surd & Logaritma</span></h2>
-                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Hukum indeks, operasi surd, dan hukum logaritma.</p>
-                                <button onclick="switchTab('bab4', 'nota')" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-purple-600/30">Baca Nota Bab 4</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab4-content-nota" class="tab-content space-y-6">
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
-                            <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-file-lines text-purple-400"></i> Nota Ringkas Bab 4: Indeks, Surd & Log</h3>
-                            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2 text-sm text-slate-300">
-                                <h4 class="font-bold text-purple-300">Hukum Logaritma</h4>
-                                <p>$\log_a (xy) = \log_a x + \log_a y$, $\log_a (\frac{x}{y}) = \log_a x - \log_a y$, dan $\log_a x^n = n \log_a x$.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab4-content-kuiz" class="tab-content space-y-6">
-                        <div class="bg-gradient-to-r from-purple-900 via-slate-900 to-indigo-900 border border-purple-500/30 rounded-3xl p-6 sm:p-8 flex justify-between items-center">
-                            <div><span id="q-label-bab4" class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Soalan 1 dari 10</span><h2 class="text-2xl font-bold text-white mt-1">Kuiz Bab 4</h2></div>
-                            <button onclick="startQuizBab4()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs"><i class="fa-solid fa-rotate-right mr-1.5"></i> Mula Semula</button>
-                        </div>
-                        <div id="card-bab4" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-                            <h3 id="question-bab4" class="text-lg font-bold text-white">Memuatkan...</h3>
-                            <div id="options-bab4" class="space-y-3"></div>
-                            <div id="feedback-bab4" class="hidden p-5 rounded-2xl text-sm font-medium space-y-2"></div>
-                            <div class="flex justify-between pt-4 border-t border-slate-800">
-                                <button onclick="prevQuestionBab4()" id="prev-btn-bab4" class="hidden px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Sebelumnya</button>
-                                <button id="next-bab4" onclick="nextQuestionBab4()" class="hidden ml-auto px-6 py-3 rounded-xl bg-purple-600 text-white font-bold text-xs">Seterusnya</button>
-                            </div>
-                        </div>
-                        <div id="result-bab4" class="hidden bg-slate-900 border border-purple-500/40 rounded-3xl p-8 text-center space-y-4">
-                            <h3 class="text-2xl font-bold text-white">Kuiz Bab 4 Selesai!</h3>
-                            <p id="score-bab4" class="text-lg text-slate-300">Markah: 0 / 10</p>
-                            <button onclick="startQuizBab4()" class="px-6 py-3 rounded-xl bg-purple-600 text-white font-semibold text-sm">Cuba Semula</button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- BAB 5 -->
-                <section id="chapter-bab5" class="view-section space-y-6">
-                    <div id="bab5-content-dash" class="tab-content active space-y-6">
-                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 border border-purple-500/20 p-8 sm:p-10 shadow-2xl">
-                            <div class="max-w-2xl space-y-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">KSSM Tingkatan 4</span>
-                                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Bab 5: <span class="text-purple-400">Hukum Linear</span></h2>
-                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Hubungan linear dan tak linear, garis penyuaian terbaik, serta persamaan garis lurus $Y = mX + c$.</p>
-                                <button onclick="switchTab('bab5', 'nota')" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-purple-600/30">Baca Nota Bab 5</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab5-content-nota" class="tab-content space-y-6">
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
-                            <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-file-lines text-purple-400"></i> Nota Ringkas Bab 5: Hukum Linear</h3>
-                            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2 text-sm text-slate-300">
-                                <h4 class="font-bold text-purple-300">Pembolehubah Baru ($Y$ dan $X$)</h4>
-                                <p>Menukarkan persamaan tak linear kepada bentuk linear $Y = mX + c$ untuk mencari kecerunan ($m$) dan pintasan-$y$ ($c$).</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab5-content-kuiz" class="tab-content space-y-6">
-                        <div class="bg-gradient-to-r from-purple-900 via-slate-900 to-indigo-900 border border-purple-500/30 rounded-3xl p-6 sm:p-8 flex justify-between items-center">
-                            <div><span id="q-label-bab5" class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Soalan 1 dari 10</span><h2 class="text-2xl font-bold text-white mt-1">Kuiz Bab 5</h2></div>
-                            <button onclick="startQuizBab5()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs"><i class="fa-solid fa-rotate-right mr-1.5"></i> Mula Semula</button>
-                        </div>
-                        <div id="card-bab5" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-                            <h3 id="question-bab5" class="text-lg font-bold text-white">Memuatkan...</h3>
-                            <div id="options-bab5" class="space-y-3"></div>
-                            <div id="feedback-bab5" class="hidden p-5 rounded-2xl text-sm font-medium space-y-2"></div>
-                            <div class="flex justify-between pt-4 border-t border-slate-800">
-                                <button onclick="prevQuestionBab5()" id="prev-btn-bab5" class="hidden px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Sebelumnya</button>
-                                <button id="next-bab5" onclick="nextQuestionBab5()" class="hidden ml-auto px-6 py-3 rounded-xl bg-purple-600 text-white font-bold text-xs">Seterusnya</button>
-                            </div>
-                        </div>
-                        <div id="result-bab5" class="hidden bg-slate-900 border border-purple-500/40 rounded-3xl p-8 text-center space-y-4">
-                            <h3 class="text-2xl font-bold text-white">Kuiz Bab 5 Selesai!</h3>
-                            <p id="score-bab5" class="text-lg text-slate-300">Markah: 0 / 10</p>
-                            <button onclick="startQuizBab5()" class="px-6 py-3 rounded-xl bg-purple-600 text-white font-semibold text-sm">Cuba Semula</button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- BAB 6 -->
-                <section id="chapter-bab6" class="view-section space-y-6">
-                    <div id="bab6-content-dash" class="tab-content active space-y-6">
-                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 border border-purple-500/20 p-8 sm:p-10 shadow-2xl">
-                            <div class="max-w-2xl space-y-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">KSSM Tingkatan 4</span>
-                                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Bab 6: <span class="text-purple-400">Geometri Koordinat</span></h2>
-                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Pembahagi tembereng garis, luas poligon, persamaan lokus, dan garis lurus selari/seranjang.</p>
-                                <button onclick="switchTab('bab6', 'nota')" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-purple-600/30">Baca Nota Bab 6</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab6-content-nota" class="tab-content space-y-6">
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
-                            <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-file-lines text-purple-400"></i> Nota Ringkas Bab 6: Geometri Koordinat</h3>
-                            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2 text-sm text-slate-300">
-                                <h4 class="font-bold text-purple-300">Rumus Luas Poligon</h4>
-                                <p>Luas = $\frac{1}{2} |x_1y_2 + x_2y_3 + ... + x_ny_1 - (y_1x_2 + y_2x_3 + ... + y_nx_1)|$.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab6-content-kuiz" class="tab-content space-y-6">
-                        <div class="bg-gradient-to-r from-purple-900 via-slate-900 to-indigo-900 border border-purple-500/30 rounded-3xl p-6 sm:p-8 flex justify-between items-center">
-                            <div><span id="q-label-bab6" class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Soalan 1 dari 10</span><h2 class="text-2xl font-bold text-white mt-1">Kuiz Bab 6</h2></div>
-                            <button onclick="startQuizBab6()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs"><i class="fa-solid fa-rotate-right mr-1.5"></i> Mula Semula</button>
-                        </div>
-                        <div id="card-bab6" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-                            <h3 id="question-bab6" class="text-lg font-bold text-white">Memuatkan...</h3>
-                            <div id="options-bab6" class="space-y-3"></div>
-                            <div id="feedback-bab6" class="hidden p-5 rounded-2xl text-sm font-medium space-y-2"></div>
-                            <div class="flex justify-between pt-4 border-t border-slate-800">
-                                <button onclick="prevQuestionBab6()" id="prev-btn-bab6" class="hidden px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Sebelumnya</button>
-                                <button id="next-bab6" onclick="nextQuestionBab6()" class="hidden ml-auto px-6 py-3 rounded-xl bg-purple-600 text-white font-bold text-xs">Seterusnya</button>
-                            </div>
-                        </div>
-                        <div id="result-bab6" class="hidden bg-slate-900 border border-purple-500/40 rounded-3xl p-8 text-center space-y-4">
-                            <h3 class="text-2xl font-bold text-white">Kuiz Bab 6 Selesai!</h3>
-                            <p id="score-bab6" class="text-lg text-slate-300">Markah: 0 / 10</p>
-                            <button onclick="startQuizBab6()" class="px-6 py-3 rounded-xl bg-purple-600 text-white font-semibold text-sm">Cuba Semula</button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- BAB 7 -->
-                <section id="chapter-bab7" class="view-section space-y-6">
-                    <div id="bab7-content-dash" class="tab-content active space-y-6">
-                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 border border-purple-500/20 p-8 sm:p-10 shadow-2xl">
-                            <div class="max-w-2xl space-y-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">KSSM Tingkatan 4</span>
-                                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Bab 7: <span class="text-purple-400">Sukatan Membulat</span></h2>
-                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Radian, panjang lengkok $s = r\theta$, luas sektor $L = \frac{1}{2}r^2\theta$, dan tembereng.</p>
-                                <button onclick="switchTab('bab7', 'nota')" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-purple-600/30">Baca Nota Bab 7</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab7-content-nota" class="tab-content space-y-6">
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
-                            <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-file-lines text-purple-400"></i> Nota Ringkas Bab 7: Sukatan Membulat</h3>
-                            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2 text-sm text-slate-300">
-                                <h4 class="font-bold text-purple-300">Rumus Utama</h4>
-                                <p>$s = r\theta$ (dengan $\theta$ dalam radian) dan Luas Sektor $L = \frac{1}{2}r^2\theta$.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab7-content-kuiz" class="tab-content space-y-6">
-                        <div class="bg-gradient-to-r from-purple-900 via-slate-900 to-indigo-900 border border-purple-500/30 rounded-3xl p-6 sm:p-8 flex justify-between items-center">
-                            <div><span id="q-label-bab7" class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Soalan 1 dari 10</span><h2 class="text-2xl font-bold text-white mt-1">Kuiz Bab 7</h2></div>
-                            <button onclick="startQuizBab7()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs"><i class="fa-solid fa-rotate-right mr-1.5"></i> Mula Semula</button>
-                        </div>
-                        <div id="card-bab7" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-                            <h3 id="question-bab7" class="text-lg font-bold text-white">Memuatkan...</h3>
-                            <div id="options-bab7" class="space-y-3"></div>
-                            <div id="feedback-bab7" class="hidden p-5 rounded-2xl text-sm font-medium space-y-2"></div>
-                            <div class="flex justify-between pt-4 border-t border-slate-800">
-                                <button onclick="prevQuestionBab7()" id="prev-btn-bab7" class="hidden px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Sebelumnya</button>
-                                <button id="next-bab7" onclick="nextQuestionBab7()" class="hidden ml-auto px-6 py-3 rounded-xl bg-purple-600 text-white font-bold text-xs">Seterusnya</button>
-                            </div>
-                        </div>
-                        <div id="result-bab7" class="hidden bg-slate-900 border border-purple-500/40 rounded-3xl p-8 text-center space-y-4">
-                            <h3 class="text-2xl font-bold text-white">Kuiz Bab 7 Selesai!</h3>
-                            <p id="score-bab7" class="text-lg text-slate-300">Markah: 0 / 10</p>
-                            <button onclick="startQuizBab7()" class="px-6 py-3 rounded-xl bg-purple-600 text-white font-semibold text-sm">Cuba Semula</button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- BAB 8 -->
-                <section id="chapter-bab8" class="view-section space-y-6">
-                    <div id="bab8-content-dash" class="tab-content active space-y-6">
-                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 border border-purple-500/20 p-8 sm:p-10 shadow-2xl">
-                            <div class="max-w-2xl space-y-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">KSSM Tingkatan 4</span>
-                                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Bab 8: <span class="text-purple-400">Vektor</span></h2>
-                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Vektor unit, vektor paduan, penambahan/penolakan vektor, dan aplikasi geometri.</p>
-                                <button onclick="switchTab('bab8', 'nota')" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-purple-600/30">Baca Nota Bab 8</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab8-content-nota" class="tab-content space-y-6">
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
-                            <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-file-lines text-purple-400"></i> Nota Ringkas Bab 8: Vektor</h3>
-                            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2 text-sm text-slate-300">
-                                <h4 class="font-bold text-purple-300">Magnitud Vektor</h4>
-                                <p>Bagi vektor $\underline{a} = x\underline{i} + y\underline{j}$, magnitudnya ialah $|\underline{a}| = \sqrt{x^2 + y^2}$.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab8-content-kuiz" class="tab-content space-y-6">
-                        <div class="bg-gradient-to-r from-purple-900 via-slate-900 to-indigo-900 border border-purple-500/30 rounded-3xl p-6 sm:p-8 flex justify-between items-center">
-                            <div><span id="q-label-bab8" class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Soalan 1 dari 10</span><h2 class="text-2xl font-bold text-white mt-1">Kuiz Bab 8</h2></div>
-                            <button onclick="startQuizBab8()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs"><i class="fa-solid fa-rotate-right mr-1.5"></i> Mula Semula</button>
-                        </div>
-                        <div id="card-bab8" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-                            <h3 id="question-bab8" class="text-lg font-bold text-white">Memuatkan...</h3>
-                            <div id="options-bab8" class="space-y-3"></div>
-                            <div id="feedback-bab8" class="hidden p-5 rounded-2xl text-sm font-medium space-y-2"></div>
-                            <div class="flex justify-between pt-4 border-t border-slate-800">
-                                <button onclick="prevQuestionBab8()" id="prev-btn-bab8" class="hidden px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Sebelumnya</button>
-                                <button id="next-bab8" onclick="nextQuestionBab8()" class="hidden ml-auto px-6 py-3 rounded-xl bg-purple-600 text-white font-bold text-xs">Seterusnya</button>
-                            </div>
-                        </div>
-                        <div id="result-bab8" class="hidden bg-slate-900 border border-purple-500/40 rounded-3xl p-8 text-center space-y-4">
-                            <h3 class="text-2xl font-bold text-white">Kuiz Bab 8 Selesai!</h3>
-                            <p id="score-bab8" class="text-lg text-slate-300">Markah: 0 / 10</p>
-                            <button onclick="startQuizBab8()" class="px-6 py-3 rounded-xl bg-purple-600 text-white font-semibold text-sm">Cuba Semula</button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- BAB 9 -->
-                <section id="chapter-bab9" class="view-section space-y-6">
-                    <div id="bab9-content-dash" class="tab-content active space-y-6">
-                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 border border-purple-500/20 p-8 sm:p-10 shadow-2xl">
-                            <div class="max-w-2xl space-y-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">KSSM Tingkatan 4</span>
-                                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Bab 9: <span class="text-purple-400">Penyelesaian Segitiga</span></h2>
-                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Petua Sinus, Petua Kosinus, Kes Bererti, dan Luas Segitiga.</p>
-                                <button onclick="switchTab('bab9', 'nota')" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-purple-600/30">Baca Nota Bab 9</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab9-content-nota" class="tab-content space-y-6">
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
-                            <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-file-lines text-purple-400"></i> Nota Ringkas Bab 9: Penyelesaian Segitiga</h3>
-                            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2 text-sm text-slate-300">
-                                <h4 class="font-bold text-purple-300">Petua Penting</h4>
-                                <p>Petua Sinus ($\frac{a}{\sin A} = \frac{b}{\sin B}$) dan Petua Kosinus ($a^2 = b^2 + c^2 - 2bc \cos A$).</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab9-content-kuiz" class="tab-content space-y-6">
-                        <div class="bg-gradient-to-r from-purple-900 via-slate-900 to-indigo-900 border border-purple-500/30 rounded-3xl p-6 sm:p-8 flex justify-between items-center">
-                            <div><span id="q-label-bab9" class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Soalan 1 dari 10</span><h2 class="text-2xl font-bold text-white mt-1">Kuiz Bab 9</h2></div>
-                            <button onclick="startQuizBab9()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs"><i class="fa-solid fa-rotate-right mr-1.5"></i> Mula Semula</button>
-                        </div>
-                        <div id="card-bab9" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-                            <h3 id="question-bab9" class="text-lg font-bold text-white">Memuatkan...</h3>
-                            <div id="options-bab9" class="space-y-3"></div>
-                            <div id="feedback-bab9" class="hidden p-5 rounded-2xl text-sm font-medium space-y-2"></div>
-                            <div class="flex justify-between pt-4 border-t border-slate-800">
-                                <button onclick="prevQuestionBab9()" id="prev-btn-bab9" class="hidden px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Sebelumnya</button>
-                                <button id="next-bab9" onclick="nextQuestionBab9()" class="hidden ml-auto px-6 py-3 rounded-xl bg-purple-600 text-white font-bold text-xs">Seterusnya</button>
-                            </div>
-                        </div>
-                        <div id="result-bab9" class="hidden bg-slate-900 border border-purple-500/40 rounded-3xl p-8 text-center space-y-4">
-                            <h3 class="text-2xl font-bold text-white">Kuiz Bab 9 Selesai!</h3>
-                            <p id="score-bab9" class="text-lg text-slate-300">Markah: 0 / 10</p>
-                            <button onclick="startQuizBab9()" class="px-6 py-3 rounded-xl bg-purple-600 text-white font-semibold text-sm">Cuba Semula</button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- BAB 10 -->
-                <section id="chapter-bab10" class="view-section space-y-6">
-                    <div id="bab10-content-dash" class="tab-content active space-y-6">
-                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 border border-purple-500/20 p-8 sm:p-10 shadow-2xl">
-                            <div class="max-w-2xl space-y-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">KSSM Tingkatan 4</span>
-                                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Bab 10: <span class="text-purple-400">Nombor Indeks</span></h2>
-                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Indeks harga, pemberat, dan indeks gubahan ekonomi.</p>
-                                <button onclick="switchTab('bab10', 'nota')" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-purple-600/30">Baca Nota Bab 10</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab10-content-nota" class="tab-content space-y-6">
-                        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
-                            <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-file-lines text-purple-400"></i> Nota Ringkas Bab 10: Nombor Indeks</h3>
-                            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2 text-sm text-slate-300">
-                                <h4 class="font-bold text-purple-300">Rumus Indeks Gubahan</h4>
-                                <p>$\bar{I} = \frac{\sum I_i w_i}{\sum w_i}$ dengan $w_i$ sebagai pemberat item.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="bab10-content-kuiz" class="tab-content space-y-6">
-                        <div class="bg-gradient-to-r from-purple-900 via-slate-900 to-indigo-900 border border-purple-500/30 rounded-3xl p-6 sm:p-8 flex justify-between items-center">
-                            <div><span id="q-label-bab10" class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Soalan 1 dari 10</span><h2 class="text-2xl font-bold text-white mt-1">Kuiz Bab 10</h2></div>
-                            <button onclick="startQuizBab10()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs"><i class="fa-solid fa-rotate-right mr-1.5"></i> Mula Semula</button>
-                        </div>
-                        <div id="card-bab10" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-                            <h3 id="question-bab10" class="text-lg font-bold text-white">Memuatkan...</h3>
-                            <div id="options-bab10" class="space-y-3"></div>
-                            <div id="feedback-bab10" class="hidden p-5 rounded-2xl text-sm font-medium space-y-2"></div>
-                            <div class="flex justify-between pt-4 border-t border-slate-800">
-                                <button onclick="prevQuestionBab10()" id="prev-btn-bab10" class="hidden px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Sebelumnya</button>
-                                <button id="next-bab10" onclick="nextQuestionBab10()" class="hidden ml-auto px-6 py-3 rounded-xl bg-purple-600 text-white font-bold text-xs">Seterusnya</button>
-                            </div>
-                        </div>
-                        <div id="result-bab10" class="hidden bg-slate-900 border border-purple-500/40 rounded-3xl p-8 text-center space-y-4">
-                            <h3 class="text-2xl font-bold text-white">Kuiz Bab 10 Selesai!</h3>
-                            <p id="score-bab10" class="text-lg text-slate-300">Markah: 0 / 10</p>
-                            <button onclick="startQuizBab10()" class="px-6 py-3 rounded-xl bg-purple-600 text-white font-semibold text-sm">Cuba Semula</button>
-                        </div>
-                    </div>
-                </section>
-
-            </div>
-        </div>
-    </main>
-
-    <script>
-        function toggleChapter(chId) {
-            ['bab1', 'bab2', 'bab3', 'bab4', 'bab5', 'bab6', 'bab7', 'bab8', 'bab9', 'bab10'].forEach(id => {
-                const sub = document.getElementById('sub-' + id);
-                const btn = document.getElementById('btn-ch' + id.replace('bab',''));
-                const icon = document.getElementById('icon-ch' + id.replace('bab',''));
-                if(sub) { sub.classList.remove('active'); sub.style.borderLeftColor = '#1e293b'; }
-                if(btn) btn.className = "ch-btn w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-bold rounded-2xl transition-all text-slate-300 hover:text-white hover:bg-slate-800";
-                if(icon) icon.classList.remove('rotate-180');
-            });
-
-            const targetSub = document.getElementById('sub-' + chId);
-            const targetBtn = document.getElementById('btn-ch' + chId.replace('bab',''));
-            const targetIcon = document.getElementById('icon-ch' + chId.replace('bab',''));
-
-            if(targetSub) { targetSub.classList.add('active'); targetSub.style.borderLeftColor = '#8b5cf6'; }
-            if(targetBtn) targetBtn.className = "ch-btn w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-bold rounded-2xl transition-all bg-purple-600 text-white shadow-md shadow-purple-600/30";
-            if(targetIcon) targetIcon.classList.add('rotate-180');
-
-            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-            const targetSec = document.getElementById('chapter-' + chId);
-            if(targetSec) targetSec.classList.add('active');
-            
-            switchTab(chId, 'dash');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function switchTab(chapter, tabName) {
-            const tabs = document.querySelectorAll('.sub-tab-' + chapter);
-            tabs.forEach(t => {
-                t.className = `sub-tab-${chapter} w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-white hover:bg-slate-800`;
-            });
-            const targetTabBtn = document.getElementById(chapter + '-btn-' + tabName);
-            if(targetTabBtn) {
-                targetTabBtn.className = `sub-tab-${chapter} w-full text-left px-3 py-2 text-xs font-semibold rounded-xl transition-all bg-purple-500/20 text-purple-300`;
-            }
-
-            document.querySelectorAll('#chapter-' + chapter + ' .tab-content').forEach(c => c.classList.remove('active'));
-            const targetContent = document.getElementById(chapter + '-content-' + tabName);
-            if(targetContent) targetContent.classList.add('active');
-
-            if(tabName === 'kuiz') {
-                if(window['quizSet' + chapter] && window['quizSet' + chapter].length > 0 && typeof window['startQuiz' + chapter] === 'function') {
-                    // Initialize if empty
-                }
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // Bank Kuiz Ringkas Piawai untuk Setiap Bab
-        const standardQuiz = [
-            { q: "Apakah konsep asas bagi topik ini dalam KSSM Tingkatan 4?", options: ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"], answerText: "Pilihan A", explanation: "Rujuk buku teks KSSM untuk formula dan penerangan terperinci." },
-            { q: "Manakah antara berikut rumus yang betul?", options: ["Rumus 1", "Rumus 2", "Rumus 3", "Rumus 4"], answerText: "Rumus 1", explanation: "Semak nota ringkas yang disediakan di tab sebelah." },
-            { q: "Selesaikan persamaan yang diberikan.", options: ["10", "15", "20", "25"], answerText: "10", explanation: "Gunakan langkah pengiraan berpandukan contoh buku teks." },
-            { q: "Apakah syarat khusus bagi hukum ini?", options: ["x > 0", "x < 0", "x = 0", "Tiada syarat"], answerText: "x > 0", explanation: "Syarat domain atau julat mesti dipatuhi." },
-            { q: "Hitung nilai apabila pemboleh ubah diberi.", options: ["4.5", "5.2", "6.1", "7.0"], answerText: "5.2", explanation: "Gantikan nilai ke dalam persamaan." },
-            { q: "Pilih pernyataan yang benar.", options: ["Pernyataan A", "Pernyataan B", "Pernyataan C", "Pernyataan D"], answerText: "Pernyataan A", explanation: "Fahami takrifan konsep dengan mendalam." },
-            { q: "Cari nilai kecerunan atau pemalar.", options: ["2", "3", "4", "5"], answerText: "3", explanation: "Bandingkan dengan persamaan piawai." },
-            { q: "Apakah bentuk graf bagi fungsi ini?", options: ["Lurus", "Parabola", "Melengkung", "Sikus"], answerText: "Parabola", explanation: "Kenal pasti kuasa tertinggi pemboleh ubah." },
-            { q: "Apakah unit piawai yang digunakan?", options: ["Radian", "Unit Persegi", "Meter", "Tiada unit"], answerText: "Radian", explanation: "Pastikan mod kalkulator betul." },
-            { q: "Selesaikan masalah harian berikut.", options: ["RM120", "RM132", "RM145", "RM150"], answerText: "RM132", explanation: "Gunakan formula wajaran atau indeks gubahan." }
-        ];
-
-        function setupQuizEngine(chapterKey) {
-            let currentQ = 0;
-            let score = 0;
-            let userAnswers = new Array(standardQuiz.length).fill(null);
-
-            window['startQuiz' + chapterKey] = function() {
-                currentQ = 0;
-                score = 0;
-                userAnswers.fill(null);
-                document.getElementById('result-' + chapterKey).classList.add('hidden');
-                document.getElementById('card-' + chapterKey).classList.remove('hidden');
-                loadQuestion();
-            };
-
-            function loadQuestion() {
-                const qObj = standardQuiz[currentQ];
-                document.getElementById('q-label-' + chapterKey).innerText = `Soalan ${currentQ + 1} dari 10 (${chapterKey.toUpperCase()})`;
-                document.getElementById('question-' + chapterKey).innerText = qObj.q;
-                
-                const optContainer = document.getElementById('options-' + chapterKey);
-                optContainer.innerHTML = '';
-
-                qObj.options.forEach((opt, idx) => {
-                    const btn = document.createElement('button');
-                    btn.className = "w-full text-left p-4 rounded-2xl bg-slate-950/60 hover:bg-slate-800 border border-slate-800 font-medium text-sm text-slate-200 transition-all flex items-center justify-between";
-                    btn.innerHTML = `<span><strong class="text-purple-400 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>`;
-                    
-                    if(userAnswers[currentQ] === opt) {
-                        btn.className += " border-purple-500 bg-purple-500/10 text-white";
-                    }
-
-                    btn.onclick = () => selectOption(opt, btn);
-                    optContainer.appendChild(btn);
-                });
-
-                const feedbackBox = document.getElementById('feedback-' + chapterKey);
-                if(userAnswers[currentQ] !== null) {
-                    feedbackBox.classList.remove('hidden');
-                    const isCorrect = userAnswers[currentQ] === qObj.answerText;
-                    feedbackBox.className = `p-5 rounded-2xl text-sm font-medium space-y-2 ${isCorrect ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300' : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'}`;
-                    feedbackBox.innerHTML = `<strong>${isCorrect ? 'Betul!' : 'Kurang Tepat.'}</strong><p>${qObj.explanation}</p>`;
-                } else {
-                    feedbackBox.classList.add('hidden');
-                }
-
-                document.getElementById('prev-btn-' + chapterKey).style.display = currentQ > 0 ? 'inline-block' : 'none';
-                const nextBtn = document.getElementById('next-' + chapterKey);
-                nextBtn.style.display = userAnswers[currentQ] !== null ? 'inline-block' : 'none';
-                nextBtn.innerText = currentQ === standardQuiz.length - 1 ? 'Lihat Keputusan' : 'Seterusnya';
-            }
-
-            function selectOption(selectedOpt, btnElement) {
-                userAnswers[currentQ] = selectedOpt;
-                const qObj = standardQuiz[currentQ];
-                const isCorrect = selectedOpt === qObj.answerText;
-
-                const optContainer = document.getElementById('options-' + chapterKey);
-                Array.from(optContainer.children).forEach(child => {
-                    child.className = "w-full text-left p-4 rounded-2xl bg-slate-950/60 hover:bg-slate-800 border border-slate-800 font-medium text-sm text-slate-200 transition-all flex items-center justify-between";
-                });
-                btnElement.className += " border-purple-500 bg-purple-500/10 text-white";
-
-                const feedbackBox = document.getElementById('feedback-' + chapterKey);
-                feedbackBox.classList.remove('hidden');
-                feedbackBox.className = `p-5 rounded-2xl text-sm font-medium space-y-2 ${isCorrect ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300' : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'}`;
-                feedbackBox.innerHTML = `<strong>${isCorrect ? 'Betul!' : 'Kurang Tepat.'}</strong><p>${qObj.explanation}</p>`;
-
-                document.getElementById('next-' + chapterKey).style.display = 'inline-block';
-            }
-
-            window['nextQuestion' + chapterKey] = function() {
-                if(currentQ < standardQuiz.length - 1) {
-                    currentQ++;
-                    loadQuestion();
-                } else {
-                    score = userAnswers.reduce((acc, ans, idx) => ans === standardQuiz[idx].answerText ? acc + 1 : acc, 0);
-                    document.getElementById('card-' + chapterKey).classList.add('hidden');
-                    const resDiv = document.getElementById('result-' + chapterKey);
-                    resDiv.classList.remove('hidden');
-                    document.getElementById('score-' + chapterKey).innerText = `Markah Anda: ${score} / ${standardQuiz.length} (${Math.round((score/standardQuiz.length)*100)}%)`;
-                }
-            };
-
-            window['prevQuestion' + chapterKey] = function() {
-                if(currentQ > 0) {
-                    currentQ--;
-                    loadQuestion();
-                }
-            };
-
-            startQuizBab1();
-        }
-
-        ['bab1', 'bab2', 'bab3', 'bab4', 'bab5', 'bab6', 'bab7', 'bab8', 'bab9', 'bab10'].forEach(ch => setupQuizEngine(ch));
-    </script>
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.go){S.view=d.go;view();window.scrollTo(0,0)}
+ else if(d.ft){S.ft=+d.ft;view()}
+ else if(d.note){S.ch=+d.note;S.view='note';view();window.scrollTo(0,0)}
+ else if(d.nav){S.ch+=+d.nav;view();window.scrollTo(0,0)}
+ else if(d.quizch){if(S.ft!==4)return;S.cat='4';S.sel=d.quizch;makeQuiz();view();window.scrollTo(0,0)}
+ else if(d.cat){S.cat=d.cat;view()}
+ else if(d.count){S.count=+d.count;view()}
+ else if(d.selch){S.sel=d.selch;view()}
+ else if('start' in d){makeQuiz();view();window.scrollTo(0,0)}
+ else if(d.pick!=null){S.quiz.a[S.i]=+d.pick;view()}
+ else if(d.step){S.i+=+d.step;view()}
+ else if(d.jump){S.i=+d.jump;view()}
+ else if('submit' in d){const left=S.quiz.a.filter(x=>x==null).length;modal(left?`<h2>Hantar ujian?</h2><p>Masih ada <b>${left}</b> soalan belum dijawab. Soalan yang tidak dijawab dikira salah.</p>`:`<h2>Hantar ujian?</h2><p>Semua soalan telah dijawab. Jawapan akan disemak sekarang.</p>`,finish)}
+ else if(d.rev){S.review=d.rev;S.view='review';view();window.scrollTo(0,0)}
+ else if(d.open!=null){S.open[d.open]=!S.open[d.open];view();const el=app.querySelectorAll('.res');}
+ else if('again' in d){makeQuiz();view();window.scrollTo(0,0)}
+});
+app.addEventListener('change',e=>{if(e.target.id==='selc')S.sel=e.target.value});
+document.addEventListener('keydown',e=>{if(S.view!=='quiz'||document.querySelector('.modal'))return;const k=e.key.toUpperCase();const j=L.indexOf(k);
+ if(j>=0&&j<4){S.quiz.a[S.i]=j;view()}else if(e.key==='ArrowRight'&&S.i<S.quiz.qs.length-1){S.i++;view()}else if(e.key==='ArrowLeft'&&S.i>0){S.i--;view()}});
+view();
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" defer></script>
 </body>
 </html>
