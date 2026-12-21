@@ -102,6 +102,13 @@ select{font:16px inherit;padding:10px;border-radius:10px;border:1.5px solid var(
 .res{border:2px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--card)}
 .res.w{border-color:var(--red)}.res.k{border-color:var(--ok)}
 .stamp{font:700 14px Lexend;display:inline-block;padding:2px 10px;border-radius:999px}
+.stamp.m{color:#8a5a00;background:#fff3d6}
+.drows{display:grid;gap:8px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:8px 12px}
+.drow .dn{display:flex;flex-direction:column;gap:2px;min-width:0}.dprev{font-size:13px}.dsc{font:600 16px Lexend;white-space:nowrap}
+.drow .dbt{min-height:42px;padding:6px 16px}
+@media(max-width:520px){.drow{grid-template-columns:minmax(0,1fr) auto auto}.drow .dbt{grid-column:1/-1}}
+.hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.whys li{margin:6px 0}
 .stamp.w{color:var(--red);background:var(--redbg)}.stamp.k{color:var(--ok);background:var(--okbg)}.stamp.s{color:var(--mute);background:var(--grid)}
 .steps{margin-top:10px;border-top:1.5px dashed var(--line);padding-top:10px}
 .steps ol{padding-left:22px;margin:6px 0}.steps li{margin:6px 0;overflow-x:auto}
@@ -1972,6 +1979,199 @@ const GEN={
 {const pol=s=>String(s).split(/(\$[^$]*\$)/).map(p=>p.length>1&&p[0]==='$'&&p.endsWith('$')?p.replace(/\\log_\{(\d+)\}\(([a-z])\)/g,'\\log_{$1} $2').replace(/(?<![\w\\}])\(([a-z])\)\(/g,'$1(').replace(/(?<![\w\\}])\(([^()$]*)\)\(([a-z])\)(?![\^_(])/g,'$2($1)'):p).join('');
  const fx=s=>String(s).replace(/(Diberi |dan )\$([fgh])\(x\) = ([^$]+)\$/g,(m,a,f,r)=>`${a}$${f} : x \\to ${r}$`);
  for(const k of ['4-1','4-2','4-3','4-4'])GEN[k]=GEN[k].map(g=>()=>{const q=g();q.q=pol(q.q);if(k==='4-1')q.q=fx(q.q);q.steps=q.steps.map(pol);if(!q.text)q.opts=q.opts.map(o=>pol('$'+o+'$').slice(1,-1));return q})}
+// ---------- ASAS (Tingkatan 1-3) untuk Ujian Diagnostik ----------
+const cT=T=>{let s='';for(const [c,v] of T){if(c===0)continue;const a=Math.abs(c),t=(a===1&&v)?v:a+v;s+=s?(c<0?'−':'+')+t:(c<0?'−':'')+t}return s||'0'};
+const sub2=s=>s.replace(/(\d)x/g,'$1×2').replace(/x/g,'2');
+const QW=(q,ans,ws,steps,o)=>{const W={};for(const [s,w] of ws)if(!(s in W))W[s]=w;const r=Q(q,ans,ws.map(x=>x[0]),steps,o);if(r.opts.length<4||r.opts.some(x=>/NaN|undefined|Infinity/.test(x)))throw new Error('opts');r.why=r.opts.map((s,i)=>i===r.ans?null:(W[s]||null));return r};
+const mn=v=>String(v).replace('-','−');
+const pw=(v,e)=>e===1?v:`${v}^{${e}}`;
+const lin=(a,b)=>ex([[a,'x'],[b,'']]);
+const FLIP={'>':'<','<':'>','\\ge':'\\le','\\le':'\\ge'};
+const ASAS=[
+{id:'kemb',n:'Kembangan',e:'Expansion',g:[
+()=>{let a,b,c,d;do{a=pick([1,1,2,3]);c=pick([1,2,3]);b=nz(-7,7);d=nz(-7,7)}while(a*d+b*c===0||a*d-b*c===0||(a===c&&b===d));
+ const A=a*c,B=a*d+b*c,C=b*d,ans=ex([[A,'x^2'],[B,'x'],[C,'']]);
+ CC=CHK(`(${sub2(cT([[a,'x'],[b,'']]))})(${sub2(cT([[c,'x'],[d,'']]))})`,(2*a+b)*(2*c+d),cT([[A,'x²'],[B,'x'],[C,'']]));
+ return QW(`Kembangkan $(${lin(a,b)})(${lin(c,d)})$.`,ans,
+ [[ex([[A,'x^2'],[C,'']]),'Hanya mendarab sebutan pertama dengan sebutan pertama dan sebutan akhir dengan sebutan akhir (sebutan tengah tertinggal)'],
+  [ex([[A,'x^2'],[a*d-b*c,'x'],[C,'']]),'Salah tanda semasa menghimpunkan sebutan tengah'],
+  [ex([[A,'x^2'],[B,'x'],[-C,'']]),'Salah tanda semasa mendarab dua nombor (negatif × negatif = positif)']],
+ [`Darab setiap sebutan dalam kurungan pertama dengan setiap sebutan dalam kurungan kedua:`,`$(${lin(a,b)})(${lin(c,d)}) = ${ex([[A,'x^2'],[a*d,'x'],[b*c,'x'],[C,'']])}$`,`Himpunkan sebutan serupa:`,`$= ${ans}$`])},
+()=>{const p=pick([-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9]);const L=lin(1,p),ans=ex([[1,'x^2'],[2*p,'x'],[p*p,'']]);
+ CC=CHK(`(${sub2(cT([[1,'x'],[p,'']]))})²`,(2+p)*(2+p),cT([[1,'x²'],[2*p,'x'],[p*p,'']]));
+ return QW(`Kembangkan $(${L})^2$.`,ans,
+ [[ex([[1,'x^2'],[p*p,'']]),'Menganggap $(a + b)^2 = a^2 + b^2$ (sebutan tengah $2ab$ tertinggal)'],
+  [ex([[1,'x^2'],[p,'x'],[p*p,'']]),'Lupa menggandakan sebutan tengah: $(a + b)^2 = a^2 + 2ab + b^2$'],
+  [ex([[1,'x^2'],[2*p,'x'],[-p*p,'']]),'Salah tanda: kuasa dua sesuatu nombor sentiasa positif']],
+ [`$(${L})^2 = (${L})(${L})$`,`$= ${ex([[1,'x^2'],[p,'x'],[p,'x'],[p*p,'']])}$`,`$= ${ans}$`])},
+()=>{let a,b,c,d;do{a=R(2,5);c=R(2,5);b=nz(-6,6);d=nz(-6,6)}while(a===c||a*b-c*d===0||b-d===a*b-c*d||b-d===a*b+c*d);
+ const ans=ex([[a-c,'x'],[a*b-c*d,'']]);
+ CC=CHK(`${a}(2${sg(b)})−${c}(2${sg(d)})`,a*(2+b)-c*(2+d),cT([[a-c,'x'],[a*b-c*d,'']]));
+ return QW(`Permudahkan $${a}(${lin(1,b)}) - ${c}(${lin(1,d)})$.`,ans,
+ [[ex([[a-c,'x'],[a*b+c*d,'']]),'Tidak mendarab tanda negatif dengan semua sebutan dalam kurungan'],
+  [ex([[a-c,'x'],[b-d,'']]),'Hanya mendarab nombor di luar kurungan dengan sebutan pertama'],
+  [ex([[a+c,'x'],[a*b-c*d,'']]),'Salah tanda semasa menghimpunkan sebutan $x$']],
+ [`Darab nombor di luar kurungan dengan setiap sebutan di dalam kurungan. Tanda negatif turut didarab:`,`$${a}(${lin(1,b)}) - ${c}(${lin(1,d)}) = ${ex([[a,'x'],[a*b,''],[-c,'x'],[-c*d,'']])}$`,`Himpunkan sebutan serupa:`,`$= ${ans}$`])},
+],f:[
+['$(a + b)(c + d) = ac + ad + bc + bd$','Darab setiap sebutan, kemudian himpunkan sebutan serupa'],
+['$(a + b)^2 = a^2 + 2ab + b^2$','$(a - b)^2 = a^2 - 2ab + b^2$'],
+['$a(b + c) = ab + ac$','$-k(b + c) = -kb - kc$'],
+]},
+{id:'fakt',n:'Pemfaktoran',e:'Factorisation',g:[
+()=>{let m,n;do{m=nz(-9,9);n=nz(-9,9)}while(m===n||m+n===0||m===-2||n===-2);
+ const F=(u,v)=>`(${lin(1,u)})(${lin(1,v)})`,poly=ex([[1,'x^2'],[m+n,'x'],[m*n,'']]),C=m*n;
+ const alt=[];for(let p=-Math.abs(C);p<=Math.abs(C);p++){if(p===0||C%p)continue;const q=C/p;if(p+q!==m+n&&p+q!==-(m+n)&&p<=q)alt.push([p,q])}
+ const n2=(n+1===0||n+1===m)?n-1:n+1,w2=alt.length?pick(alt):[m,n2===0||n2===m?n+2:n2];
+ CC=CHK(sub2(cT([[1,'x²'],[m+n,'x'],[C,'']])),(2+m)*(2+n),`(x${sg(m)})(x${sg(n)})`);
+ return QW(`Faktorkan $${poly}$.`,F(m,n),
+ [[F(-m,-n),'Salah tanda: hasil tambah dua nombor itu mesti sama dengan pekali $x$'],
+  [F(w2[0],w2[1]),alt.length?'Memilih dua nombor yang hasil darabnya betul tetapi hasil tambahnya salah':'Dua nombor yang dipilih tidak memberi hasil darab yang betul'],
+  [F(m,-n),'Salah tanda pada salah satu faktor']],
+ [`Cari dua nombor yang hasil darabnya $${C}$ dan hasil tambahnya $${m+n}$.`,`Nombor itu ialah $${m}$ dan $${n}$ kerana $${P(m)} \\times ${P(n)} = ${C}$ dan $${P(m)} + ${P(n)} = ${m+n}$.`,`Maka $${poly} = ${F(m,n)}$`])},
+()=>{let a,b;do{a=R(2,5);b=R(1,9)}while(gcd(a,b)!==1);
+ const ans=`(${a}x + ${b})(${a}x - ${b})`;
+ CC=CHK(`${a*a}×2²−${b*b}`,4*a*a-b*b,`(${a}x+${b})(${a}x−${b})`);
+ return QW(`Faktorkan $${a*a}x^2 - ${b*b}$.`,ans,
+ [[`(${a}x - ${b})^2`,'Keliru dengan kuasa dua sempurna; beza dua kuasa dua ialah $(p + q)(p - q)$'],
+  [`(x + ${b})(x - ${b})`,'Lupa mengambil punca kuasa dua bagi pekali $x^2$'],
+  [`(${a*a}x + ${b})(x - ${b})`,'Tidak mengambil punca kuasa dua bagi setiap sebutan']],
+ [`Tulis sebagai beza dua kuasa dua: $${a*a}x^2 - ${b*b} = (${a}x)^2 - ${b}^2$`,`Guna $p^2 - q^2 = (p + q)(p - q)$ dengan $p = ${a}x$ dan $q = ${b}$:`,`$= ${ans}$`])},
+()=>{let g,p,q;do{g=R(2,6);p=R(1,4);q=nz(-7,7)}while(gcd(p,q)!==1||q===-2*p);
+ const poly=ex([[g*p,'x^2'],[g*q,'x']]),ans=`${g}x(${lin(p,q)})`;
+ CC=CHK(`${g*p}×2²${sg(g*q)}×2`,4*g*p+2*g*q,`${g}x(${cT([[p,'x'],[q,'']])})`);
+ return QW(`Faktorkan selengkapnya $${poly}$.`,ans,
+ [[`x(${lin(g*p,g*q)})`,'Faktor sepunya belum lengkap: masih ada nombor yang boleh dikeluarkan'],
+  [`${g}(${ex([[p,'x^2'],[q,'x']])})`,'Lupa mengeluarkan $x$ sebagai faktor sepunya'],
+  [`${g}x(${lin(p,-q)})`,'Salah tanda semasa membahagi dengan faktor sepunya']],
+ [`Faktor sepunya terbesar bagi $${g*p}x^2$ dan $${Math.abs(g*q)}x$ ialah $${g}x$.`,`Bahagi setiap sebutan dengan $${g}x$: $\\frac{${g*p}x^2}{${g}x} = ${p===1?'x':p+'x'}$ dan $\\frac{${g*q}x}{${g}x} = ${q}$`,`Maka $${poly} = ${ans}$`])},
+],f:[
+['$x^2 + (m + n)x + mn = (x + m)(x + n)$','Hasil darab dua nombor = sebutan malar, hasil tambah = pekali $x$'],
+['$p^2 - q^2 = (p + q)(p - q)$'],
+['$ab + ac = a(b + c)$','Keluarkan faktor sepunya terbesar (nombor dan pemboleh ubah)'],
+]},
+{id:'plin',n:'Persamaan linear',e:'Linear equations',g:[
+()=>{let a,b,c,d,s;do{s=nz(-9,9);a=R(2,9);c=nz(-6,9);b=nz(-12,12);d=(a-c)*s+b}while(c===a||c===-a||d===0);
+ CC=SV(`${cT([[a,'x'],[b,'']])}=${cT([[c,'x'],[d,'']])}`,mn(s));
+ return QW(`Selesaikan persamaan $${lin(a,b)} = ${lin(c,d)}$.`,`x = ${s}`,
+ [[`x = ${fr(d+b,a-c)}`,'Tidak menukar tanda apabila memindahkan nombor ke sebelah lain'],
+  [`x = ${fr(d-b,a+c)}`,'Tidak menukar tanda apabila memindahkan sebutan $x$ ke sebelah lain'],
+  [`x = ${fr(a-c,d-b)}`,'Membahagi secara terbalik (pekali $x$ dibahagi dengan nombor)']],
+ [`Kumpulkan sebutan $x$ di sebelah kiri dan nombor di sebelah kanan. Tukar tanda apabila memindahkan sebutan:`,`$${ex([[a,'x'],[-c,'x']])} = ${ex([[d,''],[-b,'']])}$`,`$${ex([[a-c,'x']])} = ${d-b}$`,a-c===1?`$x = ${s}$`:`$x = \\frac{${d-b}}{${a-c}} = ${s}$`])},
+()=>{let a,b,s;do{a=R(2,6);b=nz(-8,8);s=nz(-9,9)}while(s===b);const c=a*(s-b);
+ CC=SV(`${a}(x${sg(-b)})=${mn(c)}`,mn(s));
+ return QW(`Selesaikan persamaan $${a}(${lin(1,-b)}) = ${c}$.`,`x = ${s}`,
+ [[`x = ${fr(c+b,a)}`,'Hanya mendarab nombor di luar kurungan dengan sebutan pertama'],
+  [`x = ${fr(c-a*b,a)}`,'Salah tanda apabila memindahkan nombor ke sebelah lain'],
+  [`x = ${c+b}`,'Tidak membahagi dengan nombor di luar kurungan']],
+ [`Kembangkan kurungan: $${lin(a,-a*b)} = ${c}$`,`Pindahkan nombor (tukar tanda): $${a}x = ${c} ${a*b<0?'-':'+'} ${Math.abs(a*b)} = ${c+a*b}$`,`Bahagi dengan $${a}$: $x = \\frac{${c+a*b}}{${a}} = ${s}$`])},
+()=>{let a,b,c;do{a=R(2,6);b=nz(-9,9);c=nz(-9,9)}while(c===b);const s=a*(c-b);
+ CC=SV(`x÷${a}${sg(b)}=${mn(c)}`,mn(s));
+ return QW(`Selesaikan persamaan $\\frac{x}{${a}}${pm(b)} = ${c}$.`,`x = ${s}`,
+ [[`x = ${fr(c-b,a)}`,'Membahagi dengan penyebut sedangkan sepatutnya mendarab'],
+  [`x = ${a*c-b}`,'Hanya mendarab sebahagian persamaan dengan penyebut'],
+  [`x = ${a*(c+b)}`,'Tidak menukar tanda apabila memindahkan nombor ke sebelah lain']],
+ [`Pindahkan $${b}$ ke sebelah kanan (tukar tanda): $\\frac{x}{${a}} = ${c} ${b<0?'+':'-'} ${Math.abs(b)} = ${c-b}$`,`Darab kedua-dua belah dengan $${a}$: $x = ${P(c-b)} \\times ${a} = ${s}$`])},
+],f:[
+['Pindah sebutan ke sebelah lain → tukar tandanya','Bahagi kedua-dua belah dengan pekali $x$'],
+['$a(x + b) = ax + ab$','Buka kurungan dahulu, atau bahagi kedua-dua belah dengan $a$'],
+['$\\frac{x}{a} = k \\Rightarrow x = ak$'],
+]},
+{id:'ktl',n:'Ketaksamaan linear',e:'Linear inequalities',g:[
+()=>{let a,b,k;do{a=R(2,6);b=nz(-9,9);k=nz(-6,6)}while(b===a*k);const c=a*k+b,s=pick(['>','<','\\ge','\\le']);
+ CC=[...SV(`${cT([[a,'x'],[b,'']])}=${mn(c)}`,mn(k)),`Nilai sempadan ialah <b>${k}</b>. Uji satu nilai seperti $x = ${k+1}$ dalam ketaksamaan asal untuk menentukan arah tanda.`];
+ return QW(`Selesaikan ketaksamaan $${lin(a,b)} ${s} ${c}$.`,`x ${s} ${k}`,
+ [[`x ${FLIP[s]} ${k}`,'Menterbalikkan arah tanda ketaksamaan walaupun tidak mendarab atau membahagi dengan nombor negatif'],
+  [`x ${s} ${fr(c+b,a)}`,'Tidak menukar tanda apabila memindahkan nombor ke sebelah lain'],
+  [`x ${s} ${c-b}`,'Lupa membahagi dengan pekali $x$']],
+ [`Pindahkan $${b}$ ke sebelah kanan (tukar tanda): $${a}x ${s} ${c} ${b<0?'+':'-'} ${Math.abs(b)}$`,`$${a}x ${s} ${c-b}$`,`Bahagi dengan $${a}$ (nombor positif, arah tanda kekal): $x ${s} ${k}$`])},
+()=>{let a,b,k;do{a=R(2,6);b=nz(-9,9);k=nz(-6,6)}while(false);const c=b-a*k,s=pick(['>','<','\\ge','\\le']);
+ CC=[...SV(`${cT([[b,''],[-a,'x']])}=${mn(c)}`,mn(k)),`Nilai sempadan ialah <b>${k}</b>. Uji satu nilai seperti $x = ${k+1}$ dalam ketaksamaan asal untuk menentukan arah tanda.`];
+ return QW(`Selesaikan ketaksamaan $${ex([[b,''],[-a,'x']])} ${s} ${c}$.`,`x ${FLIP[s]} ${k}`,
+ [[`x ${s} ${k}`,'Tidak menterbalikkan arah tanda ketaksamaan apabila membahagi dengan nombor negatif'],
+  [`x ${FLIP[s]} ${-k}`,'Salah tanda semasa membahagi dengan nombor negatif'],
+  [`x ${s} ${-k}`,'Salah tanda dan tidak menterbalikkan arah tanda ketaksamaan']],
+ [`Pindahkan $${b}$ ke sebelah kanan (tukar tanda): $${-a}x ${s} ${c} ${b<0?'+':'-'} ${Math.abs(b)}$`,`$${-a}x ${s} ${c-b}$`,`Bahagi dengan $${-a}$. Oleh sebab kita membahagi dengan nombor negatif, <b>terbalikkan</b> arah tanda:`,`$x ${FLIP[s]} \\frac{${c-b}}{${-a}}$`,`$x ${FLIP[s]} ${k}$`])},
+],f:[
+['Pindah sebutan ke sebelah lain → tukar tandanya','Darab atau bahagi dengan nombor positif → arah tanda kekal'],
+['Darab atau bahagi dengan nombor <b>negatif</b> → terbalikkan arah tanda ketaksamaan','Contoh: $-2x > 6 \\Rightarrow x < -3$'],
+]},
+{id:'ind',n:'Hukum indeks',e:'Laws of indices',g:[
+()=>{let m,n,p,e;do{m=R(2,9);n=R(2,9);p=R(2,9);e=m+n-p}while(e<2||m*n-p===e||m-n+p===e||m*n-p===m+n+p);
+ CC=CHK(`2^${m}×2^${n}÷2^${p}`,2**e,`x^${e}`);
+ return QW(`Permudahkan $x^{${m}} \\times x^{${n}} \\div x^{${p}}$.`,`x^{${e}}`,
+ [[`x^{${m*n-p}}`,'Mendarab indeks apabila mendarab (sepatutnya tambah indeks)'],
+  [`x^{${m+n+p}}`,'Menambah indeks apabila membahagi (sepatutnya tolak indeks)'],
+  [`x^{${m-n+p}}`,'Tertukar operasi: menolak indeks apabila mendarab dan menambah apabila membahagi']],
+ [`Apabila mendarab, tambah indeks. Apabila membahagi, tolak indeks.`,`$x^{${m}} \\times x^{${n}} \\div x^{${p}} = x^{${m} + ${n} - ${p}}$`,`$= x^{${e}}$`])},
+()=>{let m,n,k;do{m=R(2,5);n=R(1,4);k=R(2,4)}while(m*k===m+k||n*k===n+k);
+ const ans=`${pw('a',m*k)}${pw('b',n*k)}`;CC=null;
+ return QW(`Permudahkan $(${pw('a',m)}${pw('b',n)})^{${k}}$.`,ans,
+ [[`${pw('a',m+k)}${pw('b',n+k)}`,'Menambah indeks (sepatutnya darab indeks apabila kuasa dikuasakan)'],
+  [`${pw('a',m*k)}${pw('b',n)}`,'Hanya mengenakan kuasa di luar kurungan kepada sebutan pertama'],
+  [`${pw('a',m+k)}${pw('b',n)}`,'Menambah indeks dan hanya mengenakan kuasa kepada sebutan pertama']],
+ [`Darab setiap indeks di dalam kurungan dengan $${k}$:`,`$(${pw('a',m)}${pw('b',n)})^{${k}} = a^{${m} \\times ${k}}b^{${n} \\times ${k}}$`,`$= ${ans}$`])},
+()=>{let p,k;do{p=pick([2,3,4,5,10]);k=pick([2,3])}while(p**k>125||p*k===p**k);const v=p**k;
+ CC=[`Taip ${ci(`${p}^(−${k})`)} ${kb('=')}`,`Paparan: <b>$\\frac{1}{${v}}$</b>`];
+ return QW(`Cari nilai $${p}^{-${k}}$.`,`\\frac{1}{${v}}`,
+ [[`-${v}`,'Menganggap indeks negatif menghasilkan nombor negatif'],
+  [`\\frac{1}{${p*k}}`,'Mendarab asas dengan indeks (bukan mengira kuasa)'],
+  [`-${p*k}`,'Mendarab asas dengan indeks dan menganggap jawapannya negatif']],
+ [`Indeks negatif bermaksud salingan: $a^{-n} = \\frac{1}{a^n}$`,`$${p}^{-${k}} = \\frac{1}{${p}^{${k}}} = \\frac{1}{${v}}$`])},
+],f:[
+['$a^m \\times a^n = a^{m+n}$','$a^m \\div a^n = a^{m-n}$'],
+['$(a^m)^n = a^{mn}$','$(ab)^n = a^n b^n$'],
+['$a^{-n} = \\frac{1}{a^n}$','$a^0 = 1$'],
+]},
+{id:'pec',n:'Pecahan algebra',e:'Algebraic fractions',g:[
+()=>{let a,b;do{a=R(2,7);b=R(2,7)}while(a===b||gcd(a,b)!==1);
+ const ans=`\\frac{${a+b}x}{${a*b}}`;
+ CC=CHK(`2÷${a}+2÷${b}`,`$${fr(2*(a+b),a*b)}$`,`${a+b}x÷${a*b}`);
+ return QW(`Permudahkan $\\frac{x}{${a}} + \\frac{x}{${b}}$.`,ans,
+ [[`\\frac{2x}{${a+b}}`,'Menambah pengangka dengan pengangka dan penyebut dengan penyebut'],
+  [`\\frac{x}{${a*b}}`,'Tidak mendarab pengangka apabila menyamakan penyebut'],
+  [`\\frac{2x}{${a*b}}`,'Tidak mendarab pengangka dengan nombor yang betul apabila menyamakan penyebut']],
+ [`Samakan penyebut. Penyebut sepunya ialah $${a*b}$.`,`$\\frac{x}{${a}} + \\frac{x}{${b}} = \\frac{${b}x}{${a*b}} + \\frac{${a}x}{${a*b}}$`,`$= ${ans}$`])},
+()=>{const p=R(2,9);
+ CC=CHK(`(2²−${p*p})÷(2+${p})`,2-p,`x−${p}`);
+ return QW(`Permudahkan $\\frac{x^2 - ${p*p}}{x + ${p}}$.`,`x - ${p}`,
+ [[`x + ${p}`,'Salah memilih faktor yang dibatalkan'],
+  [`x^2 - ${p}`,'Membatalkan nombor, bukan faktor (hanya faktor boleh dibatalkan)'],
+  [`x - ${p*p}`,'Membatalkan sebutan $x$ walaupun ia bukan faktor']],
+ [`Faktorkan pengangka (beza dua kuasa dua): $x^2 - ${p*p} = (x + ${p})(x - ${p})$`,`Batalkan faktor sepunya $x + ${p}$:`,`$\\frac{(x + ${p})(x - ${p})}{x + ${p}} = x - ${p}$`])},
+()=>{let p,q,r;do{p=R(1,5);q=R(1,5);r=R(1,6)}while(p===q);
+ const N=lin(p+q,p*r),ans=`\\frac{${N}}{x(x + ${r})}`;
+ CC=CHK(`${p}÷2+${q}÷(2+${r})`,`$${fr(p*(2+r)+2*q,2*(2+r))}$`,`(${cT([[p+q,'x'],[p*r,'']])})÷(x(x+${r}))`);
+ return QW(`Ungkapkan $\\frac{${p}}{x} + \\frac{${q}}{x + ${r}}$ sebagai satu pecahan tunggal.`,ans,
+ [[`\\frac{${p+q}}{2x + ${r}}`,'Menambah pengangka dengan pengangka dan penyebut dengan penyebut'],
+  [`\\frac{${p+q}}{x(x + ${r})}`,'Tidak mendarab pengangka apabila menyamakan penyebut'],
+  [`\\frac{${lin(p+q,q*r)}}{x(x + ${r})}`,'Mendarab pengangka dengan penyebut yang salah']],
+ [`Penyebut sepunya ialah $x(x + ${r})$.`,`$\\frac{${p}}{x} + \\frac{${q}}{x + ${r}} = \\frac{${p}(x + ${r})}{x(x + ${r})} + \\frac{${q===1?'':q}x}{x(x + ${r})}$`,`$= \\frac{${lin(p,p*r)} + ${q===1?'':q}x}{x(x + ${r})}$`,`$= ${ans}$`])},
+],f:[
+['$\\frac{p}{a} + \\frac{q}{b} = \\frac{pb + qa}{ab}$','Samakan penyebut dahulu'],
+['Hanya <b>faktor</b> boleh dibatalkan, bukan sebutan','$p^2 - q^2 = (p + q)(p - q)$'],
+['$\\frac{a}{b} + \\frac{c}{d} = \\frac{ad + bc}{bd}$'],
+]},
+{id:'rum',n:'Penggantian dan rumus',e:'Substitution and formulae',g:[
+()=>{let a,b,c,k,V;do{a=R(2,4);b=nz(-5,5);c=nz(-9,9);k=R(2,4);V=a*k*k-b*k+c}while(false);
+ CC=CK(cT([[a,'x²'],[b,'x'],[c,'']]),`−${k}`,mn(V));
+ return QW(`Cari nilai $${ex([[a,'x^2'],[b,'x'],[c,'']])}$ apabila $x = -${k}$.`,String(V),
+ [[String(-a*k*k-b*k+c),`Menganggap kuasa dua nombor negatif adalah negatif, contohnya $(-${k})^2 = -${k*k}$`],
+  [String(a*k*k+b*k+c),'Salah tanda apabila mendarab dengan nombor negatif'],
+  [String(a*a*k*k-b*k+c),'Mengkuasaduakan pekali sekali (sepatutnya hanya $x$ dikuasaduakan)']],
+ [`Gantikan $x = -${k}$. Letakkan nombor negatif dalam kurungan:`,`$${a}(-${k})^2 ${b<0?'-':'+'} ${Math.abs(b)}(-${k})${pm(c)}$`,`$= ${a}(${k*k}) ${-b*k<0?'-':'+'} ${Math.abs(b*k)}${pm(c)}$`,`$= ${V}$`])},
+()=>{let a,b,c;do{a=R(2,5);c=R(2,5);b=R(1,9)}while(a===c||gcd(a,b)!==1);
+ CC=null;
+ return QW(`Diberi $y = \\frac{${a}x - ${b}}{${c}}$. Ungkapkan $x$ dalam sebutan $y$.`,`x = \\frac{${c}y + ${b}}{${a}}`,
+ [[`x = \\frac{${c}y - ${b}}{${a}}`,'Tidak menukar tanda apabila memindahkan nombor ke sebelah lain'],
+  [`x = \\frac{y + ${b}}{${a*c}}`,'Membahagi dengan penyebut sedangkan sepatutnya mendarab'],
+  [`x = \\frac{${c}y}{${a}} + ${b}`,'Salah urutan: memindahkan nombor selepas membahagi dengan pekali $x$']],
+ [`Darab kedua-dua belah dengan $${c}$: $${c}y = ${a}x - ${b}$`,`Pindahkan $-${b}$ ke sebelah kiri (tukar tanda): $${c}y + ${b} = ${a}x$`,`Bahagi dengan $${a}$: $x = \\frac{${c}y + ${b}}{${a}}$`])},
+],f:[
+['Gantikan nilai dalam kurungan: $(-k)^2 = k^2$ (positif)','Negatif × negatif = positif'],
+['Buat operasi yang sama pada kedua-dua belah persamaan','Buang penyebut dahulu, pindahkan sebutan, kemudian bahagi dengan pekali $x$'],
+]},
+];
+const DIAGCH={1:[0,2],2:[0,1],3:[2,0],4:[0,1],5:[0,2]};
 /*GEN-END*/
 
 const CH={
@@ -2139,6 +2339,7 @@ harimau:['Harimau',`<circle cx="23" cy="27" r="11.5" fill="#f08a24"/><circle cx=
 tupai:['Tupai',`<path d="M64 92 Q100 74 90 40 Q82 14 62 22 Q80 32 76 52 Q72 72 56 82Z" fill="#a8622e"/><path d="M70 30 Q84 40 80 58" stroke="#c98444" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="30" rx="7" ry="10" fill="#b8733a"/><ellipse cx="62" cy="30" rx="7" ry="10" fill="#b8733a"/><ellipse cx="30" cy="31" rx="3" ry="5" fill="#f0c59a"/><ellipse cx="62" cy="31" rx="3" ry="5" fill="#f0c59a"/><circle cx="46" cy="57" r="29" fill="#c98444"/><ellipse cx="46" cy="69" rx="15" ry="11" fill="#f2d6ad"/><circle cx="36" cy="52" r="5" fill="#2a1d10"/><circle cx="56" cy="52" r="5" fill="#2a1d10"/><circle cx="37.7" cy="50" r="1.7" fill="#fff"/><circle cx="57.7" cy="50" r="1.7" fill="#fff"/><ellipse cx="46" cy="62" rx="4" ry="3" fill="#3a2414"/><rect x="43.5" y="69" width="5" height="5" rx="1" fill="#fff" stroke="#d0b48c"/><path d="M46 65 v4 M46 69 Q42 72 39 70 M46 69 Q50 72 53 70" stroke="#3a2414" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="27" cy="63" r="4.5" fill="#ff8fa3" opacity=".45"/><circle cx="65" cy="63" r="4.5" fill="#ff8fa3" opacity=".45"/>`],
 penguin:['Penguin',`<ellipse cx="50" cy="56" rx="38" ry="40" fill="#24303f"/><path d="M50 34 C30 16 12 40 23 63 C30 82 70 82 77 63 C88 40 70 16 50 34Z" fill="#fff"/><circle cx="38" cy="51" r="5.5" fill="#24303f"/><circle cx="62" cy="51" r="5.5" fill="#24303f"/><circle cx="39.8" cy="49" r="1.9" fill="#fff"/><circle cx="63.8" cy="49" r="1.9" fill="#fff"/><path d="M42 60 L58 60 L50 70Z" fill="#f2a33a"/><circle cx="29" cy="64" r="5" fill="#ff8fa3" opacity=".5"/><circle cx="71" cy="64" r="5" fill="#ff8fa3" opacity=".5"/>`]
 };
+for(const t of ASAS)FORM['A-'+t.id]=t.f;
 const avSVG=(id,sz)=>`<svg class="av" viewBox="0 0 100 100" width="${sz}" height="${sz}" aria-hidden="true">${(AV[id]||AV.robo)[1]}</svg>`;
 const THEMES=[['biru','Biru','#2140c9'],['ungu','Ungu','#6d3fd1'],['toska','Hijau Toska','#0f8c7a'],['oren','Oren','#d9611c'],['jambu','Merah Jambu','#cf2f73'],['kelabu','Kelabu Gelap','#2b3446']];
 let PR=Object.assign({name:'',av:'robo',th:'biru',voice:true,vg:'girl',lang:'ms'},store.get('prof',{}));
@@ -2152,6 +2353,7 @@ const EN=()=>PR.lang==='en';const avName=k=>EN()?AVEN[k]:AV[k][0];
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const I18PR=I18P.map(([a,b])=>[new RegExp('(^|[^A-Za-zÀ-ÿ])'+reEsc(a)+'(?=$|[^A-Za-zÀ-ÿ])','g'),b]);
 Object.assign(I18N,{"Pasang di telefon": "Install on your phone", "Apps ini sudah dipasang di peranti ini.": "This app is already installed on this device.", "Pasang apps": "Install app", "Letak ikon Add Math Master di skrin utama supaya mudah dibuka.": "Put the Add Math Master icon on your home screen so it is easy to open.", "Pasang Add Math Master": "Install Add Math Master", "Buka laman ini dalam": "Open this page in", "Tekan butang": "Tap the", "Kongsi": "Share", "(petak dengan anak panah ke atas).": "button (the square with an up arrow).", "Pilih": "Choose", "Tambah ke Skrin Utama": "Add to Home Screen", ", kemudian tekan": ", then tap", "Tambah": "Add", "Tekan menu": "Tap the menu", "di penjuru kanan atas.": "in the top right corner.", "Pasang apl": "Install app", "atau": "or", "Tambah ke skrin utama": "Add to home screen", "Pasang": "Install", "(Install app) atau": "or", "(Add to Home screen).": ".", "(Install) untuk sahkan.": "to confirm.", "Jika pilihan itu tiada, muat semula halaman dan tunggu beberapa saat, kemudian cuba lagi.": "If that option is missing, reload the page, wait a few seconds, then try again.", "Faham": "Got it"});
 Object.assign(I18N,{"Papan kekunci: tekan Enter dalam kotak jawapan untuk ke soalan seterusnya.": "Keyboard: press Enter in the answer box to go to the next question.", "Papan kekunci: tekan A, B, C atau D untuk pilih jawapan, dan anak panah ← → untuk tukar soalan.": "Keyboard: press A, B, C or D to choose an answer, and the ← → arrows to change question."});
+Object.assign(I18N,{"Kembangkan": "Expand", "Darab setiap sebutan dalam kurungan pertama dengan setiap sebutan dalam kurungan kedua:": "Multiply each term in the first bracket by each term in the second bracket:", "Himpunkan sebutan serupa:": "Collect like terms:", "Salah tanda semasa mendarab dua nombor (negatif × negatif = positif)": "Sign error when multiplying two numbers (negative × negative = positive)", "Salah tanda semasa menghimpunkan sebutan tengah": "Sign error when collecting the middle terms", "Hanya mendarab sebutan pertama dengan sebutan pertama dan sebutan akhir dengan sebutan akhir (sebutan tengah tertinggal)": "Multiplied only first × first and last × last (the middle terms were left out)", "Lupa menggandakan sebutan tengah:": "Forgot to double the middle term:", "Menganggap": "Assumed", "(sebutan tengah": "(the middle term", "tertinggal)": "was left out)", "Salah tanda: kuasa dua sesuatu nombor sentiasa positif": "Sign error: the square of a number is always positive", "Permudahkan": "Simplify", "Darab nombor di luar kurungan dengan setiap sebutan di dalam kurungan. Tanda negatif turut didarab:": "Multiply the number outside the bracket by every term inside the bracket. The negative sign is multiplied too:", "Salah tanda semasa menghimpunkan sebutan": "Sign error when collecting the terms in", "Hanya mendarab nombor di luar kurungan dengan sebutan pertama": "Multiplied the number outside the bracket by the first term only", "Tidak mendarab tanda negatif dengan semua sebutan dalam kurungan": "Did not multiply the negative sign into every term in the bracket", "Darab setiap sebutan, kemudian himpunkan sebutan serupa": "Multiply every term, then collect like terms", "Faktorkan": "Factorise", "Cari dua nombor yang hasil darabnya": "Find two numbers whose product is", "dan hasil tambahnya": "and whose sum is", "Nombor itu ialah": "The numbers are", "kerana": "because", "Maka": "So", "Salah tanda pada salah satu faktor": "Sign error in one of the factors", "Dua nombor yang dipilih tidak memberi hasil darab yang betul": "The two numbers chosen do not give the correct product", "Salah tanda: hasil tambah dua nombor itu mesti sama dengan pekali": "Sign error: the sum of the two numbers must equal the coefficient of", "Memilih dua nombor yang hasil darabnya betul tetapi hasil tambahnya salah": "Chose two numbers with the right product but the wrong sum", "Tulis sebagai beza dua kuasa dua:": "Write as a difference of two squares:", "Guna": "Use", "dengan": "with", "dan": "and", "Tidak mengambil punca kuasa dua bagi setiap sebutan": "Did not take the square root of each term", "Keliru dengan kuasa dua sempurna; beza dua kuasa dua ialah": "Confused with a perfect square; the difference of two squares is", "Lupa mengambil punca kuasa dua bagi pekali": "Forgot to take the square root of the coefficient of", "Faktorkan selengkapnya": "Factorise completely", "Faktor sepunya terbesar bagi": "The highest common factor of", "Bahagi setiap sebutan dengan": "Divide each term by", "Lupa mengeluarkan": "Forgot to take out", "sebagai faktor sepunya": "as a common factor", "Salah tanda semasa membahagi dengan faktor sepunya": "Sign error when dividing by the common factor", "Faktor sepunya belum lengkap: masih ada nombor yang boleh dikeluarkan": "The common factor is incomplete: a number can still be taken out", "Hasil darab dua nombor = sebutan malar, hasil tambah = pekali": "Product of the two numbers = constant term, sum = coefficient of", "Keluarkan faktor sepunya terbesar (nombor dan pemboleh ubah)": "Take out the highest common factor (number and variable)", "Kumpulkan sebutan": "Collect the terms in", "di sebelah kiri dan nombor di sebelah kanan. Tukar tanda apabila memindahkan sebutan:": "on the left and the numbers on the right. Change the sign when moving a term:", "Tidak menukar tanda apabila memindahkan nombor ke sebelah lain": "Did not change the sign when moving a number to the other side", "Membahagi secara terbalik (pekali": "Divided the wrong way round (the coefficient of", "dibahagi dengan nombor)": "divided by the number)", "Tidak menukar tanda apabila memindahkan sebutan": "Did not change the sign when moving the term in", "ke sebelah lain": "to the other side", "Kembangkan kurungan:": "Expand the bracket:", "Pindahkan nombor (tukar tanda):": "Move the number (change its sign):", "Salah tanda apabila memindahkan nombor ke sebelah lain": "Sign error when moving a number to the other side", "Tidak membahagi dengan nombor di luar kurungan": "Did not divide by the number outside the bracket", "Bahagi dengan": "Divide by", "Pindahkan": "Move", "ke sebelah kanan (tukar tanda):": "to the right side (change its sign):", "ke sebelah kiri (tukar tanda):": "to the left side (change its sign):", "Darab kedua-dua belah dengan": "Multiply both sides by", "Hanya mendarab sebahagian persamaan dengan penyebut": "Multiplied only part of the equation by the denominator", "Membahagi dengan penyebut sedangkan sepatutnya mendarab": "Divided by the denominator instead of multiplying", "Pindah sebutan ke sebelah lain → tukar tandanya": "Move a term to the other side → change its sign", "Bahagi kedua-dua belah dengan pekali": "Divide both sides by the coefficient of", "Buka kurungan dahulu, atau bahagi kedua-dua belah dengan": "Expand the bracket first, or divide both sides by", "Selesaikan persamaan": "Solve the equation", "Selesaikan ketaksamaan": "Solve the inequality", "(nombor positif, arah tanda kekal):": "(a positive number, the sign stays the same way):", "Nilai sempadan ialah": "The boundary value is", ". Uji satu nilai seperti": ". Test a value such as", "dalam ketaksamaan asal untuk menentukan arah tanda.": "in the original inequality to decide the direction of the sign.", "Lupa membahagi dengan pekali": "Forgot to divide by the coefficient of", "Menterbalikkan arah tanda ketaksamaan walaupun tidak mendarab atau membahagi dengan nombor negatif": "Reversed the inequality sign although there was no multiplying or dividing by a negative number", ". Oleh sebab kita membahagi dengan nombor negatif,": ". Because we divide by a negative number,", "terbalikkan": "reverse", "arah tanda:": "the inequality sign:", "Salah tanda semasa membahagi dengan nombor negatif": "Sign error when dividing by a negative number", "Tidak menterbalikkan arah tanda ketaksamaan apabila membahagi dengan nombor negatif": "Did not reverse the inequality sign when dividing by a negative number", "Salah tanda dan tidak menterbalikkan arah tanda ketaksamaan": "Sign error, and did not reverse the inequality sign", "Darab atau bahagi dengan nombor positif → arah tanda kekal": "Multiply or divide by a positive number → the sign stays the same way", "Darab atau bahagi dengan nombor": "Multiply or divide by a", "negatif": "negative", "→ terbalikkan arah tanda ketaksamaan": "number → reverse the inequality sign", "Contoh:": "Example:", "Apabila mendarab, tambah indeks. Apabila membahagi, tolak indeks.": "When multiplying, add the indices. When dividing, subtract the indices.", "Menambah indeks apabila membahagi (sepatutnya tolak indeks)": "Added the indices when dividing (they should be subtracted)", "Tertukar operasi: menolak indeks apabila mendarab dan menambah apabila membahagi": "Mixed up the operations: subtracted indices when multiplying and added them when dividing", "Mendarab indeks apabila mendarab (sepatutnya tambah indeks)": "Multiplied the indices when multiplying (they should be added)", "Darab setiap indeks di dalam kurungan dengan": "Multiply every index inside the bracket by", "Menambah indeks dan hanya mengenakan kuasa kepada sebutan pertama": "Added the indices and applied the power to the first term only", "Menambah indeks (sepatutnya darab indeks apabila kuasa dikuasakan)": "Added the indices (they should be multiplied when a power is raised to a power)", "Hanya mengenakan kuasa di luar kurungan kepada sebutan pertama": "Applied the power outside the bracket to the first term only", "Cari nilai": "Find the value of", "Indeks negatif bermaksud salingan:": "A negative index means the reciprocal:", "Mendarab asas dengan indeks dan menganggap jawapannya negatif": "Multiplied the base by the index and assumed the answer is negative", "Mendarab asas dengan indeks (bukan mengira kuasa)": "Multiplied the base by the index (instead of working out the power)", "Menganggap indeks negatif menghasilkan nombor negatif": "Assumed a negative index gives a negative number", "Samakan penyebut. Penyebut sepunya ialah": "Make the denominators the same. The common denominator is", "ialah jawapan betul:": "is the correct answer:", "Tidak mendarab pengangka apabila menyamakan penyebut": "Did not multiply the numerator when making the denominators the same", "Menambah pengangka dengan pengangka dan penyebut dengan penyebut": "Added numerator to numerator and denominator to denominator", "Tidak mendarab pengangka dengan nombor yang betul apabila menyamakan penyebut": "Multiplied the numerator by the wrong number when making the denominators the same", "Faktorkan pengangka (beza dua kuasa dua):": "Factorise the numerator (difference of two squares):", "Batalkan faktor sepunya": "Cancel the common factor", "Membatalkan nombor, bukan faktor (hanya faktor boleh dibatalkan)": "Cancelled numbers, not factors (only factors can be cancelled)", "Membatalkan sebutan": "Cancelled the term", "walaupun ia bukan faktor": "although it is not a factor", "Salah memilih faktor yang dibatalkan": "Cancelled the wrong factor", "Ungkapkan": "Express", "sebagai satu pecahan tunggal.": "as a single fraction.", "Penyebut sepunya ialah": "The common denominator is", "Mendarab pengangka dengan penyebut yang salah": "Multiplied a numerator by the wrong denominator", "Samakan penyebut dahulu": "Make the denominators the same first", "Hanya": "Only", "faktor": "factors", "boleh dibatalkan, bukan sebutan": "can be cancelled, not terms", "apabila": "when", "Gantikan": "Substitute", ". Letakkan nombor negatif dalam kurungan:": ". Put the negative number in brackets:", ", masukkan x = −{n}, tekan": ", enter x = −{n}, press", "Mengkuasaduakan pekali sekali (sepatutnya hanya": "Squared the coefficient as well (only", "dikuasaduakan)": "should be squared)", "Menganggap kuasa dua nombor negatif adalah negatif, contohnya": "Assumed the square of a negative number is negative, for example", "Salah tanda apabila mendarab dengan nombor negatif": "Sign error when multiplying by a negative number", "Diberi": "Given", "dalam sebutan": "in terms of", "Salah urutan: memindahkan nombor selepas membahagi dengan pekali": "Wrong order: moved the number after dividing by the coefficient of", "Gantikan nilai dalam kurungan:": "Put the value in brackets:", "(positif)": "(positive)", "Negatif × negatif = positif": "Negative × negative = positive", "Buang penyebut dahulu, pindahkan sebutan, kemudian bahagi dengan pekali": "Remove the denominator first, move the terms, then divide by the coefficient of", "Buat operasi yang sama pada kedua-dua belah persamaan": "Do the same operation on both sides of the equation", "Kembangan": "Expansion", "Pemfaktoran": "Factorisation", "Persamaan linear": "Linear equations", "Ketaksamaan linear": "Linear inequalities", "Hukum indeks": "Laws of indices", "Pecahan algebra": "Algebraic fractions", "Penggantian dan rumus": "Substitution and formulae", "Asas · Kembangan": "Basics · Expansion", "Asas · Pemfaktoran": "Basics · Factorisation", "Asas · Persamaan linear": "Basics · Linear equations", "Asas · Ketaksamaan linear": "Basics · Linear inequalities", "Asas · Hukum indeks": "Basics · Laws of indices", "Asas · Pecahan algebra": "Basics · Algebraic fractions", "Asas · Penggantian dan rumus": "Basics · Substitution and formulae", "Asas · Kembangan · Objektif": "Basics · Expansion · Objective", "Asas · Pemfaktoran · Objektif": "Basics · Factorisation · Objective", "Asas · Persamaan linear · Objektif": "Basics · Linear equations · Objective", "Asas · Ketaksamaan linear · Objektif": "Basics · Linear inequalities · Objective", "Asas · Hukum indeks · Objektif": "Basics · Laws of indices · Objective", "Asas · Pecahan algebra · Objektif": "Basics · Algebraic fractions · Objective", "Asas · Penggantian dan rumus · Objektif": "Basics · Substitution and formulae · Objective", "Ujian Diagnostik": "Diagnostic Test", "{n} soalan": "{n} questions", "Terakhir: {n}/{n}": "Last: {n}/{n}", "Cari topik yang lemah, termasuk asas algebra Tingkatan {n} hingga {n}. Laporan disediakan untuk ibu bapa.": "Find weak topics, including Form {n} to {n} algebra basics. Includes a report for parents.", "Ujian ini mengandungi": "This test has", "{n} soalan objektif": "{n} objective questions", "{n} soalan asas algebra": "{n} algebra basics questions", "Tingkatan {n} hingga {n}: kembangan, pemfaktoran, persamaan linear, ketaksamaan linear, hukum indeks, pecahan algebra serta penggantian dan rumus.": "from Form {n} to {n}: expansion, factorisation, linear equations, linear inequalities, laws of indices, algebraic fractions, and substitution and formulae.", "{n} soalan Tingkatan {n}": "{n} Form {n} questions", ", iaitu {n} soalan bagi setiap Bab {n} hingga {n}.": ", that is {n} questions from each of Chapters {n} to {n}.", "Tiada had masa. Jawab sendiri tanpa bantuan supaya laporan menunjukkan kedudukan sebenar. Jika tidak tahu, biarkan kosong.": "There is no time limit. Answer without help so the report shows where things really stand. If you don't know an answer, leave it blank.", "Selepas hantar, laporan menunjukkan topik yang kuat dan lemah, kesilapan yang dikesan, dan butang untuk berlatih setiap topik yang lemah.": "After you submit, the report shows strong and weak topics, the mistakes found, and a button to practise each weak topic.", "Mula Ujian Diagnostik": "Start Diagnostic Test", "Laporan terdahulu": "Earlier reports", "{n} / {n} betul": "{n} / {n} correct", "Laporan Diagnostik": "Diagnostic Report", "Ujian sebelum ini: {n} / {n}": "Previous test: {n} / {n}", "{n} soalan tidak dijawab dan dikira salah.": "{n} questions were not answered and count as wrong.", "Mulakan latihan dengan:": "Start practising with:", "Tahniah! Semua topik dalam ujian ini dikuasai. Teruskan latihan bab demi bab.": "Well done! Every topic in this test is mastered. Keep practising chapter by chapter.", "Asas algebra (Tingkatan {n} hingga {n})": "Algebra basics (Form {n} to {n})", "Tingkatan {n}": "Form {n}", "Kuat": "Strong", "Lemah": "Weak", "Perlu latihan": "Needs practice", "Latih": "Practise", "Sebelum ini {n}/{n}": "Before: {n}/{n}", "Kesilapan yang dikesan": "Mistakes found", "Petua untuk ibu bapa: pilih satu atau dua topik lemah sehari dan berlatih {n} hingga {n} minit. Ulang ujian diagnostik selepas satu atau dua minggu untuk melihat kemajuan.": "Tip for parents: pick one or two weak topics a day and practise for {n} to {n} minutes. Repeat the diagnostic test after one or two weeks to see progress.", "Semak jawapan dan jalan kerja": "Check answers and working", "Ulang ujian diagnostik": "Repeat diagnostic test", "Laporan diagnostik": "Diagnostic report"});
 function TF(seg){if(!/[A-Za-z]{2}/.test(seg))return seg;const m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);const core=m[2];const nums=[];
  const norm=core.replace(/-?\d+(\.\d+)?/g,x=>{nums.push(x);return '{n}'}).replace(/[\s\u00a0]+/g,' ');let out=I18N[norm];
  if(out!=null){let i=0;out=out.replace(/\{n\}/g,()=>nums[i++]??'')}else{out=core;for(const [r,b] of I18PR)out=out.replace(r,(_,p)=>p+b)}return m[1]+out+m[3]}
@@ -2213,7 +2415,7 @@ function view(){
    <text x="232" y="128" font-family="Lexend" font-size="15" fill="var(--pen)">y = f(x)</text>
   </svg></section>
   <div class="big"><button class="card ch" style="--c:#2f5be0" data-go="notes"><div class="ic">Aa</div><div class="n">18 bab</div><div class="t">Nota Ringkas</div><div class="s">Rumus penting &amp; contoh bagi setiap bab Tingkatan 4 dan 5.</div></button>
-  <button class="card ch" style="--c:#d93f6a" data-go="setup"><div class="ic">?!</div><div class="n">Soalan rawak</div><div class="t">Ujian Latihan</div><div class="s">Kategori Tingkatan 4, Tingkatan 5 &amp; gaya SPM KSSM. Jawapan tersembunyi sehingga anda hantar.</div></button></div>`;
+  <button class="card ch" style="--c:#d93f6a" data-go="setup"><div class="ic">?!</div><div class="n">Soalan rawak</div><div class="t">Ujian Latihan</div><div class="s">Kategori Tingkatan 4, Tingkatan 5 &amp; gaya SPM KSSM. Jawapan tersembunyi sehingga anda hantar.</div></button>${diagCard()}</div>`;
  }
  else if(v==='notes'){
   h=top('home')+`<h2>Nota Ringkas</h2><div class="tabs">${[4,5].map(f=>`<button class="tab ${S.ft===f?'on':''}" data-ft="${f}">Tingkatan ${f}${f===5?'<span class="soon">· akan datang</span>':''}</button>`).join('')}</div>
@@ -2226,6 +2428,30 @@ function view(){
   <div class="chips2" id="chips" data-nt></div><article class="note note2" id="nb" data-nt></article></div>
   <div class="row" style="margin-top:16px"><button class="btn" style="background:${col(S.ft,S.ch)};border-color:${col(S.ft,S.ch)}" data-quizch="${S.ch}">Uji bab ini</button><span class="sp" style="flex:1"></span>
   <button class="btn o" data-nav="-1" ${S.ch<=1?'disabled':''}>‹ Bab sebelum</button><button class="btn o" data-nav="1" ${S.ch>=n?'disabled':''}>Bab seterus ›</button></div>`;
+ }
+ else if(v==='diag'){const H=store.get('diag',[]);
+  h=top('home')+`<h2>Ujian Diagnostik</h2><div class="paper"><p style="margin-top:0">Ujian ini mengandungi <b>24 soalan objektif</b>:</p>
+  <ul><li><b>14 soalan asas algebra</b> Tingkatan 1 hingga 3: kembangan, pemfaktoran, persamaan linear, ketaksamaan linear, hukum indeks, pecahan algebra serta penggantian dan rumus.</li><li><b>10 soalan Tingkatan 4</b>, iaitu 2 soalan bagi setiap Bab 1 hingga 5.</li></ul>
+  <p>Tiada had masa. Jawab sendiri tanpa bantuan supaya laporan menunjukkan kedudukan sebenar. Jika tidak tahu, biarkan kosong.</p>
+  <p class="muted" style="margin:0">Selepas hantar, laporan menunjukkan topik yang kuat dan lemah, kesilapan yang dikesan, dan butang untuk berlatih setiap topik yang lemah.</p>
+  <div style="margin-top:16px"><button class="btn" data-diag>Mula Ujian Diagnostik</button></div></div>
+  ${H.length?`<h3>Laporan terdahulu</h3><div class="hist">${H.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<button class="card" data-rep="${i}"><div class="t" style="font-size:16px" data-nt>${fmtD(r.date)}</div><div class="s">${r.c} / ${r.n} betul</div></button>`).join('')}</div>`:''}`;
+ }
+ else if(v==='diagrep'){const H=store.get('diag',[]);const ri=S.repIdx!=null&&H[S.repIdx]?S.repIdx:H.length-1;const r=H[ri];
+  if(!r){S.view='diag';return view()}
+  const pr=ri>0?H[ri-1]:null,TP=diagTopics(),st=t=>r.topics[t.id]||{ok:0,n:0};
+  const weak=TP.filter(t=>{const x=st(t);return x.n&&x.ok<x.n}).sort((a,b)=>st(a).ok/st(a).n-st(b).ok/st(b).n);
+  const row=t=>{const x=st(t);if(!x.n)return '';const l=x.ok===x.n?['k','Kuat']:x.ok===0?['w','Lemah']:['m','Perlu latihan'];const pv=pr&&pr.topics[t.id];
+   return `<div class="drow" style="--c:${t.c}"><div class="dn"><span>${t.n}</span>${pv&&pv.n?`<span class="muted dprev">Sebelum ini ${pv.ok}/${pv.n}</span>`:''}</div><div class="dsc">${x.ok}/${x.n}</div><span class="stamp ${l[0]}">${l[1]}</span>${x.ok<x.n?`<button class="btn o dbt" data-prac="${t.id}">Latih</button>`:'<span></span>'}</div>`};
+  const whys=[...new Set(r.why.map(w=>w.w))];
+  h=top('diag')+`<h2>Laporan Diagnostik</h2><p class="muted" style="margin-top:-6px"><span data-nt>${esc(r.name||'')}${r.name?' · ':''}${fmtD(r.date)}</span></p>
+  <div class="paper"><div class="lex" style="font-size:22px;font-weight:600">${r.c} / ${r.n} betul</div>${pr?`<p class="muted" style="margin:4px 0 0">Ujian sebelum ini: ${pr.c} / ${pr.n}</p>`:''}${r.skip?`<p class="muted" style="margin:4px 0 0">${r.skip} soalan tidak dijawab dan dikira salah.</p>`:''}
+  <p style="margin:12px 0 0">${weak.length?`Mulakan latihan dengan: ${weak.slice(0,3).map(t=>t.n).join(', ')}.`:'Tahniah! Semua topik dalam ujian ini dikuasai. Teruskan latihan bab demi bab.'}</p></div>
+  <h3>Asas algebra (Tingkatan 1 hingga 3)</h3><div class="drows">${TP.filter(t=>t.a).map(row).join('')}</div>
+  <h3>Tingkatan 4</h3><div class="drows">${TP.filter(t=>!t.a).map(row).join('')}</div>
+  ${whys.length?`<h3>Kesilapan yang dikesan</h3><ul class="whys">${whys.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}
+  <p class="muted">Petua untuk ibu bapa: pilih satu atau dua topik lemah sehari dan berlatih 15 hingga 20 minit. Ulang ujian diagnostik selepas satu atau dua minggu untuk melihat kemajuan.</p>
+  <div class="row" style="margin-top:14px">${S.quiz&&S.quiz.diag&&S.quiz.done&&ri===H.length-1?`<button class="btn o" data-rev="all">Semak jawapan dan jalan kerja</button>`:''}<button class="btn" data-diag>Ulang ujian diagnostik</button></div>`;
  }
  else if(v==='setup'){
   const best=store.get('best',{});const avail=S.cat==='4';
@@ -2261,7 +2487,7 @@ function view(){
    <p class="muted" style="margin:6px 0 0">${q.num!=null?'Taip nombor sahaja. Unit (cm, RM, °) tidak perlu. Pecahan boleh ditaip sebagai 3/4.':'Jawapan ini akan disemak sendiri: selepas hantar, anda bandingkan jawapan anda dengan jawapan betul.'}</p>`
    :`<div class="opts">${q.opts.map((o,j)=>`<button class="opt ${Z.a[S.i]===j?'sel':''}" data-pick="${j}"><span class="L">${L[j]}</span><span>${optHTML(o,!q.text)}</span></button>`).join('')}</div>`;
   h=top('exit')+`<div class="qhead"><span>${esc(Z.title)}</span><span class="timer ${Z.limit?'cd':''}" aria-live="off">${Z.limit?'Baki masa':'Masa'} <b id="tm">--:--</b></span></div><div class="qhead" style="margin-top:2px"><span></span><span>${done}/${Z.qs.length} dijawab</span></div><div class="bar"><i style="background:${S.sel==='all'?'var(--pen)':col(4,+S.sel)};width:${(S.i+1)/Z.qs.length*100}%"></i></div>
-  <div class="paper" id="qb" style="--c:${col(4,q.ch)};border-top:6px solid ${col(4,q.ch)}"><div class="qhead"><span>Soalan ${S.i+1} daripada ${Z.qs.length}</span><span class="qtag" style="--c:${col(4,q.ch)}">Bab ${q.ch} · ${CH[4][q.ch-1]}</span></div>
+  <div class="paper" id="qb" style="--c:${qcol(q)};border-top:6px solid ${qcol(q)}"><div class="qhead"><span>Soalan ${S.i+1} daripada ${Z.qs.length}</span><span class="qtag" style="--c:${qcol(q)}">${qtag(q)}</span></div>
   <div class="qtext">${q.q}</div>${body}</div>
   <div class="row" style="margin-top:14px"><button class="btn o" data-step="-1" ${S.i===0?'disabled':''}>‹ Sebelum</button>${S.i<Z.qs.length-1?`<button class="btn o" data-step="1">Seterus ›</button>`:''}<span style="flex:1"></span><button class="btn r" data-submit>Hantar Jawapan</button></div>
   <p class="muted kbh">${sub?'Papan kekunci: tekan Enter dalam kotak jawapan untuk ke soalan seterusnya.':'Papan kekunci: tekan A, B, C atau D untuk pilih jawapan, dan anak panah ← → untuk tukar soalan.'}</p>
@@ -2276,12 +2502,12 @@ function view(){
   <div><div class="lex" style="font-size:22px;font-weight:600">${c} / ${n} betul</div><p class="muted" style="margin:4px 0 0">${esc(Z.title)}</p><p class="muted" style="margin:2px 0 0">Masa digunakan: <b>${fmtT(Z.used||0)}</b>${Z.limit?` daripada ${fmtT(Z.limit)}`:''}${Z.timeout?' · <b style="color:var(--red)">Masa tamat</b>':''}</p><p style="margin:6px 0 0">${pend?`<b>${pend}</b> jawapan perlu anda semak sendiri. Markah akan dikemas kini selepas anda menandanya.`:msg}</p></div></div>
   ${pend?`<div class="row" style="margin-top:16px"><button class="btn" style="background:#b8860b;border-color:#b8860b" data-rev="pending">Semak Sendiri (${pend})</button></div>`:''}
   <div class="row" style="margin-top:${pend?10:16}px"><button class="btn r" data-rev="wrong" ${c===n?'disabled':''}>Lihat Kesalahan (${n-c-pend})</button><button class="btn o" data-rev="all">Semak Semua Soalan</button></div>
-  <div class="row" style="margin-top:10px"><button class="btn" data-again>Ujian Baru (soalan rawak lain)</button><button class="btn o" data-go="setup">Tukar Bab</button></div></div>`;
+  <div class="row" style="margin-top:10px"><button class="btn" data-again>Ujian Baru (soalan rawak lain)</button>${Z.fromDiag?'<button class="btn o" data-go="diagrep">Laporan diagnostik</button>':''}<button class="btn o" data-go="setup">Tukar Bab</button></div></div>`;
  }
  else if(v==='review'){
   const Z=S.quiz;const idx=Z.qs.map((_,j)=>j).filter(j=>S.review==='all'||(S.review==='pending'?pending(Z,j):!isOk(Z,j)&&!pending(Z,j)));
   const T={all:'Semakan Semua Soalan',wrong:'Kesalahan Jawapan',pending:'Semak Sendiri'};
-  h=top('result')+`<h2>${T[S.review]}</h2><div class="tabs"><button class="tab ${S.review==='wrong'?'on':''}" data-rev="wrong">Salah sahaja</button>${Z.mode==='sub'?`<button class="tab ${S.review==='pending'?'on':''}" data-rev="pending">Semak sendiri</button>`:''}<button class="tab ${S.review==='all'?'on':''}" data-rev="all">Semua</button></div>
+  h=top(S.quiz&&S.quiz.diag?'diagrep':'result')+`<h2>${T[S.review]}</h2><div class="tabs"><button class="tab ${S.review==='wrong'?'on':''}" data-rev="wrong">Salah sahaja</button>${Z.mode==='sub'?`<button class="tab ${S.review==='pending'?'on':''}" data-rev="pending">Semak sendiri</button>`:''}<button class="tab ${S.review==='all'?'on':''}" data-rev="all">Semua</button></div>
   ${idx.length?'':`<p>${S.review==='pending'?'Semua jawapan telah disemak.':'Tiada kesalahan. Tahniah!'}</p>`}
   ${idx.map(j=>{const q=Z.qs[j],sub=Z.mode==='sub'&&!q.mcq,op=!!S.open[j],pe=pending(Z,j),ok=isOk(Z,j);
    const un=!answered(Z,j);let body;
@@ -2291,11 +2517,11 @@ function view(){
    else{const my=Z.a[j];body=`<div class="opts">${q.opts.map((o,k)=>{let cl='';let tg='';if(k===my&&!ok){cl='wrong';tg='Jawapan anda'}if(op&&k===q.ans){cl='right';tg=k===my?'Jawapan anda · Betul':'Jawapan betul'}else if(k===my&&ok){cl='right';tg='Jawapan anda · Betul'}
     return `<div class="opt ${cl}"><span class="L">${L[k]}</span><span>${optHTML(o,!q.text)}</span>${tg?`<span class="tag">${tg}</span>`:''}</div>`}).join('')}</div>${hasInk(Z.d[j])?`<div class="wk"><b class="lex">Kertas conteng anda:</b><canvas class="pad ro" data-ro="${j}"></canvas></div>`:''}`}
    const st=un?['s','Tidak dijawab']:pe?['p','Semak sendiri']:ok?['k','✓ Betul']:['w','✗ Salah'];
-   return `<div class="res ${pe?'p':ok?'k':'w'}"><div class="qhead"><span><span class="qtag" style="--c:${col(4,q.ch)}">Bab ${q.ch}</span> Soalan ${j+1}</span><span class="stamp ${st[0]}">${st[1]}</span></div>
+   return `<div class="res ${pe?'p':ok?'k':'w'}"><div class="qhead"><span><span class="qtag" style="--c:${qcol(q)}">${q.tag||`Bab ${q.ch}`}</span> Soalan ${j+1}</span><span class="stamp ${st[0]}">${st[1]}</span></div>
    <div class="qtext">${q.q}</div>${body}
    <div class="row" style="margin-top:10px"><button class="btn ${op?'o':''}" data-open="${j}">${op?'Sembunyikan jawapan':'Tunjuk Jawapan & Cara Kerja'}</button></div>
    ${op?`<div class="steps">${sub?'':`<b class="lex">Jawapan: ${L[q.ans]}</b>`}<div class="sol">${(()=>{const [k,g]=q.key.split('#');const F=(FORM[k]||[])[+g];return F?`<aside class="form"><span class="wt">Formula yang digunakan</span><ul>${F.map(x=>`<li>${x}</li>`).join('')}</ul></aside>`:''})()}<div><div class="way"><span class="wt">Cara 1 · Kaedah biasa</span><ol>${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>${q.calc?`<div class="way calc"><span class="wt">Cara 2 · Guna kalkulator (Casio fx-570EX / 991EX)</span><ol>${q.calc.map(s=>`<li>${s}</li>`).join('')}</ol></div>`:''}</div></div></div>`:''}</div>`}).join('')}
-  <div class="row"><button class="btn" data-again>Ujian Baru (soalan rawak lain)</button><button class="btn o" data-go="result">Kembali ke Keputusan</button></div>`;
+  <div class="row"><button class="btn" data-again>Ujian Baru (soalan rawak lain)</button>${Z.fromDiag?'<button class="btn o" data-go="diagrep">Laporan diagnostik</button>':''}<button class="btn o" data-go="result">Kembali ke Keputusan</button></div>`;
  }
  app.innerHTML=h;document.documentElement.lang=EN()?'en':'ms';trDOM(app);drawPads();if(v==='quiz'&&!TICK)startTick();
  if(v==='note')buildNote();
@@ -2366,6 +2592,27 @@ function setGot(i,on){const all=store.get('got',{});const g=new Set(all[gotKey()
  const c=document.querySelector(`.chipn[data-jsec="${i}"]`);if(c)c.classList.toggle('g',on)}
 function openSec(i,force){const sec=document.getElementById('sec'+i);if(!sec)return;const o=force??!sec.classList.contains('open');sec.classList.toggle('open',o);sec.querySelector('.sech').setAttribute('aria-expanded',o);o?S.nopen.add(i):S.nopen.delete(i)}
 
+const DCOL='#0f8a6a',ACOL='#5b6b8c';
+const qcol=q=>q.tc||col(4,q.ch),qtag=q=>q.tag||`Bab ${q.ch} · ${CH[4][q.ch-1]}`;
+const fmtD=t=>new Date(t).toLocaleDateString(EN()?'en-GB':'ms-MY',{day:'numeric',month:'short',year:'numeric'});
+const tryQ=f=>{for(let i=0;i<30;i++){try{const q=f();if(q&&q.opts&&q.opts.length===4)return q}catch(e){}}return null};
+function prepQ(q,key){q.key=key;q.mcq=q.q.includes('manakah');const pa=parseAns(q.opts[q.ans]);q.num=pa?pa.v:null;q.tol=pa?pa.tol:0;return q}
+function asasQ(t,gi){const q=t.g[gi]();q.ch=0;q.tag=`Asas · ${t.n}`;q.tc=ACOL;q.topic='A-'+t.id;return prepQ(q,'A-'+t.id+'#'+gi)}
+function chQ(c,gi){const q=GEN['4-'+c][gi]();q.ch=c;q.topic='B-'+c;return prepQ(q,'4-'+c+'#'+gi)}
+function diagTopics(){return [...ASAS.map(t=>({id:'A-'+t.id,n:`<b>${t.n}</b>`,c:ACOL,a:1})),...[1,2,3,4,5].map(c=>({id:'B-'+c,n:`<b>Bab ${c}</b> ${CH[4][c-1]}`,c:col(4,c)}))]}
+function diagCard(){const H=store.get('diag',[]),L=H[H.length-1];return `<button class="card ch" style="--c:${DCOL}" data-go="diag"><div class="ic">✓</div><div class="n">${L?`Terakhir: ${L.c}/${L.n}`:'24 soalan'}</div><div class="t">Ujian Diagnostik</div><div class="s">Cari topik yang lemah, termasuk asas algebra Tingkatan 1 hingga 3. Laporan disediakan untuk ibu bapa.</div></button>`}
+function newQuiz(qs,title,key,extra){const N=qs.length;S.quiz=Object.assign({start:Date.now(),limit:0,done:false,d:Array.from({length:N},()=>[]),qs,mode:'obj',a:Array(N).fill(null),t:Array(N).fill(''),w:Array(N).fill(''),self:Array(N).fill(null),title,key},extra||{});S.i=0;S.open={};S.view='quiz'}
+function makeDiag(){const qs=[],seen=new Set();const add=f=>{for(let k=0;k<10;k++){const q=tryQ(f);if(q&&!seen.has(q.q)){seen.add(q.q);qs.push(q);return}}};
+ for(const t of ASAS){const gs=shuffle(t.g.map((_,i)=>i)).slice(0,2);for(const gi of gs)add(()=>asasQ(t,gi))}
+ for(const c of [1,2,3,4,5])for(const gi of DIAGCH[c])add(()=>chQ(c,gi));
+ newQuiz(qs,'Ujian Diagnostik','diag',{diag:true})}
+function startPrac(id){if(id.startsWith('A-')){const t=ASAS.find(x=>'A-'+x.id===id);if(!t)return;const qs=[],seen=new Set();let g=0;
+  while(qs.length<10&&g++<300){const gi=qs.length<t.g.length?qs.length:R(0,t.g.length-1);const q=tryQ(()=>asasQ(t,gi));if(q&&!seen.has(q.q)){seen.add(q.q);qs.push(q)}}
+  newQuiz(shuffle(qs),`Asas · ${t.n} · Objektif`,id,{fromDiag:true})}
+ else{const c=+id.split('-')[1];S.cat='4';S.sel=c;S.form='obj';S.count=10;S.tl=0;makeQuiz();S.quiz.fromDiag=true}}
+function saveDiag(Z){const T={};for(const t of diagTopics())T[t.id]={ok:0,n:0};const why=[];let skip=0;
+ Z.qs.forEach((q,j)=>{const x=T[q.topic];if(!x)return;x.n++;if(Z.a[j]===q.ans)x.ok++;else if(Z.a[j]==null)skip++;else if(q.why&&q.why[Z.a[j]])why.push({t:q.topic,w:q.why[Z.a[j]]})});
+ const c=Z.qs.filter((q,j)=>Z.a[j]===q.ans).length,H=store.get('diag',[]);H.push({date:Date.now(),name:PR.name||'',c,n:Z.qs.length,topics:T,why,skip});while(H.length>10)H.shift();store.set('diag',H)}
 function makeQuiz(){
  const keys=S.sel==='all'?CH[4].map((_,i)=>'4-'+(i+1)):['4-'+S.sel];
  const qs=[];const used=new Set();let guard=0;
@@ -2383,7 +2630,7 @@ function finish(timeout){
  const Z=S.quiz;if(Z.done)return;Z.done=true;Z.used=Math.min((Date.now()-Z.start)/1000,Z.limit||1e9);Z.timeout=!!timeout;clearInterval(TICK);TICK=null;
  const c=Z.qs.filter((_,j)=>isOk(Z,j)).length,p=Math.round(c/Z.qs.length*100);store.set('last',{type:'quiz',title:Z.title.split(' · ').slice(0,2).join(' · '),p});
  const best=store.get('best',{});if(best[Z.key]==null||p>best[Z.key]){best[Z.key]=p;store.set('best',best)}
- S.view='result';S.review='wrong';S.open={};view();window.scrollTo(0,0);
+ if(Z.diag){saveDiag(Z);S.repIdx=null;S.view='diagrep';S.review='all'}else{S.view='result';S.review='wrong'}S.open={};view();window.scrollTo(0,0);
 }
 let DEFP=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFP=e});
@@ -2425,6 +2672,9 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dis
  else if('hello' in d){showGreeting()}
  else if(d.vg){PR.vg=d.vg;store.set('prof',PR);view();say(EN()?`Hi ${PR.name||''}! I'm ${avName(PR.av)}. Let's learn Additional Mathematics!`:`Hai ${PR.name||''}! Saya ${AV[PR.av][0]}. Jom belajar Matematik Tambahan!`,true)}
  else if('inst' in d){doInstall()}
+ else if('diag' in d){makeDiag();view();window.scrollTo(0,0)}
+ else if(d.rep!=null){S.repIdx=+d.rep;S.view='diagrep';view();window.scrollTo(0,0)}
+ else if(d.prac){startPrac(d.prac);view();window.scrollTo(0,0)}
  else if('tryv' in d){say(EN()?`Hi ${PR.name||''}! I'm ${avName(PR.av)}. Let's learn Additional Mathematics!`:`Hai ${PR.name||''}! Saya ${AV[PR.av][0]}. Jom belajar Matematik Tambahan!`,true)}
  else if(d.setlang){PR.lang=d.setlang;store.set('prof',PR);view()}
  else if('lang' in d){PR.lang=EN()?'ms':'en';store.set('prof',PR);view()}
@@ -2437,7 +2687,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dis
  else if('submit' in d){const left=S.quiz.qs.filter((_,j)=>!answered(S.quiz,j)).length;modal(left?`<h2>Hantar ujian?</h2><p>Masih ada <b>${left}</b> soalan belum dijawab. Soalan yang tidak dijawab dikira salah.</p>`:`<h2>Hantar ujian?</h2><p>Semua soalan telah dijawab. Jawapan akan disemak sekarang.</p>`,finish)}
  else if(d.rev){S.review=d.rev;S.view='review';view();window.scrollTo(0,0)}
  else if(d.open!=null){S.open[d.open]=!S.open[d.open];view();const el=app.querySelectorAll('.res');}
- else if('again' in d){makeQuiz();view();window.scrollTo(0,0)}
+ else if('again' in d){const Z0=S.quiz;if(Z0&&Z0.key&&Z0.key.startsWith('A-'))startPrac(Z0.key);else{makeQuiz();if(Z0&&Z0.fromDiag)S.quiz.fromDiag=true}view();window.scrollTo(0,0)}
 });
 app.addEventListener('input',e=>{const t=e.target;if('pn' in t.dataset){PR.name=t.value.trim().slice(0,24);store.set('prof',PR);const me=app.querySelector('.me span');if(me)me.textContent=PR.name||'Profil';return}if(!S.quiz||S.view!=='quiz')return;if('t' in t.dataset){S.quiz.t[S.i]=t.value;const pb=app.querySelectorAll('.pal button')[S.i];if(pb)pb.classList.toggle('a',t.value.trim()!=='');}else if('w' in t.dataset)S.quiz.w[S.i]=t.value});
 document.addEventListener('keydown',e=>{if(S.view==='quiz'&&e.key==='Enter'&&e.target.matches&&e.target.matches('input[data-t]')&&!document.querySelector('.modal')){e.preventDefault();if(S.i<S.quiz.qs.length-1){S.i++;view();setTimeout(()=>{const n=app.querySelector('input[data-t]');if(n)n.focus()},0)}return}
