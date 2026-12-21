@@ -10,6 +10,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Add Math">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Add Math Master">
 <meta property="og:title" content="Add Math Master">
@@ -2143,6 +2147,7 @@ const I18P=[[", kawan belajar Add Math awak. Siapa nama awak?", ", your Add Math
 const AVEN={robo:'Robo',bijak:'Prof. Wise',comel:'Kitty',pandu:'Pandu',kancil:'Mousedeer',jerung:'Shark',kambing:'Goat',arnab:'Rabbit',singa:'Lion',harimau:'Tiger',tupai:'Squirrel',penguin:'Penguin'};
 const EN=()=>PR.lang==='en';const avName=k=>EN()?AVEN[k]:AV[k][0];
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const I18PR=I18P.map(([a,b])=>[new RegExp('(^|[^A-Za-zÀ-ÿ])'+reEsc(a)+'(?=$|[^A-Za-zÀ-ÿ])','g'),b]);
+Object.assign(I18N,{"Pasang di telefon": "Install on your phone", "Apps ini sudah dipasang di peranti ini.": "This app is already installed on this device.", "Pasang apps": "Install app", "Letak ikon Add Math Master di skrin utama supaya mudah dibuka.": "Put the Add Math Master icon on your home screen so it is easy to open.", "Pasang Add Math Master": "Install Add Math Master", "Buka laman ini dalam": "Open this page in", "Tekan butang": "Tap the", "Kongsi": "Share", "(petak dengan anak panah ke atas).": "button (the square with an up arrow).", "Pilih": "Choose", "Tambah ke Skrin Utama": "Add to Home Screen", ", kemudian tekan": ", then tap", "Tambah": "Add", "Tekan menu": "Tap the menu", "di penjuru kanan atas.": "in the top right corner.", "Pasang apl": "Install app", "atau": "or", "Tambah ke skrin utama": "Add to home screen", "Pasang": "Install", "(Install app) atau": "or", "(Add to Home screen).": ".", "(Install) untuk sahkan.": "to confirm.", "Jika pilihan itu tiada, muat semula halaman dan tunggu beberapa saat, kemudian cuba lagi.": "If that option is missing, reload the page, wait a few seconds, then try again.", "Faham": "Got it"});
 function TF(seg){if(!/[A-Za-z]{2}/.test(seg))return seg;const m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);const core=m[2];const nums=[];
  const norm=core.replace(/-?\d+(\.\d+)?/g,x=>{nums.push(x);return '{n}'}).replace(/[\s\u00a0]+/g,' ');let out=I18N[norm];
  if(out!=null){let i=0;out=out.replace(/\{n\}/g,()=>nums[i++]??'')}else{out=core;for(const [r,b] of I18PR)out=out.replace(r,(_,p)=>p+b)}return m[1]+out+m[3]}
@@ -2241,7 +2246,8 @@ function view(){
   <label class="f">Sapaan suara harian</label><div class="tabs"><button class="tab ${PR.voice?'on':''}" data-voice="1">Hidup</button><button class="tab ${PR.voice?'':'on'}" data-voice="0">Mati</button><button class="tab" data-hello>Cuba sapaan</button></div>
   <label class="f">Suara avatar</label><div class="tabs"><button class="tab ${PR.vg==='girl'?'on':''}" data-vg="girl">Perempuan</button><button class="tab ${PR.vg==='boy'?'on':''}" data-vg="boy">Lelaki</button><button class="tab" data-tryv>Dengar suara</button></div>
   ${VOK?'':'<p class="muted" style="margin:0;color:var(--red)">Pelayar ini tidak menyokong suara.</p>'}
-  <p class="muted" style="margin:0">Avatar akan bertanya khabar dan mengingatkan pelajaran terakhir setiap kali app dibuka.</p></div>`;
+  <p class="muted" style="margin:0">Avatar akan bertanya khabar dan mengingatkan pelajaran terakhir setiap kali app dibuka.</p>
+  <label class="f">Pasang di telefon</label>${INSTALLED()?'<p class="muted" style="margin:0">Apps ini sudah dipasang di peranti ini.</p>':'<div class="tabs"><button class="tab" data-inst>Pasang apps</button></div><p class="muted" style="margin:0">Letak ikon Add Math Master di skrin utama supaya mudah dibuka.</p>'}</div>`;
  }
  else if(v==='quiz'){
   const Z=S.quiz,q=Z.qs[S.i],sub=Z.mode==='sub'&&!q.mcq;const done=Z.qs.filter((_,j)=>answered(Z,j)).length;
@@ -2374,6 +2380,16 @@ function finish(timeout){
  const best=store.get('best',{});if(best[Z.key]==null||p>best[Z.key]){best[Z.key]=p;store.set('best',best)}
  S.view='result';S.review='wrong';S.open={};view();window.scrollTo(0,0);
 }
+let DEFP=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFP=e});
+addEventListener('appinstalled',()=>{DEFP=null;if(S.view==='profile')view()});
+function INSTALLED(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function doInstall(){if(DEFP){const p=DEFP;DEFP=null;p.prompt();p.userChoice.then(()=>view()).catch(()=>{});return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const body=ios?'<ol><li>Buka laman ini dalam <b>Safari</b>.</li><li>Tekan butang <b>Kongsi</b> (petak dengan anak panah ke atas).</li><li>Pilih <b>Tambah ke Skrin Utama</b>, kemudian tekan <b>Tambah</b>.</li></ol>'
+  :'<ol><li>Buka laman ini dalam <b>Chrome</b>.</li><li>Tekan menu <b>⋮</b> di penjuru kanan atas.</li><li>Pilih <b>Pasang apl</b> (Install app) atau <b>Tambah ke skrin utama</b> (Add to Home screen).</li><li>Tekan <b>Pasang</b> (Install) untuk sahkan.</li></ol><p class="muted" style="margin:6px 0 0">Jika pilihan itu tiada, muat semula halaman dan tunggu beberapa saat, kemudian cuba lagi.</p>';
+ const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="paper" role="dialog" aria-modal="true"><h2>Pasang Add Math Master</h2>${body}<div class="row" style="margin-top:14px"><button class="btn" data-x>Faham</button></div></div>`;
+ document.body.appendChild(m);trDOM(m);m.querySelector('[data-x]').focus();m.addEventListener('click',e=>{if(e.target.closest('[data-x]')||e.target===m)m.remove()})}
 function modal(html,onOk,okL='Ya, hantar'){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="paper" role="dialog" aria-modal="true">${html}<div class="row" style="margin-top:14px"><button class="btn r" data-ok>${okL}</button><button class="btn o" data-x>Teruskan menjawab</button></div></div>`;
  document.body.appendChild(m);trDOM(m);m.querySelector('[data-x]').focus();m.addEventListener('click',e=>{if(e.target.closest('[data-ok]')){m.remove();onOk()}else if(e.target.closest('[data-x]')||e.target===m)m.remove()})}
 
@@ -2403,6 +2419,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dis
  else if(d.voice){PR.voice=d.voice==='1';store.set('prof',PR);view()}
  else if('hello' in d){showGreeting()}
  else if(d.vg){PR.vg=d.vg;store.set('prof',PR);view();say(EN()?`Hi ${PR.name||''}! I'm ${avName(PR.av)}. Let's learn Additional Mathematics!`:`Hai ${PR.name||''}! Saya ${AV[PR.av][0]}. Jom belajar Matematik Tambahan!`,true)}
+ else if('inst' in d){doInstall()}
  else if('tryv' in d){say(EN()?`Hi ${PR.name||''}! I'm ${avName(PR.av)}. Let's learn Additional Mathematics!`:`Hai ${PR.name||''}! Saya ${AV[PR.av][0]}. Jom belajar Matematik Tambahan!`,true)}
  else if(d.setlang){PR.lang=d.setlang;store.set('prof',PR);view()}
  else if('lang' in d){PR.lang=EN()?'ms':'en';store.set('prof',PR);view()}
@@ -2423,6 +2440,7 @@ document.addEventListener('keydown',e=>{if(S.view!=='quiz'||document.querySelect
 view();showGreeting();
 }
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" defer></script>
 </body>
 </html>
