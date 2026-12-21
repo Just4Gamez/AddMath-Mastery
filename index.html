@@ -132,6 +132,9 @@ input[data-t]{min-height:50px;font-size:18px}
 .tl.on{background:var(--pen);color:#fff;border-color:var(--pen)}.tl.dotb{padding:6px 9px}.tl.dotb.on{background:#fff;border-color:var(--pen);box-shadow:0 0 0 2px var(--pen)}
 .dot{width:18px;height:18px;border-radius:50%;display:block}.sep{width:1px;height:26px;background:var(--line);margin:0 2px}
 canvas.pad{display:block;width:100%;touch-action:none;cursor:crosshair;background-color:#fff;background-image:linear-gradient(#e4ecf7 1px,transparent 1px),linear-gradient(90deg,#e4ecf7 1px,transparent 1px);background-size:22px 22px}
+canvas.pad:not(.ro){max-width:max(320px,88vh);margin:0 auto}
+@media(pointer:coarse){.pal button{width:44px;height:44px}.tl{min-height:44px}}
+.kbh{display:none;margin:10px 0 0}@media(pointer:fine) and (min-width:760px){.kbh{display:block}}
 canvas.pad.ro{touch-action:auto;cursor:default;border:1.5px solid var(--line);border-radius:10px;margin-top:4px}
 .me{margin-left:auto;display:flex;align-items:center;gap:6px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:2px 12px 2px 2px;min-height:44px;cursor:pointer;font:500 14px Lexend,system-ui;color:var(--ink);max-width:46%}
 .me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top .sp{flex:1}
@@ -2148,6 +2151,7 @@ const AVEN={robo:'Robo',bijak:'Prof. Wise',comel:'Kitty',pandu:'Pandu',kancil:'M
 const EN=()=>PR.lang==='en';const avName=k=>EN()?AVEN[k]:AV[k][0];
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const I18PR=I18P.map(([a,b])=>[new RegExp('(^|[^A-Za-zÀ-ÿ])'+reEsc(a)+'(?=$|[^A-Za-zÀ-ÿ])','g'),b]);
 Object.assign(I18N,{"Pasang di telefon": "Install on your phone", "Apps ini sudah dipasang di peranti ini.": "This app is already installed on this device.", "Pasang apps": "Install app", "Letak ikon Add Math Master di skrin utama supaya mudah dibuka.": "Put the Add Math Master icon on your home screen so it is easy to open.", "Pasang Add Math Master": "Install Add Math Master", "Buka laman ini dalam": "Open this page in", "Tekan butang": "Tap the", "Kongsi": "Share", "(petak dengan anak panah ke atas).": "button (the square with an up arrow).", "Pilih": "Choose", "Tambah ke Skrin Utama": "Add to Home Screen", ", kemudian tekan": ", then tap", "Tambah": "Add", "Tekan menu": "Tap the menu", "di penjuru kanan atas.": "in the top right corner.", "Pasang apl": "Install app", "atau": "or", "Tambah ke skrin utama": "Add to home screen", "Pasang": "Install", "(Install app) atau": "or", "(Add to Home screen).": ".", "(Install) untuk sahkan.": "to confirm.", "Jika pilihan itu tiada, muat semula halaman dan tunggu beberapa saat, kemudian cuba lagi.": "If that option is missing, reload the page, wait a few seconds, then try again.", "Faham": "Got it"});
+Object.assign(I18N,{"Papan kekunci: tekan Enter dalam kotak jawapan untuk ke soalan seterusnya.": "Keyboard: press Enter in the answer box to go to the next question.", "Papan kekunci: tekan A, B, C atau D untuk pilih jawapan, dan anak panah ← → untuk tukar soalan.": "Keyboard: press A, B, C or D to choose an answer, and the ← → arrows to change question."});
 function TF(seg){if(!/[A-Za-z]{2}/.test(seg))return seg;const m=seg.match(/^(\s*)([\s\S]*?)(\s*)$/);const core=m[2];const nums=[];
  const norm=core.replace(/-?\d+(\.\d+)?/g,x=>{nums.push(x);return '{n}'}).replace(/[\s\u00a0]+/g,' ');let out=I18N[norm];
  if(out!=null){let i=0;out=out.replace(/\{n\}/g,()=>nums[i++]??'')}else{out=core;for(const [r,b] of I18PR)out=out.replace(r,(_,p)=>p+b)}return m[1]+out+m[3]}
@@ -2260,6 +2264,7 @@ function view(){
   <div class="paper" id="qb" style="--c:${col(4,q.ch)};border-top:6px solid ${col(4,q.ch)}"><div class="qhead"><span>Soalan ${S.i+1} daripada ${Z.qs.length}</span><span class="qtag" style="--c:${col(4,q.ch)}">Bab ${q.ch} · ${CH[4][q.ch-1]}</span></div>
   <div class="qtext">${q.q}</div>${body}</div>
   <div class="row" style="margin-top:14px"><button class="btn o" data-step="-1" ${S.i===0?'disabled':''}>‹ Sebelum</button>${S.i<Z.qs.length-1?`<button class="btn o" data-step="1">Seterus ›</button>`:''}<span style="flex:1"></span><button class="btn r" data-submit>Hantar Jawapan</button></div>
+  <p class="muted kbh">${sub?'Papan kekunci: tekan Enter dalam kotak jawapan untuk ke soalan seterusnya.':'Papan kekunci: tekan A, B, C atau D untuk pilih jawapan, dan anak panah ← → untuk tukar soalan.'}</p>
   <div class="pal" aria-label="Senarai soalan">${Z.qs.map((_,j)=>`<button class="${answered(Z,j)?'a':''} ${j===S.i?'c':''}" data-jump="${j}">${j+1}</button>`).join('')}</div>`;
  }
  else if(v==='result'){
@@ -2435,7 +2440,8 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dis
  else if('again' in d){makeQuiz();view();window.scrollTo(0,0)}
 });
 app.addEventListener('input',e=>{const t=e.target;if('pn' in t.dataset){PR.name=t.value.trim().slice(0,24);store.set('prof',PR);const me=app.querySelector('.me span');if(me)me.textContent=PR.name||'Profil';return}if(!S.quiz||S.view!=='quiz')return;if('t' in t.dataset){S.quiz.t[S.i]=t.value;const pb=app.querySelectorAll('.pal button')[S.i];if(pb)pb.classList.toggle('a',t.value.trim()!=='');}else if('w' in t.dataset)S.quiz.w[S.i]=t.value});
-document.addEventListener('keydown',e=>{if(S.view!=='quiz'||document.querySelector('.modal')||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toUpperCase();const j=L.indexOf(k);
+document.addEventListener('keydown',e=>{if(S.view==='quiz'&&e.key==='Enter'&&e.target.matches&&e.target.matches('input[data-t]')&&!document.querySelector('.modal')){e.preventDefault();if(S.i<S.quiz.qs.length-1){S.i++;view();setTimeout(()=>{const n=app.querySelector('input[data-t]');if(n)n.focus()},0)}return}
+ if(S.view!=='quiz'||document.querySelector('.modal')||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toUpperCase();const j=L.indexOf(k);
  if(j>=0&&j<4){S.quiz.a[S.i]=j;view()}else if(e.key==='ArrowRight'&&S.i<S.quiz.qs.length-1){S.i++;view()}else if(e.key==='ArrowLeft'&&S.i>0){S.i--;view()}});
 view();showGreeting();
 }
